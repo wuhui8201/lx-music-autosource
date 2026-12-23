@@ -1,6 +1,6 @@
 # 洛雪音乐源 · 自愈订阅与定制入口源
 
-> 固定导入地址 + 定时健康检测 + 自动优选主备源 + 运行时故障切换
+> 固定导入地址 + 定时健康检测 + 无损音质优先 + 自动优选主备源 + 按音质智能路由
 
 本项目为 [LX Music / 洛雪音乐助手](https://github.com/lyswhut/lx-music-desktop) 提供一份**可长期运行、源失效后自动更新**的自定义源方案。核心思路是不押注单个易失效的音源，而是定期从社区公开清单发现候选源、实测健康度、动态优选主备并生成容错入口。
 
@@ -27,7 +27,7 @@
 | 订阅清单 | `https://raw.githubusercontent.com/wuhui8201/lx-music-autosource/main/sources.json` |
 | 健康状态报告 | `https://raw.githubusercontent.com/wuhui8201/lx-music-autosource/main/status.html` |
 
-导入后勾选启用并设为默认源，**重启客户端**生效。建议将「请求超时」设为 **4~6 秒**、音质设为「较高」；支持订阅的客户端 / 加载器可额外导入 `sources.json`。
+导入后勾选启用并设为默认源，**重启客户端**生效。建议将「请求超时」设为 **4~6 秒**；想要无损下载，在音质设置中选择 **FLAC / 无损**（上游支持时还会提供 `flac24bit` / `hires` / `master`）；支持订阅的客户端 / 加载器可额外导入 `sources.json`。
 
 > **关于版本缓存**：请确保导入的脚本头部 `@version` 带 `-r2` 后缀（只读沙箱兼容版）。jsDelivr 的 `@main` 分支解析存在较长缓存延迟，可能返回旧脚本导致初始化失败，因此不再推荐作为自动更新入口；上述 `raw` 与 gh-proxy 线路均为实时拉取。
 
@@ -52,8 +52,10 @@
 GitHub Actions 每 3 小时自动复检并提交变更；入口源运行时按序故障切换
 ```
 
+- **无损音质优先**：`inspect_qualitys.js` 在只读沙箱中试运行候选脚本，提取 `inited` 声明的真实音质能力；评分对支持 `flac` / `flac24bit` / `hires` / `master` 的源加权，优先内联无损源，并在合并 `sources` 时取各源音质并集，因此洛雪里可直接选择 FLAC / Hi-Res。
+- **按音质智能路由**：请求 `musicUrl` 时优先调用声明支持目标音质的上游源，避免无损请求落到只有 128k/320k 的源上导致降质或失败；失败后再按健康度切换。
 - **多线路择优**：实测国内直连 `raw.githubusercontent.com` 常超时，默认优先 `cdn.jsdelivr.net`，再依次回退其他线路。
-- **入口容错**：`custom-source.js` 内联当前最优的 2 个上游脚本，拦截并合并初始化事件，请求失败时按顺序自动切换；超过 24 小时未刷新时会在客户端弹出更新提醒。
+- **入口容错**：`custom-source.js` 内联当前最优的 2 个上游脚本，拦截并合并初始化事件，不修改只读的 `globalThis.lx`；超过 24 小时未刷新时会在客户端弹出更新提醒。
 - **自愈评分**：综合脚本规范、API 端点存活性、延迟、版本新鲜度与连续失败历史，并对当前主源做稳定加权以避免频繁抖动。
 - **健康报告**：`status.html` 展示最近检测时间、主源、可用/异常/失效统计、各源评分与明细。
 
@@ -86,7 +88,8 @@ node verify_bundle.js   # 校验入口源在模拟 LX Music 沙箱中的初始�
 | `keeper.py` | 自愈引擎：发现、探测、评分、生成产物 |
 | `config.json` | 候选清单、镜像顺序、探测与优选策略配置 |
 | `.github/workflows/auto-update.yml` | 云端定时自愈工作流 |
-| `verify_bundle.js` | 入口源初始化与容错链路校验脚本 |
+| `verify_bundle.js` | 入口源初始化、无损音质与容错链路校验脚本 |
+| `inspect_qualitys.js` | 只读沙箱试运行候选脚本，提取音质能力 |
 | `setup-windows.bat` / `install-task.ps1` / `run-keeper.ps1` / `uninstall-windows.bat` | Windows 计划任务安装与卸载 |
 
 ## 常见配置

@@ -63,8 +63,16 @@ try {
 }
 
 const sourceKeys = inited && inited.sources ? Object.keys(inited.sources) : [];
+const allQualitys = new Set();
+for (const key of sourceKeys) {
+  const q = inited.sources[key] && inited.sources[key].qualitys;
+  if (Array.isArray(q)) q.forEach((x) => allQualitys.add(x));
+}
+const lossless = ['flac', 'flac24bit', 'hires', 'master'].filter((q) => allQualitys.has(q));
 console.log('inited 事件:', inited ? 'OK' : 'MISSING');
 console.log('合并源 keys:', sourceKeys.join(', ') || '(无)');
+console.log('可用音质:', Array.from(allQualitys).join(', ') || '(无)');
+console.log('无损音质:', lossless.join(', ') || '(无)');
 console.log('请求处理器数量:', handlers.length);
 console.log('更新提醒:', alert ? '已触发（超期）' : '未触发（正常）');
 
@@ -72,4 +80,8 @@ if (!inited || sourceKeys.length === 0 || handlers.length === 0) {
   console.error('[FAIL] 入口源初始化失败');
   process.exit(1);
 }
-console.log('[PASS] 定制入口源初始化与容错链路校验通过');
+if (lossless.length === 0) {
+  console.error('[FAIL] 未声明任何无损音质，请检查上游源优选策略');
+  process.exit(1);
+}
+console.log('[PASS] 定制入口源初始化、无损音质与容错链路校验通过');

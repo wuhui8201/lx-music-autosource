@@ -40,6 +40,8 @@
     "backup_count": 2,
     "subscription_count": 6,
     "bundle_count": 2,
+    "prefer_lossless": true,
+    "lossless_bonus": 8,
     "min_score": 55,
     "max_stale_days": 120,
     "alert_after_hours": 24,

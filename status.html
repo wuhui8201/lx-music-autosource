@@ -28,6 +28,7 @@
   .badge { display:inline-block; padding:2px 8px; border-radius:99px; font-size:11px; font-weight:600; white-space:nowrap; }
   .primary { background:#dbeafe; color:#1d4ed8; } .backup { background:#ede9fe; color:#6d28d9; } .candidate { background:#f1f5f9; color:#475569; }
   .ok { background:#dcfce7; color:#15803d; } .warn { background:#fef3c7; color:#b45309; } .bad { background:#fee2e2; color:#b91c1c; }
+  .badge.lossless { background:#e0f2fe; color:#0369a1; } .badge.hi { background:#fef3c7; color:#92400e; }
   .score span { font-weight:650; margin-right:6px; }
   .bar { display:inline-block; width:62px; height:6px; background:#edf1f7; border-radius:99px; overflow:hidden; vertical-align:middle; }
   .bar i { display:block; height:100%; background:var(--blue); }
@@ -40,12 +41,12 @@
 <body>
 <div class="wrap">
   <h1>洛雪音乐源 · 自愈状态报告</h1>
-  <div class="sub">最近检测：2026-12-23T20:33:49+08:00 · 自动生成，源失效后由定时自愈任务刷新</div>
+  <div class="sub">最近检测：2026-12-23T20:52:33+08:00 · 自动生成，源失效后由定时自愈任务刷新</div>
   <div class="cards">
     <div class="card"><div class="k">当前主源</div><div class="v">suyin</div></div>
-    <div class="card"><div class="k">可用 / 异常 / 失效</div><div class="v">12 <small>/ 1 / 20</small></div></div>
+    <div class="card"><div class="k">可用 / 异常 / 失效</div><div class="v">13 <small>/ 0 / 20</small></div></div>
     <div class="card"><div class="k">候选源总数</div><div class="v">33</div></div>
-    <div class="card"><div class="k">生成版本</div><div class="v">2026.12.23.1233</div></div>
+    <div class="card"><div class="k">生成版本</div><div class="v">2026.12.23.2052</div></div>
   </div>
   <div class="panel">
     <h2>导入方式（只需导入一次，固定地址内容自动更新）</h2>
@@ -54,13 +55,13 @@
   </div>
   <div class="panel">
     <h2>本次变更</h2>
-    <ul><li>主源保持稳定：suyin</li><li>changqing 层级变更：备用 → 候选</li></ul>
+    <ul><li>主源保持稳定：suyin</li><li>feichangdao 层级变更：候选 → 备用</li></ul>
   </div>
   <div class="panel">
     <h2>音源健康明细</h2>
     <div style="overflow-x:auto">
     <table>
-      <thead><tr><th>层级</th><th>音源</th><th>状态</th><th>评分</th><th>API 端点</th><th>平均延迟</th><th>可用线路</th><th>地址</th></tr></thead>
+      <thead><tr><th>层级</th><th>音源</th><th>状态</th><th>音质</th><th>评分</th><th>API 端点</th><th>平均延迟</th><th>可用线路</th><th>地址</th></tr></thead>
       <tbody>
         <tr>
           <td><span class="badge candidate">候选</span></td>
@@ -69,11 +70,12 @@
             <div class="meta">changqing · 1.3.0 · SVIP</div>
           </td>
           <td><span class="badge ok">可用</span></td>
+          <td><span class="meta">有损</span></td>
           <td>
-            <div class="score"><span>80.2</span><div class="bar"><i style="width:80%"></i></div></div>
+            <div class="score"><span>83.3</span><div class="bar"><i style="width:83%"></i></div></div>
           </td>
           <td>2/2 <span class="meta">(100%)</span></td>
-          <td>714 ms</td>
+          <td>252 ms</td>
           <td><span class="chip active">jsdelivr</span> · <span class="chip ">gh_proxy</span> · <span class="chip ">direct</span> · <span class="chip ">ghproxy_net</span> · <span class="chip ">fastly_jsdelivr</span></td>
           <td><a href="https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/changqing/latest.js" target="_blank" rel="noopener">脚本</a></td>
         </tr>
@@ -84,26 +86,28 @@
             <div class="meta">doubao · 11.11 接口满编版 · 豆包定制</div>
           </td>
           <td><span class="badge ok">可用</span></td>
+          <td><span class="badge lossless">FLAC</span></td>
           <td>
-            <div class="score"><span>75.6</span><div class="bar"><i style="width:76%"></i></div></div>
+            <div class="score"><span>86.2</span><div class="bar"><i style="width:86%"></i></div></div>
           </td>
           <td>10/14 <span class="meta">(71%)</span></td>
-          <td>341 ms</td>
+          <td>131 ms</td>
           <td><span class="chip active">jsdelivr</span> · <span class="chip ">gh_proxy</span> · <span class="chip ">direct</span> · <span class="chip ">ghproxy_net</span> · <span class="chip ">fastly_jsdelivr</span></td>
           <td><a href="https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/doubao/latest.js" target="_blank" rel="noopener">脚本</a></td>
         </tr>
         <tr>
-          <td><span class="badge candidate">候选</span></td>
+          <td><span class="badge backup">备用</span></td>
           <td>
             <div class="sname">feichangdao</div>
             <div class="meta">feichangdao · v5 · 群主要进去</div>
           </td>
           <td><span class="badge ok">可用</span></td>
+          <td><span class="badge hi">Hi-Res</span></td>
           <td>
-            <div class="score"><span>82.0</span><div class="bar"><i style="width:82%"></i></div></div>
+            <div class="score"><span>94.2</span><div class="bar"><i style="width:94%"></i></div></div>
           </td>
-          <td>13/13 <span class="meta">(100%)</span></td>
-          <td>449 ms</td>
+          <td>12/13 <span class="meta">(92%)</span></td>
+          <td>127 ms</td>
           <td><span class="chip active">jsdelivr</span> · <span class="chip ">gh_proxy</span> · <span class="chip ">direct</span> · <span class="chip ">ghproxy_net</span> · <span class="chip ">fastly_jsdelivr</span></td>
           <td><a href="https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/feichangdao/latest.js" target="_blank" rel="noopener">脚本</a></td>
         </tr>
@@ -114,6 +118,7 @@
             <div class="meta">fish · 版本未标注 · 作者未标注</div>
           </td>
           <td><span class="badge bad">失效</span></td>
+          <td><span class="meta">有损</span></td>
           <td>
             <div class="score"><span>4.0</span><div class="bar"><i style="width:4%"></i></div></div>
           </td>
@@ -129,6 +134,7 @@
             <div class="meta">flower · 版本未标注 · 作者未标注</div>
           </td>
           <td><span class="badge bad">失效</span></td>
+          <td><span class="meta">有损</span></td>
           <td>
             <div class="score"><span>4.0</span><div class="bar"><i style="width:4%"></i></div></div>
           </td>
@@ -144,6 +150,7 @@
             <div class="meta">grass · 版本未标注 · 作者未标注</div>
           </td>
           <td><span class="badge bad">失效</span></td>
+          <td><span class="meta">有损</span></td>
           <td>
             <div class="score"><span>4.0</span><div class="bar"><i style="width:4%"></i></div></div>
           </td>
@@ -159,11 +166,12 @@
             <div class="meta">helloworld · 260925 · hello world</div>
           </td>
           <td><span class="badge ok">可用</span></td>
+          <td><span class="badge hi">Hi-Res</span></td>
           <td>
-            <div class="score"><span>77.6</span><div class="bar"><i style="width:78%"></i></div></div>
+            <div class="score"><span>90.9</span><div class="bar"><i style="width:91%"></i></div></div>
           </td>
           <td>7/9 <span class="meta">(78%)</span></td>
-          <td>278 ms</td>
+          <td>86 ms</td>
           <td><span class="chip active">jsdelivr</span> · <span class="chip ">gh_proxy</span> · <span class="chip ">direct</span> · <span class="chip ">ghproxy_net</span> · <span class="chip ">fastly_jsdelivr</span></td>
           <td><a href="https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/helloworld/latest.js" target="_blank" rel="noopener">脚本</a></td>
         </tr>
@@ -173,42 +181,45 @@
             <div class="sname">huanyin</div>
             <div class="meta">huanyin · v3 · 竹佀</div>
           </td>
-          <td><span class="badge warn">异常</span></td>
+          <td><span class="badge ok">可用</span></td>
+          <td><span class="badge hi">Hi-Res</span></td>
           <td>
-            <div class="score"><span>67.2</span><div class="bar"><i style="width:67%"></i></div></div>
+            <div class="score"><span>83.0</span><div class="bar"><i style="width:83%"></i></div></div>
           </td>
           <td>1/2 <span class="meta">(50%)</span></td>
-          <td>793 ms</td>
+          <td>39 ms</td>
           <td><span class="chip active">jsdelivr</span> · <span class="chip ">gh_proxy</span> · <span class="chip ">direct</span> · <span class="chip ">ghproxy_net</span> · <span class="chip ">fastly_jsdelivr</span></td>
           <td><a href="https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/huanyin/latest.js" target="_blank" rel="noopener">脚本</a></td>
         </tr>
         <tr>
-          <td><span class="badge backup">备用</span></td>
+          <td><span class="badge candidate">候选</span></td>
           <td>
             <div class="sname">huibq</div>
             <div class="meta">huibq · v1.2.0 · Huibq</div>
           </td>
           <td><span class="badge ok">可用</span></td>
+          <td><span class="meta">有损</span></td>
           <td>
-            <div class="score"><span>84.9</span><div class="bar"><i style="width:85%"></i></div></div>
+            <div class="score"><span>83.2</span><div class="bar"><i style="width:83%"></i></div></div>
           </td>
           <td>1/1 <span class="meta">(100%)</span></td>
-          <td>19 ms</td>
-          <td><span class="chip active">jsdelivr</span> · <span class="chip ">gh_proxy</span> · <span class="chip ">direct</span> · <span class="chip ">ghproxy_net</span> · <span class="chip ">fastly_jsdelivr</span></td>
-          <td><a href="https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/huibq/latest.js" target="_blank" rel="noopener">脚本</a></td>
+          <td>276 ms</td>
+          <td><span class="chip ">jsdelivr</span> · <span class="chip active">gh_proxy</span> · <span class="chip ">direct</span> · <span class="chip ">ghproxy_net</span> · <span class="chip ">fastly_jsdelivr</span></td>
+          <td><a href="https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/huibq/latest.js" target="_blank" rel="noopener">脚本</a></td>
         </tr>
         <tr>
-          <td><span class="badge backup">备用</span></td>
+          <td><span class="badge candidate">候选</span></td>
           <td>
             <div class="sname">hyw</div>
             <div class="meta">hyw · v1.3.2 · Ryn</div>
           </td>
           <td><span class="badge ok">可用</span></td>
+          <td><span class="badge hi">Hi-Res</span></td>
           <td>
-            <div class="score"><span>84.8</span><div class="bar"><i style="width:85%"></i></div></div>
+            <div class="score"><span>83.3</span><div class="bar"><i style="width:83%"></i></div></div>
           </td>
-          <td>3/3 <span class="meta">(100%)</span></td>
-          <td>23 ms</td>
+          <td>2/3 <span class="meta">(67%)</span></td>
+          <td>809 ms</td>
           <td><span class="chip active">jsdelivr</span> · <span class="chip ">gh_proxy</span> · <span class="chip ">direct</span> · <span class="chip ">ghproxy_net</span> · <span class="chip ">fastly_jsdelivr</span></td>
           <td><a href="https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/hyw/latest.js" target="_blank" rel="noopener">脚本</a></td>
         </tr>
@@ -219,11 +230,12 @@
             <div class="meta">jiexiang · 2.4.8 · https://qm.qq.com/cgi-bin/qm/qr?k=dEBGYbmu1lIRp7bAgHFim0W1uDsYl9v5&amp;jump_from=webapi&amp;authKey=fmTG96MhfqDQ5KARA/OvnuWAigCAloClvYhtSiEQd0jQneXmGons54BwlAh1+bUi</div>
           </td>
           <td><span class="badge ok">可用</span></td>
+          <td><span class="badge lossless">FLAC</span></td>
           <td>
-            <div class="score"><span>77.1</span><div class="bar"><i style="width:77%"></i></div></div>
+            <div class="score"><span>89.9</span><div class="bar"><i style="width:90%"></i></div></div>
           </td>
-          <td>11/14 <span class="meta">(79%)</span></td>
-          <td>376 ms</td>
+          <td>12/14 <span class="meta">(86%)</span></td>
+          <td>109 ms</td>
           <td><span class="chip active">jsdelivr</span> · <span class="chip ">gh_proxy</span> · <span class="chip ">direct</span> · <span class="chip ">ghproxy_net</span> · <span class="chip ">fastly_jsdelivr</span></td>
           <td><a href="https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/jiexiang/latest.js" target="_blank" rel="noopener">脚本</a></td>
         </tr>
@@ -234,6 +246,7 @@
             <div class="meta">juhe · 版本未标注 · 作者未标注</div>
           </td>
           <td><span class="badge bad">失效</span></td>
+          <td><span class="meta">有损</span></td>
           <td>
             <div class="score"><span>4.0</span><div class="bar"><i style="width:4%"></i></div></div>
           </td>
@@ -249,11 +262,12 @@
             <div class="meta">qdy · 9.7 修复优化版 · 全豆要 &amp; Gemini &amp; Toskysun &amp; TZB679 &amp; DeepSeek优化</div>
           </td>
           <td><span class="badge ok">可用</span></td>
+          <td><span class="badge hi">Hi-Res</span></td>
           <td>
-            <div class="score"><span>77.3</span><div class="bar"><i style="width:77%"></i></div></div>
+            <div class="score"><span>91.0</span><div class="bar"><i style="width:91%"></i></div></div>
           </td>
           <td>11/14 <span class="meta">(79%)</span></td>
-          <td>349 ms</td>
+          <td>98 ms</td>
           <td><span class="chip active">jsdelivr</span> · <span class="chip ">gh_proxy</span> · <span class="chip ">direct</span> · <span class="chip ">ghproxy_net</span> · <span class="chip ">fastly_jsdelivr</span></td>
           <td><a href="https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/qdy/latest.js" target="_blank" rel="noopener">脚本</a></td>
         </tr>
@@ -264,11 +278,12 @@
             <div class="meta">qingliang · 2.1.0 · 本地定制</div>
           </td>
           <td><span class="badge ok">可用</span></td>
+          <td><span class="badge lossless">FLAC</span></td>
           <td>
-            <div class="score"><span>76.4</span><div class="bar"><i style="width:76%"></i></div></div>
+            <div class="score"><span>90.4</span><div class="bar"><i style="width:90%"></i></div></div>
           </td>
-          <td>12/14 <span class="meta">(86%)</span></td>
-          <td>760 ms</td>
+          <td>13/14 <span class="meta">(93%)</span></td>
+          <td>117 ms</td>
           <td><span class="chip active">jsdelivr</span> · <span class="chip ">gh_proxy</span> · <span class="chip ">direct</span> · <span class="chip ">ghproxy_net</span> · <span class="chip ">fastly_jsdelivr</span></td>
           <td><a href="https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/qingliang/latest.js" target="_blank" rel="noopener">脚本</a></td>
         </tr>
@@ -279,28 +294,30 @@
             <div class="meta">suyin · v1 · 竹佀</div>
           </td>
           <td><span class="badge ok">可用</span></td>
+          <td><span class="badge hi">Hi-Res</span></td>
           <td>
-            <div class="score"><span>85.4</span><div class="bar"><i style="width:85%"></i></div></div>
+            <div class="score"><span>99.4</span><div class="bar"><i style="width:99%"></i></div></div>
           </td>
           <td>2/2 <span class="meta">(100%)</span></td>
-          <td>536 ms</td>
+          <td>60 ms</td>
           <td><span class="chip active">jsdelivr</span> · <span class="chip ">gh_proxy</span> · <span class="chip ">direct</span> · <span class="chip ">ghproxy_net</span> · <span class="chip ">fastly_jsdelivr</span></td>
           <td><a href="https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/suyin/latest.js" target="_blank" rel="noopener">脚本</a></td>
         </tr>
         <tr>
-          <td><span class="badge candidate">候选</span></td>
+          <td><span class="badge backup">备用</span></td>
           <td>
             <div class="sname">xinghai</div>
             <div class="meta">xinghai · v3.2.23 · 万去了了 / 科学大魔王</div>
           </td>
           <td><span class="badge ok">可用</span></td>
+          <td><span class="badge hi">Hi-Res</span></td>
           <td>
-            <div class="score"><span>79.1</span><div class="bar"><i style="width:79%"></i></div></div>
+            <div class="score"><span>93.1</span><div class="bar"><i style="width:93%"></i></div></div>
           </td>
           <td>2/3 <span class="meta">(67%)</span></td>
-          <td>385 ms</td>
-          <td><span class="chip active">jsdelivr</span> · <span class="chip ">gh_proxy</span> · <span class="chip ">direct</span> · <span class="chip ">ghproxy_net</span> · <span class="chip ">fastly_jsdelivr</span></td>
-          <td><a href="https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/xinghai/latest.js" target="_blank" rel="noopener">脚本</a></td>
+          <td>84 ms</td>
+          <td><span class="chip ">jsdelivr</span> · <span class="chip active">gh_proxy</span> · <span class="chip ">direct</span> · <span class="chip ">ghproxy_net</span> · <span class="chip ">fastly_jsdelivr</span></td>
+          <td><a href="https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js" target="_blank" rel="noopener">脚本</a></td>
         </tr>
         <tr>
           <td><span class="badge candidate">候选</span></td>
@@ -309,11 +326,12 @@
             <div class="meta">xinglan · v4.0.2 · 星澜团队</div>
           </td>
           <td><span class="badge ok">可用</span></td>
+          <td><span class="badge hi">Hi-Res</span></td>
           <td>
-            <div class="score"><span>78.6</span><div class="bar"><i style="width:79%"></i></div></div>
+            <div class="score"><span>90.2</span><div class="bar"><i style="width:90%"></i></div></div>
           </td>
-          <td>10/12 <span class="meta">(83%)</span></td>
-          <td>338 ms</td>
+          <td>9/12 <span class="meta">(75%)</span></td>
+          <td>77 ms</td>
           <td><span class="chip active">jsdelivr</span> · <span class="chip ">gh_proxy</span> · <span class="chip ">direct</span> · <span class="chip ">ghproxy_net</span> · <span class="chip ">fastly_jsdelivr</span></td>
           <td><a href="https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/xinglan/latest.js" target="_blank" rel="noopener">脚本</a></td>
         </tr>
@@ -324,6 +342,7 @@
             <div class="meta">yuningxi · 版本未标注 · 作者未标注</div>
           </td>
           <td><span class="badge bad">失效</span></td>
+          <td><span class="meta">有损</span></td>
           <td>
             <div class="score"><span>4.0</span><div class="bar"><i style="width:4%"></i></div></div>
           </td>
@@ -339,6 +358,7 @@
             <div class="meta">appx64 · 版本未标注 · 作者未标注</div>
           </td>
           <td><span class="badge bad">失效</span></td>
+          <td><span class="meta">有损</span></td>
           <td>
             <div class="score"><span>0.0</span><div class="bar"><i style="width:0%"></i></div></div>
           </td>
@@ -354,6 +374,7 @@
             <div class="meta">yuxi · 版本未标注 · 作者未标注</div>
           </td>
           <td><span class="badge bad">失效</span></td>
+          <td><span class="meta">有损</span></td>
           <td>
             <div class="score"><span>0.0</span><div class="bar"><i style="width:0%"></i></div></div>
           </td>
@@ -369,6 +390,7 @@
             <div class="meta">fish-music · 版本未标注 · 作者未标注</div>
           </td>
           <td><span class="badge bad">失效</span></td>
+          <td><span class="meta">有损</span></td>
           <td>
             <div class="score"><span>0.0</span><div class="bar"><i style="width:0%"></i></div></div>
           </td>
@@ -384,6 +406,7 @@
             <div class="meta">animemusic · 版本未标注 · 作者未标注</div>
           </td>
           <td><span class="badge bad">失效</span></td>
+          <td><span class="meta">有损</span></td>
           <td>
             <div class="score"><span>0.0</span><div class="bar"><i style="width:0%"></i></div></div>
           </td>
@@ -399,6 +422,7 @@
             <div class="meta">hello-world · 版本未标注 · 作者未标注</div>
           </td>
           <td><span class="badge bad">失效</span></td>
+          <td><span class="meta">有损</span></td>
           <td>
             <div class="score"><span>0.0</span><div class="bar"><i style="width:0%"></i></div></div>
           </td>
@@ -414,6 +438,7 @@
             <div class="meta">molan · 版本未标注 · 作者未标注</div>
           </td>
           <td><span class="badge bad">失效</span></td>
+          <td><span class="meta">有损</span></td>
           <td>
             <div class="score"><span>0.0</span><div class="bar"><i style="width:0%"></i></div></div>
           </td>
@@ -429,6 +454,7 @@
             <div class="meta">lx · 版本未标注 · 作者未标注</div>
           </td>
           <td><span class="badge bad">失效</span></td>
+          <td><span class="meta">有损</span></td>
           <td>
             <div class="score"><span>0.0</span><div class="bar"><i style="width:0%"></i></div></div>
           </td>
@@ -444,6 +470,7 @@
             <div class="meta">hei · 版本未标注 · 作者未标注</div>
           </td>
           <td><span class="badge bad">失效</span></td>
+          <td><span class="meta">有损</span></td>
           <td>
             <div class="score"><span>0.0</span><div class="bar"><i style="width:0%"></i></div></div>
           </td>
@@ -459,6 +486,7 @@
             <div class="meta">gd-studio · 版本未标注 · 作者未标注</div>
           </td>
           <td><span class="badge bad">失效</span></td>
+          <td><span class="meta">有损</span></td>
           <td>
             <div class="score"><span>0.0</span><div class="bar"><i style="width:0%"></i></div></div>
           </td>
@@ -474,6 +502,7 @@
             <div class="meta">stellarwave · 版本未标注 · 作者未标注</div>
           </td>
           <td><span class="badge bad">失效</span></td>
+          <td><span class="meta">有损</span></td>
           <td>
             <div class="score"><span>0.0</span><div class="bar"><i style="width:0%"></i></div></div>
           </td>
@@ -489,6 +518,7 @@
             <div class="meta">annie · 版本未标注 · 作者未标注</div>
           </td>
           <td><span class="badge bad">失效</span></td>
+          <td><span class="meta">有损</span></td>
           <td>
             <div class="score"><span>0.0</span><div class="bar"><i style="width:0%"></i></div></div>
           </td>
@@ -504,6 +534,7 @@
             <div class="meta">huibi · 版本未标注 · 作者未标注</div>
           </td>
           <td><span class="badge bad">失效</span></td>
+          <td><span class="meta">有损</span></td>
           <td>
             <div class="score"><span>0.0</span><div class="bar"><i style="width:0%"></i></div></div>
           </td>
@@ -519,6 +550,7 @@
             <div class="meta">nianxin · 版本未标注 · 作者未标注</div>
           </td>
           <td><span class="badge bad">失效</span></td>
+          <td><span class="meta">有损</span></td>
           <td>
             <div class="score"><span>0.0</span><div class="bar"><i style="width:0%"></i></div></div>
           </td>
@@ -534,6 +566,7 @@
             <div class="meta">kulao · 版本未标注 · 作者未标注</div>
           </td>
           <td><span class="badge bad">失效</span></td>
+          <td><span class="meta">有损</span></td>
           <td>
             <div class="score"><span>0.0</span><div class="bar"><i style="width:0%"></i></div></div>
           </td>
@@ -549,6 +582,7 @@
             <div class="meta">stellarwave-new · 版本未标注 · 作者未标注</div>
           </td>
           <td><span class="badge bad">失效</span></td>
+          <td><span class="meta">有损</span></td>
           <td>
             <div class="score"><span>0.0</span><div class="bar"><i style="width:0%"></i></div></div>
           </td>

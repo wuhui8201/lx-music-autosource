@@ -25,6 +25,7 @@ import json
 import os
 import re
 import socket
+import subprocess
 import sys
 import time
 import urllib.error
@@ -292,6 +293,36 @@ def probe_all(endpoints: List[Tuple[str, int, str]], timeout: float, workers: in
     return sorted(out, key=lambda x: (not x["ok"], x["latency_ms"]))
 
 
+def inspect_quality_batch(checked: List[Dict[str, Any]], quiet: bool) -> Dict[str, Dict[str, Any]]:
+    """在只读 lx 沙箱中试运行有效脚本，提取 inited 声明的音质能力（可选增强）。"""
+    items = [{"id": i["id"], "code": i["code"]} for i in checked if i.get("script_available") and i.get("code")]
+    if not items:
+        return {}
+    inspector = BASE_DIR / "inspect_qualitys.js"
+    if not inspector.exists():
+        return {}
+    try:
+        proc = subprocess.run(
+            ["node", str(inspector)],
+            input=json.dumps(items, ensure_ascii=False),
+            capture_output=True,
+            text=True,
+            timeout=45,
+            encoding="utf-8",
+        )
+        if proc.returncode != 0:
+            log(f"音质能力检测跳过：{proc.stderr.strip()[:120]}", quiet)
+            return {}
+        data = json.loads(proc.stdout)
+        result = {d["id"]: d for d in data if isinstance(d, dict) and d.get("id")}
+        good = sum(1 for d in result.values() if d.get("lossless"))
+        log(f"音质能力检测：{len(result)} 个有效脚本，其中 {good} 个支持无损", quiet)
+        return result
+    except Exception as e:  # noqa: BLE001
+        log(f"音质能力检测不可用（已忽略）：{e}", quiet)
+        return {}
+
+
 def parse_last_update(header: Dict[str, str]) -> Optional[dt.date]:
     raw = header.get("lastupdate") or header.get("date") or ""
     m = re.search(r"(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})", raw)
@@ -340,6 +371,20 @@ def score_candidate(info: Dict[str, Any], history: Dict[str, Any], cfg: Dict[str
     if info.get("primary_bonus"):
         score += 4  # 抑制无意义的主源抖动
 
+    # 无损音质优先：支持 flac / flac24bit / hires / master 的源获得加权
+    qinfo = info.get("quality_info") or {}
+    lossless = bool(qinfo.get("lossless"))
+    flac24 = bool(qinfo.get("flac24"))
+    qualitys = qinfo.get("qualitys") or {}
+    platforms = qinfo.get("platforms") or []
+    if sel.get("prefer_lossless", True) and lossless:
+        bonus = float(sel.get("lossless_bonus", 12))
+        score += bonus
+        if flac24:
+            score += bonus * 0.35
+        if len(platforms) >= 5:
+            score += bonus * 0.15
+
     score = max(0.0, min(100.0, round(score, 1)))
     if score >= 75 and ok_rate >= 0.45:
         status = "可用"
@@ -371,6 +416,10 @@ def score_candidate(info: Dict[str, Any], history: Dict[str, Any], cfg: Dict[str
         "status": status,
         "consecutive_failures": fails,
         "stale_days": stale_days,
+        "lossless": lossless,
+        "flac24bit": flac24,
+        "qualitys": qualitys,
+        "platforms": platforms,
     }
 
 
@@ -434,6 +483,8 @@ def build_subscription(selected: List[Dict[str, Any]], cfg: Dict[str, Any], ts: 
             "score": s["score"],
             "status": s["status"],
             "tier": s["tier"],
+            "lossless": s.get("lossless", False),
+            "flac24bit": s.get("flac24bit", False),
         })
     doc = {
         "updatedAt": ts,
@@ -461,8 +512,8 @@ def build_bundle_js(
     parts: List[str] = []
     parts.append(f"""/**
  * @name         自愈聚合音源
- * @description 自动优选主备源·多线路容错·定时自愈更新（只读沙箱兼容版）
- * @version      {version}-r2
+ * @description 无损优先·自动优选主备源·多线路容错·定时自愈更新（只读沙箱兼容版）
+ * @version      {version}-r3
  * @author       lx-music-autosource
  * @homepage     {sub_url or status_url or 'https://github.com'}
  * @generated    {ts}
@@ -471,9 +522,9 @@ def build_bundle_js(
 
 /**
  * 工作原理：
- *  1. 本文件内联了当前检测到的最健康上游音源脚本（按健康评分排序）；
- *  2. 加载时拦截各上游脚本的 inited / request 事件，合并后统一向洛雪音乐注册；
- *  3. 请求 musicUrl / lyric / pic 时按顺序尝试各上游源，失败自动切换下一个；
+ *  1. 本文件内联了当前检测到的最健康且优先支持无损的上游脚本（按健康评分排序）；
+ *  2. 加载时拦截各上游脚本的 inited / request 事件，合并音质能力后统一向洛雪音乐注册；
+ *  3. 请求 musicUrl 时优先路由到声明支持目标音质（flac / flac24bit / hires / master）的源，失败再切换；
  *  4. 当本文件超过 {alert_hours} 小时未刷新时，提示更新（云端 Actions 或本地计划任务会自动刷新）。
  *
  * 订阅清单：{sub_url or '本地 sources.json'}
@@ -492,14 +543,45 @@ def build_bundle_js(
   const mergedSources = {{}};
   const loadErrors = [];
 
-  function makeProxy() {{
+  function normalizeQualitys(list) {{
+    const out = Array.from(new Set(list || []));
+    // 将社区常见的 hires/master/24bit 标记归一化为洛雪标准无损档位
+    if (out.some(function (q) {{ return /^(flac24|hires|master|24bit)$/i.test(q); }}) && out.indexOf('flac24bit') === -1) {{
+      out.push('flac24bit');
+    }}
+    if (out.some(function (q) {{ return /^(flac|flac24bit|hires|master)$/i.test(q); }}) && out.indexOf('flac') === -1) {{
+      out.push('flac');
+    }}
+    return out;
+  }}
+
+  function mergeSources(target, incoming) {{
+    const src = incoming || {{}};
+    for (const key of Object.keys(src)) {{
+      const cur = target[key];
+      const add = src[key] || {{}};
+      if (!cur) {{
+        target[key] = Object.assign({{}}, add, {{ qualitys: normalizeQualitys(add.qualitys) }});
+        continue;
+      }}
+      const qs = new Set([].concat(cur.qualitys || [], add.qualitys || []));
+      const acts = new Set([].concat(cur.actions || [], add.actions || []));
+      target[key] = Object.assign({{}}, cur, add, {{
+        qualitys: normalizeQualitys(Array.from(qs)),
+        actions: Array.from(acts),
+        name: cur.name || add.name,
+      }});
+    }}
+  }}
+
+  function makeProxy(qualitys) {{
     const proxy = Object.create(rawLx);
     Object.defineProperty(proxy, 'on', {{
       configurable: true,
       writable: true,
       value: function (event, handler) {{
         if (event === EV.request) {{
-          handlers.push(handler);
+          handlers.push({{ fn: handler, qualitys: qualitys || {{}} }});
         }} else {{
           rawLx.on.call(rawLx, event, handler);
         }}
@@ -510,7 +592,7 @@ def build_bundle_js(
       writable: true,
       value: function (event, data) {{
         if (event === EV.inited) {{
-          if (data && data.sources) Object.assign(mergedSources, data.sources);
+          mergeSources(mergedSources, data && data.sources);
           return;
         }}
         if (event === EV.updateAlert) return; // 由入口源统一提醒
@@ -520,8 +602,8 @@ def build_bundle_js(
     return proxy;
   }}
 
-  function runBundled(label, fn) {{
-    const scope = {{ lx: makeProxy() }};
+  function runBundled(label, fn, qualitys) {{
+    const scope = {{ lx: makeProxy(qualitys) }};
     scope.globalThis = scope;
     scope.window = scope;
     scope.self = scope;
@@ -531,6 +613,20 @@ def build_bundle_js(
       loadErrors.push(label + ': ' + (e && e.message ? e.message : String(e)));
     }}
   }}
+
+  function supportsQuality(entry, source, want) {{
+    const map = entry.qualitys;
+    if (!map || Object.keys(map).length === 0) return true;
+    const list = source && map[source] ? map[source] : [].concat(...Object.values(map));
+    if (list.indexOf(want) !== -1) return true;
+    if (want === 'flac24bit') {{
+      return list.some(function (q) {{ return /^(flac24|hires|master|24bit)$/i.test(q); }});
+    }}
+    if (want === 'flac') {{
+      return list.some(function (q) {{ return /^(flac24bit|flac24|hires|master)$/i.test(q); }});
+    }}
+    return false;
+  }}
 """)
 
     for idx, s in enumerate(bundle):
@@ -538,22 +634,34 @@ def build_bundle_js(
         # 去除可能存在的 shebang，避免 IIFE 内语法问题
         code = re.sub(r"^#!.*\r?\n", "", code)
         label = f"{s['name']} {s['version']}".replace("*/", "* /")
+        qualitys_json = json.dumps(s.get("qualitys") or {}, ensure_ascii=False)
+        lossless_tag = "无损" if s.get("lossless") else "普通"
         parts.append(f"""
-  // ============ 上游源 {idx + 1}/{len(bundle)}: {label} | 评分 {s['score']} ============
+  // ============ 上游源 {idx + 1}/{len(bundle)}: {label} | 评分 {s['score']} | {lossless_tag} ============
   runBundled({json.dumps(label, ensure_ascii=False)}, function (globalThis) {{
 {code}
-  }});
+  }}, {qualitys_json});
 """)
 
     parts.append(f"""
-  // 注册统一请求入口：按健康度顺序故障切换
+  // 注册统一请求入口：按目标音质优先路由，失败自动切换下一个
   rawLx.on(EV.request, function (payload) {{
+    const want = payload && payload.info && payload.info.type;
+    const source = payload && payload.source;
+    let list = handlers.slice();
+    if (want) {{
+      list.sort(function (a, b) {{
+        return (supportsQuality(b, source, want) ? 1 : 0) - (supportsQuality(a, source, want) ? 1 : 0);
+      }});
+      const capable = list.filter(function (h) {{ return supportsQuality(h, source, want); }});
+      if (capable.length) list = capable;
+    }}
     let chain = Promise.reject(new Error('no available upstream source'));
-    for (let i = 0; i < handlers.length; i++) {{
-      const handler = handlers[i];
+    for (let i = 0; i < list.length; i++) {{
+      const entry = list[i];
       chain = chain.catch(function () {{
         return Promise.resolve().then(function () {{
-          return handler(payload);
+          return entry.fn(payload);
         }});
       }});
     }}
@@ -588,6 +696,12 @@ def build_status_html(report: Dict[str, Any], cfg: Dict[str, Any]) -> str:
         tier = s.get("tier", "候选")
         badge_cls = {"主源": "primary", "备用": "backup", "候选": "candidate"}.get(tier, "candidate")
         status_cls = {"可用": "ok", "异常": "warn", "失效": "bad"}.get(s["status"], "bad")
+        if s.get("flac24bit"):
+            quality_html = '<span class="badge hi">Hi-Res</span>'
+        elif s.get("lossless"):
+            quality_html = '<span class="badge lossless">FLAC</span>'
+        else:
+            quality_html = '<span class="meta">有损</span>'
         bar = max(0, min(100, s["score"]))
         mirrors = " · ".join(
             f'<span class="chip {"active" if m["name"] == s["mirror"] else ""}">{esc(m["name"])}</span>'
@@ -601,6 +715,7 @@ def build_status_html(report: Dict[str, Any], cfg: Dict[str, Any]) -> str:
             <div class="meta">{esc(s['id'])} · {esc(s['version'] or '版本未标注')} · {esc(s['author'] or '作者未标注')}</div>
           </td>
           <td><span class="badge {status_cls}">{esc(s['status'])}</span></td>
+          <td>{quality_html}</td>
           <td>
             <div class="score"><span>{s['score']:.1f}</span><div class="bar"><i style="width:{bar:.0f}%"></i></div></div>
           </td>
@@ -645,6 +760,7 @@ def build_status_html(report: Dict[str, Any], cfg: Dict[str, Any]) -> str:
   .badge {{ display:inline-block; padding:2px 8px; border-radius:99px; font-size:11px; font-weight:600; white-space:nowrap; }}
   .primary {{ background:#dbeafe; color:#1d4ed8; }} .backup {{ background:#ede9fe; color:#6d28d9; }} .candidate {{ background:#f1f5f9; color:#475569; }}
   .ok {{ background:#dcfce7; color:#15803d; }} .warn {{ background:#fef3c7; color:#b45309; }} .bad {{ background:#fee2e2; color:#b91c1c; }}
+  .badge.lossless {{ background:#e0f2fe; color:#0369a1; }} .badge.hi {{ background:#fef3c7; color:#92400e; }}
   .score span {{ font-weight:650; margin-right:6px; }}
   .bar {{ display:inline-block; width:62px; height:6px; background:#edf1f7; border-radius:99px; overflow:hidden; vertical-align:middle; }}
   .bar i {{ display:block; height:100%; background:var(--blue); }}
@@ -677,7 +793,7 @@ def build_status_html(report: Dict[str, Any], cfg: Dict[str, Any]) -> str:
     <h2>音源健康明细</h2>
     <div style="overflow-x:auto">
     <table>
-      <thead><tr><th>层级</th><th>音源</th><th>状态</th><th>评分</th><th>API 端点</th><th>平均延迟</th><th>可用线路</th><th>地址</th></tr></thead>
+      <thead><tr><th>层级</th><th>音源</th><th>状态</th><th>音质</th><th>评分</th><th>API 端点</th><th>平均延迟</th><th>可用线路</th><th>地址</th></tr></thead>
       <tbody>{''.join(rows)}</tbody>
     </table>
     </div>
@@ -746,6 +862,10 @@ def main() -> int:
     log(f"开始检测 {len(candidates)} 个候选源（脚本 + API 端点）...", args.quiet)
     with concurrent.futures.ThreadPoolExecutor(max_workers=min(8, len(candidates))) as pool:
         checked = list(pool.map(check_one, candidates.values()))
+
+    quality_map = inspect_quality_batch(checked, args.quiet)
+    for info in checked:
+        info["quality_info"] = quality_map.get(info["id"], {})
 
     # 状态持久化：连续失败计数
     new_history: Dict[str, Any] = {}
