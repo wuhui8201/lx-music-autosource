@@ -4,6 +4,7 @@ cd /d "%~dp0"
 echo 正在推送到 https://github.com/wuhui8201/lx-music-autosource.git
 echo 首次使用会弹出 GitHub 登录窗口，请在浏览器中授权 Git Credential Manager。
 echo.
+git remote set-url origin "https://github.com:443/wuhui8201/lx-music-autosource.git"
 git push -u origin main
 if errorlevel 1 (
   echo.
