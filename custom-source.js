@@ -1,10 +1,10 @@
 /**
  * @name         自愈聚合音源
  * @description 自动优选主备源·多线路容错·定时自愈更新
- * @version      2026.12.23.1226
+ * @version      2026.12.23.1228
  * @author       lx-music-autosource
  * @homepage     https://raw.githubusercontent.com/wuhui8201/lx-music-autosource/main/custom-source.js
- * @generated    2026-12-23T20:26:15+08:00
+ * @generated    2026-12-23T20:28:08+08:00
  * @update       本文件由 keeper.py 自动生成并定时刷新，请勿手工编辑
  */
 
@@ -72,7 +72,7 @@
   }
 
 
-  // ============ 上游源 1/2: hyw v1.3.2 | 评分 84.7 ============
+  // ============ 上游源 1/2: hyw v1.3.2 | 评分 89.0 ============
   runBundled("hyw v1.3.2", function (globalThis) {
 /**
  * @name HYWmusic_公益版
@@ -585,7 +585,7 @@ checkUpdate()
   });
 
 
-  // ============ 上游源 2/2: huibq v1.2.0 | 评分 84.7 ============
+  // ============ 上游源 2/2: huibq v1.2.0 | 评分 85.0 ============
   runBundled("huibq v1.2.0", function (globalThis) {
 /*!
  * @name Huibq_lxmusic源
@@ -700,7 +700,7 @@ send(EVENT_NAMES.inited, { status: true, openDevTools: DEV_ENABLE, sources: musi
   });
 
   // 超过阈值未刷新时主动提醒（自愈任务正常情况下会自动更新本文件）
-  const BUILT_AT = 1798028781622;
+  const BUILT_AT = 1798028898820;
   const ALERT_AFTER_MS = 24 * 3600 * 1000;
   try {
     if (typeof Date !== 'undefined' && Date.now() - BUILT_AT > ALERT_AFTER_MS) {
