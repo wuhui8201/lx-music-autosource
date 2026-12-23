@@ -40,3 +40,9 @@ jobs:
           fi
           git commit -m "chore: 自动刷新自愈音源 $(date -u +'%Y-%m-%d %H:%M UTC')"
           git push
+
+      - name: 刷新 jsDelivr 加速缓存
+        run: |
+          for f in custom-source.js sources.json status.html status.json; do
+            curl -fsS "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/$f" || true
+          done
