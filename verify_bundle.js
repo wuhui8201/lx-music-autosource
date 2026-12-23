@@ -35,7 +35,6 @@ const lx = {
 };
 
 const sandbox = {
-  lx,
   console: { log() {}, warn() {}, error() {} },
   setTimeout,
   clearTimeout,
@@ -48,7 +47,13 @@ const sandbox = {
   TextDecoder,
   TextEncoder,
 };
-sandbox.globalThis = sandbox;
+// 模拟洛雪音乐沙箱：globalThis.lx 为只读属性，禁止脚本直接赋值
+Object.defineProperty(sandbox, 'lx', {
+  value: lx, writable: false, configurable: false, enumerable: true,
+});
+Object.defineProperty(sandbox, 'globalThis', {
+  value: sandbox, writable: false, configurable: false,
+});
 
 try {
   vm.runInNewContext(code, sandbox, { filename: 'custom-source.js', timeout: 8000 });

@@ -483,6 +483,8 @@ def build_bundle_js(
 
 (function () {{
   'use strict';
+  // 洛雪沙箱中 globalThis.lx 可能是只读属性，不可直接赋值；
+  // 改为通过函数参数遮蔽 globalThis，向上游脚本提供代理 lx。
   const rawLx = globalThis.lx;
   if (!rawLx) return;
   const EV = rawLx.EVENT_NAMES;
@@ -491,35 +493,42 @@ def build_bundle_js(
   const loadErrors = [];
 
   function makeProxy() {{
-    return Object.assign({{}}, rawLx, {{
-      on(event, handler) {{
+    const proxy = Object.create(rawLx);
+    Object.defineProperty(proxy, 'on', {{
+      configurable: true,
+      writable: true,
+      value: function (event, handler) {{
         if (event === EV.request) {{
           handlers.push(handler);
         }} else {{
-          rawLx.on(event, handler);
+          rawLx.on.call(rawLx, event, handler);
         }}
-      }},
-      send(event, data) {{
+      }}
+    }});
+    Object.defineProperty(proxy, 'send', {{
+      configurable: true,
+      writable: true,
+      value: function (event, data) {{
         if (event === EV.inited) {{
           if (data && data.sources) Object.assign(mergedSources, data.sources);
           return;
         }}
         if (event === EV.updateAlert) return; // 由入口源统一提醒
-        rawLx.send(event, data);
+        rawLx.send.call(rawLx, event, data);
       }}
     }});
+    return proxy;
   }}
 
   function runBundled(label, fn) {{
-    const proxy = makeProxy();
-    const backup = globalThis.lx;
-    globalThis.lx = proxy;
+    const scope = {{ lx: makeProxy() }};
+    scope.globalThis = scope;
+    scope.window = scope;
+    scope.self = scope;
     try {{
-      fn();
+      fn(scope);
     }} catch (e) {{
       loadErrors.push(label + ': ' + (e && e.message ? e.message : String(e)));
-    }} finally {{
-      globalThis.lx = backup;
     }}
   }}
 """)
@@ -531,7 +540,7 @@ def build_bundle_js(
         label = f"{s['name']} {s['version']}".replace("*/", "* /")
         parts.append(f"""
   // ============ 上游源 {idx + 1}/{len(bundle)}: {label} | 评分 {s['score']} ============
-  runBundled({json.dumps(label, ensure_ascii=False)}, function () {{
+  runBundled({json.dumps(label, ensure_ascii=False)}, function (globalThis) {{
 {code}
   }});
 """)
