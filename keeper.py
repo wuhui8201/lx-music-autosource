@@ -461,8 +461,8 @@ def build_bundle_js(
     parts: List[str] = []
     parts.append(f"""/**
  * @name         自愈聚合音源
- * @description 自动优选主备源·多线路容错·定时自愈更新
- * @version      {version}
+ * @description 自动优选主备源·多线路容错·定时自愈更新（只读沙箱兼容版）
+ * @version      {version}-r2
  * @author       lx-music-autosource
  * @homepage     {sub_url or status_url or 'https://github.com'}
  * @generated    {ts}

@@ -22,11 +22,14 @@
 | 用途 | 地址 |
 |---|---|
 | 主导入地址 | `https://raw.githubusercontent.com/wuhui8201/lx-music-autosource/main/custom-source.js` |
-| 国内加速地址 | `https://cdn.jsdelivr.net/gh/wuhui8201/lx-music-autosource@main/custom-source.js` |
+| 国内加速地址 | `https://gh-proxy.org/raw.githubusercontent.com/wuhui8201/lx-music-autosource/main/custom-source.js` |
+| 备用加速地址 | `https://ghproxy.net/https://raw.githubusercontent.com/wuhui8201/lx-music-autosource/main/custom-source.js` |
 | 订阅清单 | `https://raw.githubusercontent.com/wuhui8201/lx-music-autosource/main/sources.json` |
 | 健康状态报告 | `https://raw.githubusercontent.com/wuhui8201/lx-music-autosource/main/status.html` |
 
 导入后勾选启用并设为默认源，**重启客户端**生效。建议将「请求超时」设为 **4~6 秒**、音质设为「较高」；支持订阅的客户端 / 加载器可额外导入 `sources.json`。
+
+> **关于版本缓存**：请确保导入的脚本头部 `@version` 带 `-r2` 后缀（只读沙箱兼容版）。jsDelivr 的 `@main` 分支解析存在较长缓存延迟，可能返回旧脚本导致初始化失败，因此不再推荐作为自动更新入口；上述 `raw` 与 gh-proxy 线路均为实时拉取。
 
 ## 工作原理
 

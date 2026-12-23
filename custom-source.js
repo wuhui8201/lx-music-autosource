@@ -1,10 +1,10 @@
 /**
  * @name         自愈聚合音源
- * @description 自动优选主备源·多线路容错·定时自愈更新
- * @version      2026.12.23.1228
+ * @description 自动优选主备源·多线路容错·定时自愈更新（只读沙箱兼容版）
+ * @version      2026.12.23.2032-r2
  * @author       lx-music-autosource
  * @homepage     https://raw.githubusercontent.com/wuhui8201/lx-music-autosource/main/custom-source.js
- * @generated    2026-12-23T20:28:08+08:00
+ * @generated    2026-12-23T20:32:23+08:00
  * @update       本文件由 keeper.py 自动生成并定时刷新，请勿手工编辑
  */
 
@@ -72,611 +72,606 @@
   }
 
 
-  // ============ 上游源 1/2: hyw v1.3.2 | 评分 89.0 ============
-  runBundled("hyw v1.3.2", function (globalThis) {
-/**
- * @name HYWmusic_公益版
- * @version v1.3.2
- * @author Ryn
- * @description qq群：1094095648；965503129
- * 版本类型: 公益版脚本（免费使用）
- * @homepage https://github.com/Macrohard0001/HYWmusic_source
- * @license MIT
- * @updateUrl https://23.254.145.153/api/releases?script=HYWmusic_%E5%85%AC%E7%9B%8A%E7%89%88&scriptType=gongyi&releaseType=lx&version=v1.3.2
- *
- * 支持平台: kw、tx、kg、wy、mg、xm、ytb、bili、qs
- * 支持音质: 128k、320k、flac、flac24bit
- * 生成时间: 2026-12-10T12:16:51.769Z
- *
- * 协议参考：ikun-music-source.js + lxmusic.toside.cn/desktop/custom-source
- *   - MUSIC_QUALITY 每平台独立音质（收敛到规范标准集，高音质可直接请求由服务端解析）
- *   - actions 固定 ['musicUrl']（官方桌面/移动规范：非 local 源仅支持 musicUrl）
- *   - on handler 纯 Promise 风格：({action, source, info}) => Promise
- *   - inited 发送 status:true + sources
- *   - API_BASE 必须注入，禁止回退 localhost
+  // ============ 上游源 1/2: suyin v1 | 评分 84.6 ============
+  runBundled("suyin v1", function (globalThis) {
+/*!
+ * @name 溯音音源
+ * @description 集成QQ、网易、酷我、咪咕音乐平台 ，QQ群1078955749
+ * @version v1
+ * @author 竹佀
  */
 
-'use strict'
+const { EVENT_NAMES, request, on, send } = globalThis.lx
 
-const DEV_ENABLE = false
-const UPDATE_ENABLE = true
+// ========== 全局配置 ==========
+let QQ_API_KEY = 'oiapi-ef6133b7-ac2f-dc7d-878c-d3e207a82575'
 
-const { EVENT_NAMES, request, on, send, env, version: LX_VERSION } = globalThis.lx
+// ========== 缓存配置 ==========
+const cache = new Map()
+const CACHE_TTL = 300000 // 5分钟缓存
 
-// ====== 每平台独立音质（参考 ikun） ======
-const MUSIC_QUALITY = JSON.parse('{"kw":["128k","320k","flac","flac24bit"],"tx":["128k","320k","flac","flac24bit"],"kg":["128k","320k","flac","flac24bit"],"wy":["128k","320k","flac","flac24bit"],"mg":["128k","320k","flac","flac24bit"],"xm":["128k","320k"],"ytb":["128k","320k"],"bili":["128k","320k"],"qs":["128k","320k","flac"]}')
-const MUSIC_SOURCE = Object.keys(MUSIC_QUALITY)
-
-// ====== 运行参数 ======
-const API_BASE = 'https://23.254.145.153'
-// v1.8.0: 调度服务器白名单 —— API_SERVERS[0]=主调度(API_BASE)，其余为备用；主调度网络级失败自动切换
-const API_SERVERS = JSON.parse('["https://23.254.145.153","http://23.254.145.153"]')
-const CARD_KEY = '6C1F-53W0-GRKI-EVFG'
-
-// ====== 日志 ======
-const log = {
-  info: (...args) => { try { console.log('[HYWmusic]', ...args) } catch(e) {} },
-  error: (...args) => { try { console.error('[HYWmusic ERROR]', ...args) } catch(e) {} },
-  warn: (...args) => { try { console.warn('[HYWmusic WARN]', ...args) } catch(e) {} },
+// ========== QQ音乐配置 ==========
+const QQ_QUALITY_MAP = {
+    '128k': { br: 7, format: 'mp3' },
+    '320k': { br: 5, format: 'mp3' },
+    'flac': { br: 4, format: 'flac' },
+    'hires': { br: 3, format: 'flac' },
+    'atmos': { br: 2, format: 'flac' },
+    'master': { br: 1, format: 'flac' }
 }
 
-// ====== API_BASE 检查：禁止回退 localhost ======
-if (!API_BASE || !/^https?:\/\//.test(API_BASE)) {
-  log.error('API_BASE 未配置或格式非法: "' + API_BASE + '"，所有请求都将失败')
-  log.error('请联系发行版管理员在创建发行版时设置 metadata.apiUrl')
-}
-
-// ====== HTTP 请求（严格对齐 ikun：仅 callback 风格 request） ======
-const httpFetchOnce = (url, options = { method: 'GET' }) => {
-  return new Promise((resolve, reject) => {
-    if (!API_BASE || !/^https?:\/\//.test(API_BASE)) {
-      return reject(new Error('API_BASE 未配置或格式非法'))
-    }
-    const headers = {
-      ...(options.headers || {}),
-      'User-Agent': env ? `lx-music-${env}/${LX_VERSION}` : `lx-music-request/${LX_VERSION || '1.0.0'}`,
-    }
-    // Node http 拒绝非 Latin1 header 值：中文卡密直传会 ERR_INVALID_CHAR（请求未发出即失败）。
-    // v1.8.13: 非 ASCII 卡密以「utf8: 前缀 + encodeURIComponent」编码进头（服务端 decodeCardKeyHeader
-    // 解码），纯 ASCII 卡密原样附带；query 始终携带原始卡密（URL 解码天然支持任意字符）。
-    if (CARD_KEY) headers['X-Card-Key'] = /^[\x20-\x7E]*$/.test(CARD_KEY) ? CARD_KEY : 'utf8:' + encodeURIComponent(CARD_KEY)
-    const reqOptions = { ...options, headers }
-    if (!reqOptions.method) reqOptions.method = 'GET'
-    // 兼容 LX 沙箱 request 的两种 callback 签名：
-    //   2 参数: (err, resp)       — resp.body 包含响应体
-    //   3 参数: (err, resp, body) — body 是独立解析的响应体（needle 风格）
-    // 部分版本 resp.body 为 undefined，body 在第三个参数；两者都取以兜底
-    request(url, reqOptions, (err, resp, body) => {
-      if (err) return reject(err)
-      const respBody = (resp && resp.body !== undefined && resp.body !== null)
-        ? resp.body
-        : body
-      resolve({
-        statusCode: resp ? resp.statusCode : undefined,
-        headers: resp ? resp.headers : undefined,
-        body: respBody,
-      })
-    })
-  })
-}
-
-// ====== v1.8.0: 调度服务器故障切换 —— 仅网络级失败（请求未达/连接错误）切备用，业务错误不重试 ======
-let _srvIdx = 0
-const srvUrl = (u) => {
-  const cur = API_SERVERS[_srvIdx % API_SERVERS.length]
-  if (_srvIdx === 0 || !API_BASE || u.indexOf(API_BASE) !== 0) return u
-  return cur + u.slice(API_BASE.length)
-}
-const httpFetch = (url, options) => {
-  if (!Array.isArray(API_SERVERS) || API_SERVERS.length <= 1) return httpFetchOnce(srvUrl(url), options)
-  return new Promise((resolve, reject) => {
-    let tried = 0
-    const attempt = () => {
-      httpFetchOnce(srvUrl(url), options).then((resp) => {
-        // v1.8.52: 业务级故障转移 —— 上游 5xx（节点本地资源缺失，如热票池无该歌曲）
-        // 时切换备用调度重试；4xx（鉴权/参数）不切，属客户端侧问题
-        const st = resp && resp.statusCode
-        if (st >= 500 && tried < API_SERVERS.length - 1) {
-          tried++
-          _srvIdx = (_srvIdx + 1) % API_SERVERS.length
-          log.warn('调度服务器返回 ' + st + '，切换到备用: ' + API_SERVERS[_srvIdx])
-          attempt()
-          return
+// ========== 主事件处理器 ==========
+on(EVENT_NAMES.request, async ({ action, source, info }) => {
+    try {
+        switch (action) {
+            case 'musicUrl':
+                return await handleMusicUrl(source, info)
+            case 'search':
+                return await handleSearch(source, info)
+            default:
+                throw new Error('不支持的操作')
         }
-        resolve(resp)
-      }).catch((e) => {
-        tried++
-        if (tried >= API_SERVERS.length) { reject(e); return }
-        _srvIdx = (_srvIdx + 1) % API_SERVERS.length
-        log.warn('调度服务器网络失败，切换到备用: ' + API_SERVERS[_srvIdx])
-        attempt()
-      })
+    } catch (error) {
+        console.error(`[溯音音源] ${source} ${action} 错误:`, error.message)
+        throw error
     }
-    attempt()
-  })
+})
+
+// ========== 获取音乐URL ==========
+async function handleMusicUrl(source, info) {
+    if (!info?.musicInfo) throw new Error('需要歌曲信息')
+    
+    const musicInfo = info.musicInfo
+    const quality = info.type || '128k'
+    
+    switch (source) {
+        case 'tx':
+            return await getQqMusicUrl(musicInfo, quality)
+        case 'wy':
+            return await getWyMusicUrl(musicInfo)
+        case 'kw':
+            return await getKwMusicUrl(musicInfo, quality)
+        case 'mg':
+            return await getMgMusicUrl(musicInfo)
+        default:
+            throw new Error('不支持的平台')
+    }
 }
 
-// ====== 超时保护（保留但默认不使用，脚本内部调用） ======
-// const withTimeout = (promise, ms) => Promise.race([
-//   promise,
-//   new Promise((_, reject) => setTimeout(() => reject(new Error('请求超时(' + ms + 'ms)')), ms))
-// ])
-
-// ====== v1.7.38 内置直连接口（脚本内直连取链，成功后向服务端回报统计） ======
-// 与服务端内置接口同构：{name, platform, url(含{id}/{quality}占位), mode, field, weight, enabled}
-// 权重加权随机排序；全部直连失败自动回退服务端聚合链路（原流程语义不变）
-const EMBED_APIS = JSON.parse('[]')
-const SCRIPT_TAG = 'HYWmusic_公益版@v1.3.2'
-
-const pickEmbedApis = (source) => {
-  if (!Array.isArray(EMBED_APIS) || EMBED_APIS.length === 0) return []
-  const pool = EMBED_APIS.filter((a) => a && a.enabled !== false && a.platform === source
-    && typeof a.url === 'string' && a.url.indexOf('http') === 0)
-  const wOf = (a) => { const n = Math.round(Number(a.weight)); return Number.isFinite(n) ? Math.min(999, Math.max(0, n)) : 100 }
-  const pos = pool.filter((a) => wOf(a) > 0).map((a) => ({ a, w: wOf(a) }))
-  const zero = pool.filter((a) => wOf(a) <= 0)
-  const out = []
-  while (pos.length > 0) {
-    const total = pos.reduce((s, x) => s + x.w, 0)
-    let r = Math.random() * total
-    let idx = pos.length - 1
-    for (let i = 0; i < pos.length; i++) { r -= pos[i].w; if (r <= 0) { idx = i; break } }
-    out.push(pos[idx].a)
-    pos.splice(idx, 1)
-  }
-  return out.concat(zero)
-}
-
-const getEmbedField = (obj, path) => {
-  try {
-    return String(path || 'data.url').split('.').reduce((o, k) => (o == null ? o : o[k]), obj)
-  } catch (e) { return null }
-}
-
-const tryEmbedApi = async (api, songId, quality, songName, singer) => {
-  // v1.7.45: 代码级接口 —— 管理员自定义 buildRequest/parseResponse 注入脚本客户端直连执行
-  if (api.mode === 'code' && api.code) {
-    let fnsC = null
+// ========== QQ音乐模块 ==========
+async function getQqMusicUrl(musicInfo, quality) {
+    if (!QQ_API_KEY) throw new Error('请先配置QQ音乐API Key')
+    
+    const songId = getQqSongId(musicInfo)
+    if (!songId) throw new Error('歌曲缺少ID信息')
+    
+    const qualityConfig = QQ_QUALITY_MAP[quality] || QQ_QUALITY_MAP['128k']
+    
     try {
-      fnsC = new Function(api.code + '\n;return { buildRequest: (typeof buildRequest === "function") ? buildRequest : null, parseResponse: (typeof parseResponse === "function") ? parseResponse : null }')()
-    } catch (e) { throw new Error('代码级接口加载失败: ' + ((e && e.message) || e)) }
-    if (!fnsC || !fnsC.buildRequest) throw new Error('代码级接口缺少 buildRequest')
-    const ctxC = { url: api.url || '', params: null, platform: api.platform, songId: String(songId || ''), quality: String(quality || ''), songName: String(songName || ''), singer: String(singer || ''), songname: String(songName || '') }
-    const reqC = fnsC.buildRequest(ctxC)
-    if (!reqC || !reqC.url || !/^https?:\/\//.test(String(reqC.url))) throw new Error('代码级接口未产出合法请求')
-    const respC = await httpFetch(String(reqC.url), { method: reqC.method || 'GET', headers: reqC.headers || {} })
-    let jsonC = null
-    try { jsonC = JSON.parse((respC && respC.body) || '{}') } catch (e) { jsonC = null }
-    if (fnsC.parseResponse) {
-      let outC = null
-      try { outC = fnsC.parseResponse({ json: jsonC, body: respC && respC.body, statusCode: respC ? Number(respC.statusCode) : 0, headers: respC && respC.headers }) } catch (e) { throw new Error('代码级接口解析失败: ' + ((e && e.message) || e)) }
-      const finalC = (outC && (outC.url || outC.musicUrl)) || (typeof outC === 'string' ? outC : '')
-      if (!finalC || !/^https?:\/\//.test(String(finalC))) throw new Error('代码级接口未解析出直链')
-      return String(finalC)
+        const params = {
+            key: QQ_API_KEY,
+            type: 'json',
+            br: qualityConfig.br,
+            n: 1
+        }
+        
+        if (songId.type === 'mid') {
+            params.mid = songId.value
+        } else {
+            params.songid = songId.value
+        }
+        
+        const data = await sendRequest('https://oiapi.net/api/QQ_Music', params)
+        return extractQqAudioUrl(data)
+    } catch (error) {
+        return await tryQqQualityFallback(songId, qualityConfig.br)
     }
-    const stackC = [jsonC]
-    while (stackC.length) {
-      const curC = stackC.shift()
-      if (typeof curC === 'string' && /^https?:\/\//.test(curC)) return curC
-      if (curC && typeof curC === 'object') { for (const k in curC) stackC.push(curC[k]) }
-    }
-    throw new Error('代码级接口未找到直链')
-  }
-  // v1.7.38: 音质 token 映射（{q} 占位 + qualityMap；无映射时退回原音质值）
-  const qToken = (api.qualityMap && api.qualityMap[String(quality || '').toLowerCase()]) || String(quality || '')
-  const url = api.url
-    .replace('{id}', encodeURIComponent(String(songId || '')))
-    .replace('{quality}', encodeURIComponent(String(quality || '')))
-    .replace(/{q}/g, encodeURIComponent(qToken))
-  if (!/^https?:\/\//.test(url)) throw new Error('直连接口URL非法')
-  const resp = await httpFetch(url, { method: 'GET' })
-  if (api.mode === 'direct') {
-    // 响应即音频流/302：取最终跳转 URL（客户端未跟随 302 时回退请求 URL 本身）
-    const st = resp ? Number(resp.statusCode) : 0
-    if (st === 403 || st === 404 || st === 410 || st === 451) throw new Error('直连接口拒绝(' + st + ')')
-    const finalUrl = (resp && resp.url)
-      || (resp && resp.headers && (resp.headers.location || resp.headers.Location))
-      || url
-    if (!/^https?:\/\//.test(String(finalUrl))) throw new Error('直连接口未取得直链')
-    return String(finalUrl)
-  }
-  let body = resp && resp.body
-  if (typeof body === 'string') {
-    try { body = JSON.parse(body) } catch (e) { throw new Error('直连接口返回非 JSON') }
-  }
-  const out = getEmbedField(body, api.field)
-  if (!out || !/^https?:\/\//.test(String(out))) throw new Error('直连接口无直链')
-  return String(out)
 }
 
-const reportEmbedStats = (source, apiName, quality, songId, ok, errMsg) => {
-  // v1.7.42 直连请求明细回报（用户指令：id,platform,quality,是否success 等）——
-  // 成功与失败均回报；异步信标不等待不阻塞，任何异常静默（统计通道不影响播放）
-  try {
-    const q = 'v=' + encodeURIComponent(SCRIPT_TAG)
-      + '&platform=' + encodeURIComponent(source)
-      + '&s=' + encodeURIComponent(String(apiName || '').slice(0, 60))
-      + '&q=' + encodeURIComponent(String(quality || '').slice(0, 20))
-      + '&id=' + encodeURIComponent(String(songId || '').slice(0, 80))
-      + '&ok=' + (ok === false ? '0' : '1')
-      + (errMsg ? '&err=' + encodeURIComponent(String(errMsg).slice(0, 120)) : '')
-    request(API_BASE + '/api/music/script-stats?' + q, { method: 'GET', timeout: 4000 }, () => {})
-  } catch (e) {}
+function getQqSongId(musicInfo) {
+    const mid = musicInfo.meta?.qq?.mid || 
+               musicInfo.meta?.mid || 
+               musicInfo.songmid ||
+               (musicInfo.id && typeof musicInfo.id === 'string' && !/^\d+$/.test(musicInfo.id) ? musicInfo.id : null)
+    
+    if (mid) return { type: 'mid', value: mid }
+    
+    const songid = musicInfo.meta?.qq?.songid || 
+                  musicInfo.meta?.songid || 
+                  (musicInfo.id && /^\d+$/.test(musicInfo.id) ? parseInt(musicInfo.id) : null)
+    
+    if (songid) return { type: 'songid', value: songid }
+    
+    return null
 }
 
-const tryEmbedApis = async (source, songId, quality, songName, singer) => {
-  const apis = pickEmbedApis(source)
-  for (const api of apis) {
-    try {
-      const out = await tryEmbedApi(api, songId, quality, songName, singer)
-      log.info('内置直连命中[' + (api.name || api.platform) + '] ' + source + ' ' + quality)
-      reportEmbedStats(source, api.name || api.platform, quality, songId, true)
-      return out
-    } catch (e) {
-      // v1.7.42 失败同样回报明细（ok=0 + 错误摘要），服务端标记「直连请求」计入日志
-      reportEmbedStats(source, api.name || api.platform, quality, songId, false, (e && e.message) || String(e || ''))
+function extractQqAudioUrl(data) {
+    if (data?.music) return data.music
+    if (data?.url) return data.url
+    if (data?.message) {
+        const match = data.message.match(/音频链接：(.+?)(?:\n|$)/)
+        if (match && match[1]) return match[1]
     }
-  }
-  return null
+    throw new Error('未找到音频链接')
 }
 
-// ====== musicInfo 字段收集：透传完整字段 ======
-const collectMusicInfoParams = (musicInfo, platform) => {
-  if (!musicInfo) return {}
-  const params = {}
-  const songId = musicInfo.songmid || musicInfo.songId || musicInfo.id || musicInfo.hash
-    || musicInfo.rid || musicInfo.musicId || musicInfo.copyrightId || musicInfo.songid || ''
-  if (songId) params.songId = songId
-  if (musicInfo.songmid) params.songmid = musicInfo.songmid
-  if (musicInfo.hash) params.hash = musicInfo.hash
-
-  const fields = ['albumAudioId', 'strMediaMid', 'mediaMid', 'copyrightId', 'rid', 'musicId',
-    'albumId', 'albumName', 'albumMid', 'songname', 'songName', 'name', 'singer', 'singers', 'artist',
-    'interval', 'duration'] // v1.7.2: 时长透传 —— 服务端真实音质核验（码率估算）依赖 interval/duration
-  for (const f of fields) {
-    if (musicInfo[f] !== undefined && musicInfo[f] !== null && musicInfo[f] !== '') params[f] = musicInfo[f]
-    if (musicInfo.meta && musicInfo.meta[f] !== undefined && musicInfo.meta[f] !== null && musicInfo.meta[f] !== '') params[f] = musicInfo.meta[f]
-  }
-  params.platform = platform
-  params.source = platform  // 兼容 /api/music/info（仅读 source，不读 platform）
-  return params
-}
-
-// ====== 获取音乐 URL（GET + query 参数，服务端仅支持 GET） ======
-const handleGetMusicUrl = async (source, musicInfo, quality) => {
-  // v1.7.38: 内置直连接口优先 —— 用户设备直连取链（区域锁类接口仅用户侧可达、
-  // 同时减轻服务端转发/等待压力），全部失败再走服务端聚合链路
-  const embedSongId = musicInfo
-    ? (musicInfo.songmid || musicInfo.songId || musicInfo.id || musicInfo.hash
-      || musicInfo.rid || musicInfo.copyrightId || musicInfo.songid || '')
-    : ''
-  if (embedSongId && EMBED_APIS.length > 0) {
-    // v1.7.45: 透传歌名/歌手 —— 代码级接口多为搜索模式（msg=songName），URL 行不受影响
-    const embedSingerRaw = musicInfo && musicInfo.singer
-    const embedUrl = await tryEmbedApis(source, embedSongId, quality,
-      String((musicInfo && (musicInfo.name || musicInfo.songname)) || ''),
-      Array.isArray(embedSingerRaw) ? embedSingerRaw.join(',') : String((embedSingerRaw || '')))
-    if (embedUrl) return embedUrl
-  }
-  const params = collectMusicInfoParams(musicInfo, source)
-  if (quality) params.quality = quality
-  if (CARD_KEY) params.key = CARD_KEY
-
-  const query = Object.entries(params)
-    .filter(([, v]) => v !== undefined && v !== null && v !== '')
-    .map(([k, v]) => k + '=' + encodeURIComponent(String(v)))
-    .join('&')
-  const url = API_BASE + '/api/music/url' + (query ? '?' + query : '')
-
-  const resp = await httpFetch(url, { method: 'GET' })
-  let respBody = resp && resp.body
-  if (typeof respBody === 'string') {
-    try { respBody = JSON.parse(respBody) } catch (e) {
-      throw new Error('服务端返回非 JSON 数据')
+async function tryQqQualityFallback(songId, originalBr) {
+    const brValues = [1, 2, 3, 4, 5, 7]
+    
+    for (const br of brValues) {
+        if (br === originalBr) continue
+        
+        try {
+            const params = {
+                key: QQ_API_KEY,
+                type: 'json',
+                br: br,
+                n: 1
+            }
+            
+            if (songId.type === 'mid') {
+                params.mid = songId.value
+            } else {
+                params.songid = songId.value
+            }
+            
+            const data = await sendRequest('https://oiapi.net/api/QQ_Music', params)
+            return extractQqAudioUrl(data)
+        } catch (error) {
+            continue
+        }
     }
-  }
-  if (!respBody || typeof respBody !== 'object') {
-    throw new Error('空响应')
-  }
-  switch (respBody.code) {
-    case 200:
-      return respBody.url || respBody.data || respBody
-    case 401:
-    case 403:
-      throw new Error(respBody.message || '鉴权失败')
-    case 429:
-      throw new Error('请求过速')
-    case 500:
-      throw new Error(respBody.message || '服务器错误')
-    default:
-      throw new Error(respBody.message || ('未知错误 code=' + respBody.code))
-  }
+    
+    throw new Error('所有音质尝试均失败')
 }
 
-// ====== 获取歌词 ======
-// v1.8.12: 直链优先 —— 浏览器/客户端直连 GDStudio 歌词接口（不经本站服务器，减轻服务端压力），
-// 失败再走服务端 /api/music/info 聚合链路。官方客户端因 actions=['musicUrl'] 不调用本方法
-// （见 sources 构建），此处优化仅作用于声明了全 actions 的第三方分支客户端，零回归风险。
-const GD_SOURCE_MAP = { wy: 'netease', tx: 'qqmusic', kw: 'kuwo', kg: 'kugou', mg: 'migu' }
-const tryDirectLyric = async (source, musicInfo) => {
-  const songId = musicInfo ? (musicInfo.songmid || musicInfo.songId || musicInfo.id || musicInfo.rid || musicInfo.copyrightId || musicInfo.songid || '') : ''
-  const gd = GD_SOURCE_MAP[source]
-  if (!songId || !gd) return null
-  try {
-    const url = 'https://music-api.gdstudio.xyz/api.php?types=lyric&source=' + encodeURIComponent(gd) + '&id=' + encodeURIComponent(String(songId))
-    const resp = await httpFetch(url, { method: 'GET', timeout: 6000 })
-    let body = resp && resp.body
-    if (typeof body === 'string') { try { body = JSON.parse(body) } catch (e) { body = null } }
-    if (body && typeof body.lyric === 'string' && body.lyric.trim()) {
-      log.info('歌词直连命中[GD] ' + source)
-      return { lyric: body.lyric, tlyric: body.tlyric || null, rlyric: body.romalrc || body.rlyric || null, lxlyric: null }
+// ========== 网易云音乐模块 ==========
+async function getWyMusicUrl(musicInfo) {
+    const songId = musicInfo.songmid || musicInfo.id
+    if (!songId) throw new Error('缺少ID')
+    
+    const data = await sendRequest(`https://oiapi.net/api/Music_163?id=${songId}`)
+    
+    if (data.code === 0 && data.data) {
+        const song = Array.isArray(data.data) ? data.data[0] : data.data
+        if (song.url) return song.url
     }
-  } catch (e) { /* 直连失败静默，走服务端兜底 */ }
-  return null
+    throw new Error('获取失败')
 }
-const handleGetLyric = async (source, musicInfo) => {
-  const direct = await tryDirectLyric(source, musicInfo)
-  if (direct) return direct
-  const params = collectMusicInfoParams(musicInfo, source)
-  params.action = 'lyric'
-  if (CARD_KEY) params.key = CARD_KEY
-  try {
-    const query = Object.entries(params)
-      .filter(([, v]) => v !== undefined && v !== null && v !== '')
-      .map(([k, v]) => k + '=' + encodeURIComponent(String(v)))
-      .join('&')
-    const url = API_BASE + '/api/music/info' + (query ? '?' + query : '')
-    const resp = await httpFetch(url, { method: 'GET' })
-    let respBody = resp && resp.body
-    if (typeof respBody === 'string') {
-      try { respBody = JSON.parse(respBody) } catch (e) { respBody = null }
+
+// ========== 酷我音乐模块 ==========
+const KW_QUALITY_MAP = {
+    'flac': 1,   // 无损
+    '320k': 2,   // 高品质
+    '128k': 3    // 标准
+}
+
+async function getKwMusicUrl(musicInfo, quality) {
+    if (!musicInfo.name) throw new Error('需要歌曲名')
+    
+    const cacheKey = `kw_${musicInfo.name}_${musicInfo.albumName || ''}_${musicInfo.singer || ''}_${quality}`
+    if (cache.has(cacheKey)) {
+        const cached = cache.get(cacheKey)
+        if (Date.now() - cached.timestamp < CACHE_TTL) {
+            return cached.url
+        }
     }
-    if (!respBody || respBody.code !== 200) return { lyric: '', tlyric: null, rlyric: null, lxlyric: null }
-    const data = respBody.data || respBody
+    
+    const br = KW_QUALITY_MAP[quality] || 3
+    const searchPriority = getSearchPriority(musicInfo)
+    
+    for (const term of searchPriority) {
+        try {
+            console.log(`[溯音音源-酷我] 尝试搜索: ${term.keyword} (严格: ${term.strict}) 音质: ${quality}`)
+            const url = await fetchKwAudio(term.keyword, br, term.strict ? musicInfo : null)
+            if (url) {
+                cache.set(cacheKey, { url, timestamp: Date.now() })
+                return url
+            }
+        } catch (error) {
+            console.log(`[溯音音源-酷我] 搜索失败: ${term.keyword} - ${error.message}`)
+        }
+    }
+    
+    throw new Error('无法获取音频链接')
+}
+
+async function fetchKwAudio(keyword, br, checkInfo = null) {
+    const data = await sendRequest('https://oiapi.net/api/Kuwo', {
+        msg: keyword,
+        n: 1,
+        br: br
+    })
+    
+    if (data.data?.url) {
+        if (checkInfo && !checkKwMatch(data, checkInfo)) {
+            throw new Error('歌曲信息不匹配')
+        }
+        return data.data.url
+    }
+    
+    if (data.message) {
+        const match = data.message.match(/音乐链接：(\S+)/)
+        if (match) {
+            if (checkInfo) {
+                const songInfo = parseKwFromMessage(data.message)
+                if (songInfo && !checkKwMatch(songInfo, checkInfo)) {
+                    throw new Error('歌曲信息不匹配')
+                }
+            }
+            return match[1]
+        }
+    }
+    
+    throw new Error('未找到链接')
+}
+
+function checkKwMatch(apiData, musicInfo) {
+    const apiTitle = (apiData.song || apiData.data?.song || '').toLowerCase()
+    const apiArtist = (apiData.singer || apiData.data?.singer || '').toLowerCase()
+    const apiAlbum = (apiData.album || apiData.data?.album || '').toLowerCase()
+    
+    const songName = (musicInfo.name || '').toLowerCase()
+    const singer = (musicInfo.singer || '').toLowerCase()
+    const album = ((musicInfo.albumName || musicInfo.album) || '').toLowerCase()
+    
+    if (!apiTitle.includes(songName) && !songName.includes(apiTitle)) {
+        return false
+    }
+    
+    if (album && apiAlbum && !apiAlbum.includes(album) && !album.includes(apiAlbum)) {
+        return false
+    }
+    
+    if (singer && apiArtist && !apiArtist.includes(singer) && !singer.includes(apiArtist)) {
+        return false
+    }
+    
+    return true
+}
+
+function parseKwFromMessage(message) {
+    if (!message) return null
+    
+    const lines = message.split('\n')
+    const result = {}
+    
+    for (const line of lines) {
+        if (line.includes('歌名：')) {
+            result.song = line.replace('歌名：', '').trim()
+        } else if (line.includes('歌手：')) {
+            result.singer = line.replace('歌手：', '').trim()
+        } else if (line.includes('专辑：')) {
+            result.album = line.replace('专辑：', '').trim()
+        }
+    }
+    
+    return result.song ? result : null
+}
+
+// ========== 咪咕音乐模块 ==========
+async function getMgMusicUrl(musicInfo) {
+    if (!musicInfo.name) throw new Error('需要歌曲名称')
+    
+    const cacheKey = `mg_${musicInfo.name}_${musicInfo.albumName || ''}_${musicInfo.singer || ''}`
+    if (cache.has(cacheKey)) {
+        const cached = cache.get(cacheKey)
+        if (Date.now() - cached.timestamp < CACHE_TTL) {
+            return cached.url
+        }
+    }
+    
+    const searchPriority = getSearchPriority(musicInfo)
+    
+    for (const term of searchPriority) {
+        try {
+            console.log(`[溯音音源-咪咕] 尝试搜索: ${term.keyword} (严格: ${term.strict})`)
+            const data = await sendRequest('https://api.xcvts.cn/api/music/migu', {
+                gm: term.keyword,
+                n: 1,
+                num: 1,
+                type: 'json'
+            })
+            
+            if (data.code === 200 && data.music_url) {
+                if (term.strict && !checkMgMatch(data, musicInfo)) {
+                    console.log(`[溯音音源-咪咕] 信息不匹配: ${data.title} vs ${musicInfo.name}`)
+                    throw new Error('歌曲信息不匹配')
+                }
+                
+                cache.set(cacheKey, { url: data.music_url, timestamp: Date.now() })
+                return data.music_url
+            }
+        } catch (error) {
+            console.log(`[溯音音源-咪咕] 搜索失败: ${term.keyword} - ${error.message}`)
+        }
+    }
+    
+    throw new Error('未找到咪咕音乐链接')
+}
+
+function checkMgMatch(apiData, musicInfo) {
+    const apiTitle = (apiData.title || '').toLowerCase()
+    const apiArtist = (apiData.artist || '').toLowerCase()
+    const apiAlbum = (apiData.album || '').toLowerCase()
+    
+    const songName = (musicInfo.name || '').toLowerCase()
+    const singer = (musicInfo.singer || '').toLowerCase()
+    const album = ((musicInfo.albumName || musicInfo.album) || '').toLowerCase()
+    
+    if (!apiTitle.includes(songName) && !songName.includes(apiTitle)) {
+        return false
+    }
+    
+    if (album && apiAlbum && !apiAlbum.includes(album) && !album.includes(apiAlbum)) {
+        return false
+    }
+    
+    if (singer && apiArtist && !apiArtist.includes(singer) && !singer.includes(apiArtist)) {
+        return false
+    }
+    
+    return true
+}
+
+// ========== 搜索功能 ==========
+async function handleSearch(source, info) {
+    if (!info?.keyword) throw new Error('需要搜索关键词')
+    
+    const keyword = info.keyword.trim()
+    const page = info.page || 1
+    const limit = Math.min(info.limit || 20, 30)
+    
+    switch (source) {
+        case 'kw':
+            return await searchKwMusic(keyword, page, limit)
+        case 'mg':
+            return await searchMgMusic(keyword, page, limit)
+        default:
+            throw new Error('该平台不支持搜索')
+    }
+}
+
+async function searchKwMusic(keyword, page, limit) {
+    const results = []
+    const maxPages = Math.ceil(limit / 5)
+    
+    for (let i = page; i <= maxPages && results.length < limit; i++) {
+        try {
+            const data = await sendRequest('https://oiapi.net/api/Kuwo', {
+                msg: keyword,
+                n: i
+            })
+            
+            const song = parseKwSong(data)
+            if (song) {
+                results.push(song)
+            }
+        } catch {}
+    }
+    
+    if (results.length === 0) throw new Error('未找到相关歌曲')
+    return results
+}
+
+async function searchMgMusic(keyword, page, limit) {
+    const results = []
+    
+    for (let i = page; i <= page + 2 && results.length < limit; i++) {
+        try {
+            const data = await sendRequest('https://api.xcvts.cn/api/music/migu', {
+                gm: keyword,
+                n: i,
+                num: 1,
+                type: 'json'
+            })
+            
+            if (data.code === 200) {
+                results.push({
+                    name: data.title || keyword,
+                    singer: data.artist || '',
+                    albumName: data.album || '',
+                    id: `mg_${Date.now()}_${Math.random().toString(36).slice(2)}`,
+                    source: 'mg',
+                    interval: data.duration || '00:00'
+                })
+            }
+        } catch {}
+    }
+    
+    if (results.length === 0) throw new Error('未找到相关歌曲')
+    return results
+}
+
+// ========== 核心工具函数 ==========
+function getSearchPriority(musicInfo) {
+    const priority = []
+    
+    // 第一优先级：歌名 + 专辑
+    if (musicInfo.albumName || musicInfo.album) {
+        const album = musicInfo.albumName || musicInfo.album
+        const keyword = cleanText(musicInfo.name + album)
+        if (keyword) {
+            priority.push({
+                keyword: keyword,
+                strict: true,
+                type: 'name+album'
+            })
+        }
+    }
+    
+    // 第二优先级：歌名 + 歌手
+    if (musicInfo.singer) {
+        const keyword = cleanText(musicInfo.name + musicInfo.singer)
+        if (keyword) {
+            priority.push({
+                keyword: keyword,
+                strict: true,
+                type: 'name+singer'
+            })
+        }
+    }
+    
+    // 第三优先级：仅歌名
+    const keyword = cleanText(musicInfo.name)
+    if (keyword) {
+        priority.push({
+            keyword: keyword,
+            strict: false,
+            type: 'name'
+        })
+    }
+    
+    return priority
+}
+
+function parseKwSong(data) {
+    const songInfo = data.data || data
+    if (!songInfo?.song) {
+        if (data.message) {
+            const parsed = parseKwFromMessage(data.message)
+            if (parsed?.song) {
+                songInfo.song = parsed.song
+                songInfo.singer = parsed.singer
+                songInfo.album = parsed.album
+            }
+        }
+    }
+    
+    if (!songInfo?.song) return null
+    
+    const duration = parseInt(songInfo.time) || 0
+    const minutes = Math.floor(duration / 60)
+    const seconds = duration % 60
+    
     return {
-      lyric: data.lyric || '',
-      tlyric: data.tlyric || null,
-      rlyric: data.rlyric || null,
-      lxlyric: data.lxlyric || null,
+        name: songInfo.song,
+        singer: songInfo.singer || '',
+        albumName: songInfo.album || '',
+        id: songInfo.rid || `kw_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`,
+        source: 'kw',
+        interval: `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`,
+        meta: {
+            picture: songInfo.picture || ''
+        }
     }
-  } catch (e) {
-    return { lyric: '', tlyric: null, rlyric: null, lxlyric: null }
-  }
 }
 
-// ====== 获取封面 ======
-// v1.8.12: 直链优先 —— 客户端直连 GDStudio 封面接口（types=pic），失败再走服务端聚合
-const tryDirectPic = async (source, musicInfo) => {
-  const songId = musicInfo ? (musicInfo.songmid || musicInfo.songId || musicInfo.id || musicInfo.rid || musicInfo.copyrightId || musicInfo.songid || '') : ''
-  const gd = GD_SOURCE_MAP[source]
-  if (!songId || !gd) return ''
-  try {
-    const url = 'https://music-api.gdstudio.xyz/api.php?types=pic&source=' + encodeURIComponent(gd) + '&id=' + encodeURIComponent(String(songId)) + '&size=500'
-    const resp = await httpFetch(url, { method: 'GET', timeout: 6000 })
-    let body = resp && resp.body
-    if (typeof body === 'string') { try { body = JSON.parse(body) } catch (e) { body = null } }
-    const pic = body && (body.url || body.pic)
-    if (pic && /^https?:\/\//.test(String(pic))) {
-      log.info('封面直连命中[GD] ' + source)
-      return String(pic)
-    }
-  } catch (e) { /* 直连失败静默，走服务端兜底 */ }
-  return ''
-}
-const handleGetPic = async (source, musicInfo) => {
-  const direct = await tryDirectPic(source, musicInfo)
-  if (direct) return direct
-  const params = collectMusicInfoParams(musicInfo, source)
-  params.action = 'pic'
-  if (CARD_KEY) params.key = CARD_KEY
-  try {
-    const query = Object.entries(params)
-      .filter(([, v]) => v !== undefined && v !== null && v !== '')
-      .map(([k, v]) => k + '=' + encodeURIComponent(String(v)))
-      .join('&')
-    const url = API_BASE + '/api/music/info' + (query ? '?' + query : '')
-    const resp = await httpFetch(url, { method: 'GET' })
-    let respBody = resp && resp.body
-    if (typeof respBody === 'string') {
-      try { respBody = JSON.parse(respBody) } catch (e) { return '' }
-    }
-    if (!respBody || respBody.code !== 200) return ''
-    const data = respBody.data || respBody
-    return data.pic || data.url || ''
-  } catch (e) { return '' }
+function sendRequest(baseUrl, params = {}) {
+    return new Promise((resolve, reject) => {
+        const query = Object.keys(params)
+            .map(k => `${k}=${encodeURIComponent(params[k])}`)
+            .join('&')
+        const url = `${baseUrl}${query ? '?' + query : ''}`
+        
+        request(url, {
+            method: 'GET',
+            timeout: 8000
+        }, (err, resp) => {
+            if (err) {
+                reject(new Error(`请求失败: ${err.message}`))
+                return
+            }
+            
+            try {
+                const data = typeof resp.body === 'string' ? JSON.parse(resp.body) : resp.body
+                resolve(data)
+            } catch (e) {
+                reject(new Error('响应格式错误'))
+            }
+        })
+    })
 }
 
-// ====== on request（严格对齐 ikun：纯 Promise 风格，无 withTimeout） ======
-on(EVENT_NAMES.request, ({ action, source, info }) => {
-  switch (action) {
-    case 'musicUrl':
-      return handleGetMusicUrl(source, info.musicInfo, info.type)
-    case 'lyric':
-      return handleGetLyric(source, info.musicInfo)
-    case 'pic':
-      return handleGetPic(source, info.musicInfo)
-    default:
-      return Promise.reject('action not support: ' + action)
-  }
+function cleanText(text) {
+    if (!text) return ''
+    return text
+        .replace(/\(\s*Live\s*\)/gi, '')
+        .replace(/\([^)]*\)/g, '')
+        .replace(/\s+/g, '')
+        .replace(/[^\w\u4e00-\u9fa5]/g, '')
+        .trim()
+}
+
+// ========== 配置界面 ==========
+on(EVENT_NAMES.showConfigView, () => {
+    const view = {
+        title: '溯音音源配置',
+        width: 450,
+        height: 200,
+        config: [{
+            key: 'qq_api_key',
+            type: 'input',
+            title: 'QQ音乐API Key',
+            placeholder: '输入oiapi密钥',
+            value: QQ_API_KEY,
+            description: '用于获取QQ音乐的高品质音源'
+        }],
+        onSave: (config) => {
+            QQ_API_KEY = config.qq_api_key.trim()
+            return {
+                result: true,
+                message: QQ_API_KEY ? '密钥已保存' : '密钥已清空'
+            }
+        }
+    }
+    
+    send(EVENT_NAMES.showConfigView, view)
 })
 
-// ====== 构建 sources（每平台独立 qualitys，参考 ikun） ======
-// v1.5.16：actions 固定 ['musicUrl'] —— 官方桌面/移动规范均规定非 local 源仅支持
-// musicUrl；声明 lyric/pic 会被官方客户端过滤，且可能导致严格第三方客户端初始化失败。
-const musicSources = {}
-MUSIC_SOURCE.forEach((item) => {
-  musicSources[item] = {
-    name: item,
-    type: 'music',
-    actions: ['musicUrl'],
-    qualitys: MUSIC_QUALITY[item],
-  }
-})
+// ========== 初始化 ==========
+const registeredSources = {
+    tx: {
+        name: 'QQ音乐',
+        type: 'music',
+        actions: ['musicUrl'],
+        qualitys: Object.keys(QQ_QUALITY_MAP),
+        features: ['idOnly'],
+        defaultQuality: '128k'
+    },
+    wy: {
+        name: '网易云音乐',
+        type: 'music',
+        actions: ['musicUrl'],
+        qualitys: ['128k', '320k', 'flac']
+    },
+    kw: {
+        name: '酷我音乐',
+        type: 'music',
+        actions: ['musicUrl', 'search'],
+        qualitys: ['128k', '320k', 'flac'],
+        supportSearchSuggestions: true
+    },
+    mg: {
+        name: '咪咕音乐',
+        type: 'music',
+        actions: ['musicUrl', 'search'],
+        qualitys: ['128k', '320k'],
+        supportSearchSuggestions: false
+    }
+}
 
-// ====== 发送 inited（参考 ikun：status: true + openDevTools） ======
 send(EVENT_NAMES.inited, {
-  status: true,
-  openDevTools: DEV_ENABLE,
-  sources: musicSources,
+    openDevTools: false,
+    sources: registeredSources
 })
 
-// ====== 更新检查（v1.3.5+：inited 后异步调用，发现新版本发 updateAlert） ======
-const SCRIPT_VERSION = 'v1.3.2'
-const UPDATE_URL = 'https://23.254.145.153/api/releases?script=HYWmusic_%E5%85%AC%E7%9B%8A%E7%89%88&scriptType=gongyi&releaseType=lx&version=' + SCRIPT_VERSION
-
-const parseVer = (s) => {
-  const m = String(s || '').match(/\d+(?:\.\d+)+/)
-  if (!m) return null
-  return m[0].split('.').map((n) => parseInt(n, 10))
-}
-
-const cmpVer = (a, b) => {
-  const va = parseVer(a)
-  const vb = parseVer(b)
-  if (!va || !vb) return 0
-  const len = Math.max(va.length, vb.length)
-  for (let i = 0; i < len; i++) {
-    const x = va[i] || 0
-    const y = vb[i] || 0
-    if (x > y) return 1
-    if (x < y) return -1
-  }
-  return 0
-}
-
-const checkUpdate = async () => {
-  try {
-    if (!UPDATE_ENABLE) return
-    log.info('检查更新: ' + UPDATE_URL)
-    // v1.4.14 修复：httpFetch resolve 的是 { statusCode, headers, body } 包装对象，
-    // 旧模板误将包装对象整体 JSON.parse（等价于 parse "[object Object]"），
-    // 必然抛 SyntaxError 静默 return —— 导致所有脚本更新检查永远失效、
-    // 用户端永远收不到新版本提示（旧脚本用户长期滞留旧版）。
-    const resp = await httpFetch(UPDATE_URL, { method: 'GET' })
-    if (!resp || resp.statusCode !== 200) return
-    let respBody = resp.body
-    if (typeof respBody === 'string') {
-      try { respBody = JSON.parse(respBody) } catch (e) { return }
-    }
-    if (!respBody || typeof respBody !== 'object') return
-    if (respBody.code !== 200 || !respBody.data || !respBody.data.version) return
-    const latestVersion = respBody.data.version
-    if (cmpVer(latestVersion, SCRIPT_VERSION) > 0) {
-      // 服务端返回相对路径，需补全为绝对 URL
-      const absUrl = respBody.data.url && String(respBody.data.url).indexOf('http') === 0
-        ? respBody.data.url
-        : API_BASE + (respBody.data.url || '')
-      log.info('发现新版本 ' + latestVersion + ' -> ' + absUrl)
-      send(EVENT_NAMES.updateAlert, {
-        log: respBody.data.updateLog || ('发现新版本 ' + latestVersion),
-        updateUrl: absUrl,
-      })
-    } else {
-      log.info('当前已是最新版本: ' + SCRIPT_VERSION)
-    }
-  } catch (e) {
-    log.warn('更新检查失败: ' + (e && e.message))
-  }
-}
-
-// 异步调用（不阻塞 inited；失败静默，不影响正常音源功能）
-checkUpdate()
-
+console.log('[溯音音源] v1 已加载 - 支持QQ、网易、酷我、咪咕音乐')
   });
 
 
-  // ============ 上游源 2/2: huibq v1.2.0 | 评分 85.0 ============
-  runBundled("huibq v1.2.0", function (globalThis) {
-/*!
- * @name Huibq_lxmusic源
- * @description Github搜索“洛雪音乐音源”，禁止批量下载！
- * @version v1.2.0
- * @author Huibq
+  // ============ 上游源 2/2: changqing 1.3.0 | 评分 83.3 ============
+  runBundled("changqing 1.3.0", function (globalThis) {
+/**
+ * @name 长青SVIP音源
+ * @description 音源更新，关注微信公众号: 元力菌
+ * @version 1.3.0
+ * @author SVIP
+ * @mail 微信公众号: 元力菌
+ * @homepage 微信公众号: 元力菌
+ * @update_url https://13413.kstore.vip/lxmusic/changqing.json
  */
-const DEV_ENABLE = false
-const API_URL = 'https://lxmusicapi.onrender.com'
-const API_KEY = 'share-v3'
-const MUSIC_QUALITY = {
-  kw: ['128k', '320k'],
-  kg: ['128k', '320k'],
-  tx: ['128k', '320k'],
-  wy: ['128k', '320k'],
-  mg: ['128k', '320k'],
-}
-const MUSIC_SOURCE = Object.keys(MUSIC_QUALITY)
-const { EVENT_NAMES, request, on, send, utils, env, version } = globalThis.lx
-const httpFetch = (url, options = { method: 'GET' }) => {
-  return new Promise((resolve, reject) => {
-    request(url, options, (err, resp) => {
-      if (err) return reject(err)
-      resolve(resp)
-    })
-  })
-}
-const handleGetMusicUrl = async (source, musicInfo, quality) => {
-  const songId = musicInfo.hash ?? musicInfo.songmid
-
-  const request = await httpFetch(`${API_URL}/url/${source}/${songId}/${quality}`, {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-      'User-Agent': `${env ? `lx-music-${env}/${version}` : `lx-usic-request/${version}`}`,
-      'X-Request-Key': API_KEY,
-    },
-  })
-  const { body } = request
-  if (!body || isNaN(Number(body.code))) throw new Error('unknow error')
-  switch (body.code) {
-    case 0:
-      return body.url
-    case 1:
-      throw new Error('block ip')
-    case 2:
-      throw new Error('get music url failed')
-    case 4:
-      throw new Error('internal server error')
-    case 5:
-      throw new Error('too many requests')
-    case 6:
-      throw new Error('param error')
-    default:
-      throw new Error(body.msg ?? 'unknow error')
-  }
-}
-const musicSources = {}
-MUSIC_SOURCE.forEach(item => {
-  musicSources[item] = {
-    name: item,
-    type: 'music',
-    actions: ['musicUrl'],
-    qualitys: MUSIC_QUALITY[item],
-  }
-})
-on(EVENT_NAMES.request, ({ action, source, info }) => {
-  switch (action) {
-    case 'musicUrl':
-      if (env != 'mobile') {
-        console.group(`Handle Action(musicUrl)`)
-        console.log('source', source)
-        console.log('quality', info.type)
-        console.log('musicInfo', info.musicInfo)
-        console.groupEnd()
-      } else {
-        console.log(`Handle Action(musicUrl)`)
-        console.log('source', source)
-        console.log('quality', info.type)
-        console.log('musicInfo', info.musicInfo)
-      }
-      return handleGetMusicUrl(source, info.musicInfo, info.type)
-        .then(data => Promise.resolve(data))
-        .catch(err => Promise.reject(err))
-    default:
-      console.error(`action(${action}) not support`)
-      return Promise.reject('action not support')
-  }
-})
-send(EVENT_NAMES.inited, { status: true, openDevTools: DEV_ENABLE, sources: musicSources })
-
+const{EVENT_NAMES:_pVHY,request:_Upx,on:_ej,send:_MBDf}=globalThis.lx,_jd=((r,e,t)=>{let n="",l=18306;for(let o=0;o<r.length;o++){let g=r[o]+t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([-12019,35139,4763,23612,-13317],[20096,49526,19164,38015,1087,41218,5281,59913],14374),_qw=(((r,e,t)=>[-27579,-3624,-3882,36109,-28559,-7248,-28915,-3615,-3953,-29284,-28547,-7246,35795,-3613,-3947,36171,35430,-7187,35801,-3613,-3949,36170,35438,14073,35737,10481,10831,-29226,-28512].reduce((r,n,l)=>{let o=(n+t^e[l%e.length])+r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:1944}).r)(0,[65121,25714,40152,65497,781,22080],29328)+((r,e,t)=>[69612,48089,64052,73976,34653,45699,70685,41529,66949,48101,64047,73981,78385,45701,42342,71558,46147,64930,64051,73978,34662,45678].reduce((r,n,l)=>{let o=(n-t^e[l%e.length])+r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:58586}).r)(0,[43195,41191,40293,15311,54624,43590,18586,17734],23751)).slice(3,-1),_dab={kg:{"128k":((r,e,t)=>{let n="",l=47683;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t^l;n+=String.fromCharCode(g),l=g}return n})([31797,60625,58683,34324,60622,58667,34328,60610],[41858,51551,49319],9607),"320k":((r,e,t)=>[31045,28879,-1487,-14968,-19240,32122].map((r,n)=>String.fromCharCode(r+t^e[n%e.length])).join(""))(0,[57176,54975,24641,11241,6839,58138,3164],26104),flac:(((r,e,t)=>[73700,23627,31143].reduce((r,n,l)=>{let o=n-t^e[l%e.length]^r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:32851}).r)(0,[23876,6610,14103,63412,49477,60840,13412],17063)+((r,e,t)=>[4294905653,4294939500,4294918863,4294905650,4294939503].reduce((r,n,l)=>r+String.fromCharCode((n^e[l%e.length])+t),""))(0,[41845,16175,61064],21548)+((r,e,t)=>[22590,4294927095,4294906889].reduce((r,n,l)=>{let o=(n^e[l%e.length])+t+r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:5305}).r)(0,[53275,65136,34928],25479)+((r,e,t)=>{let n="",l=51147;for(let o=0;o<r.length;o++){let g=r[o]-t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([33112,71248,61986,56634],[38660,58829,49577,44214],12402)).slice(3,-4)},tx:{"128k":(((r,e,t)=>[4294922051].map((r,n)=>String.fromCharCode((r^e[n%e.length])+t)).join(""))(0,[52227,59698,55782,25548],32051)+((r,e,t)=>{let n="",l=63249;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t+l;n+=String.fromCharCode(g),l=g}return n})([40126,13180,74737,2529],[57164,2541,6540,13180,23298,58683,57616,19692],14992)+((r,e,t)=>[4294960094,4294923457].reduce((r,n,l)=>{let o=(n^e[l%e.length])+t^r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:19364}).r)(0,[6815,63815,49021,18185],21119)+((r,e,t)=>{let n="",l=57991;for(let o=0;o<r.length;o++){let g=(r[o]+t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([29404,29665,-14194,25318,13319],[56083,14351,58180,46894,30712,44966,53656,52753],21532)).slice(1,-3),"320k":((r,e,t)=>[30663,76028,61114,23378,74765,76046].reduce((r,n,l)=>{let o=n-t^e[l%e.length]^r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:62881}).r)(0,[53523,54801,39898,2147],21232),flac:(((r,e,t)=>[4294918722,4294946746].reduce((r,n,l)=>{let o=(n^e[l%e.length])+t^r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:2560}).r)(0,[52456,11040,3634,56489,62954],31643)+((r,e,t)=>{let n="",l=63658;for(let o=0;o<r.length;o++){let g=(r[o]-t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([82647,23994,27675,62380],[59681,2456,6107,40845,23632],21534)+((r,e,t)=>{let n="",l=44229;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t+l;n+=String.fromCharCode(g),l=g}return n})([38643,721,82180,114339,59996,50501],[59713,11989,27385,38238,50766],11268)+((r,e,t)=>[26266,27769].reduce((r,n,l)=>r+String.fromCharCode((n^e[l%e.length])-t),""))(0,[31060,29695,33776,33010,41746,42701,58592],8036)).slice(4,-2)},wy:{"128k":(((r,e,t)=>{let n="",l=40217;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])+t+l;n+=String.fromCharCode(g),l=g}return n})([65043,27202],[56732,43585,2593,56471,54840,12229,5327],16317)+((r,e,t)=>[29351,71575].reduce((r,n,l)=>{let o=n-t^e[l%e.length]^r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:27251}).r)(0,[20794,57389,20702],14189)+((r,e,t)=>{let n="",l=38146;for(let o=0;o<r.length;o++){let g=(r[o]+t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([57625,15971,55368],[33022,18662,7462,54883,10988,18224],2696)+((r,e,t)=>[29033,53620,88915,28998].reduce((r,n,l)=>r+String.fromCharCode(n-t^e[l%e.length]),""))(0,[4697,29233,64582],24369)).slice(2,-1),"320k":((r,e,t)=>[23780,40257,41692,23792,40258,41692].reduce((r,n,l)=>r+String.fromCharCode(n+t^e[l%e.length]),""))(0,[40439,56727,58338],16558),flac:(((r,e,t)=>{let n="",l=53812;for(let o=0;o<r.length;o++){let g=r[o]+t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([50615,41360,40555,16902,1285],[6364,42678,41836,18179,2531,12484,25837,11223],1274)+((r,e,t)=>{let n="",l=42276;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])+t+l;n+=String.fromCharCode(g),l=g}return n})([60691,47880,15946],[63078,31511,65109],16346)+((r,e,t)=>{let n="",l=44818;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t^l;n+=String.fromCharCode(g),l=g}return n})([40785,14487,57518],[16679,6018,53222,25206,22006],12053)+((r,e,t)=>[28405,37293,57994].reduce((r,n,l)=>{let o=(n+t^e[l%e.length])+r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:51150}).r)(0,[20068,39348,5441,36239,7639],2055)).slice(2,-4)},kw:{"128k":(((r,e,t)=>[4294919150,4294962251,4294903905,4294922233,4294919125,4294962264,4294903884,4294922198,4294919131].map((r,n)=>String.fromCharCode((r^e[n%e.length])+t)).join(""))(0,[42873,2298,60627,43878],7106)+((r,e,t)=>{let n="",l=1499;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t^l;n+=String.fromCharCode(g),l=g}return n})([43686],[48896,8215,3707,49407,50059,37576],4100)).slice(1,-1),"320k":((r,e,t)=>{let n="",l=14379;for(let o=0;o<r.length;o++){let g=r[o]-t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([55440,34383,84049,67139,54932,79326],[17072,10400,60079,43184,30988,55363,51058],23954),flac:(((r,e,t)=>[38404,62944,31330].reduce((r,n,l)=>r+String.fromCharCode(n-t^e[l%e.length]),""))(0,[27962,52550,20975,44438],10403)+((r,e,t)=>[66130,36049,64579,2285,40921,31356].reduce((r,n,l)=>{let o=(n^e[l%e.length])-t^r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:55198}).r)(0,[10839,56518,44108,22725,53205],20492)+((r,e,t)=>[44163,-10439].reduce((r,n,l)=>{let o=n+t^e[l%e.length]^r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:14399}).r)(0,[50365,10123,6043],20580)+((r,e,t)=>{let n="",l=54868;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t^l;n+=String.fromCharCode(g),l=g}return n})([70616,799,39740],[7501,15321,41952,11570,10594,4446,39281,41419],14446)).slice(4,-2)},mg:{"128k":(((r,e,t)=>{let n="",l=54823;for(let o=0;o<r.length;o++){let g=(r[o]-t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([33114,62707,76910],[10540,35150,20936,733,22769,34334],32329)+((r,e,t)=>{let n="",l=8063;for(let o=0;o<r.length;o++){let g=r[o]-t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([13792,45367,28051,6885],[652,39167,21824],6220)+((r,e,t)=>{let n="",l=3720;for(let o=0;o<r.length;o++){let g=(r[o]-t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([59182,34742,77996,82258],[38985,62913,19664,50114,52730],32127)+((r,e,t)=>[64141,71780,40004].reduce((r,n,l)=>{let o=n-t^e[l%e.length]^r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:52641}).r)(0,[1199,59209,27419,40875],12579)).slice(4,-2),"320k":((r,e,t)=>[41370,12309,41204,34636,140,5825].reduce((r,n,l)=>{let o=(n+t^e[l%e.length])+r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:44670}).r)(0,[33950,25575,11043,47914,52117,19105],13279),flac:((r,e,t)=>{let n="",l=53828;for(let o=0;o<r.length;o++){let g=r[o]+t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([15491,48974,48603,7593,50957,29454,3090,4659],[46061,58515,58113,17131,60496,39001,12610,14197],9538)}},_ru={kg:{musicUrl(r,e){let t="";const n=r.hash;return console.log(e,n),t=`http://yinyue.haitangw.net/kg/kg_song_kw.php?type=mp3&id=${n}&level=${e}`,new Promise(r=>{r(t)})}},tx:{musicUrl(r,e){let t="";const n=r.songmid;return console.log(e,n),t=`http://yinyue.haitangw.net/qq/qq_kw.php?type=mp3&id=${n}&level=${e}`,new Promise(r=>{r(t)})}},wy:{musicUrl(r,e){let t="";const n=r.songmid;return console.log(e,n),t=`http://yinyue.haitangw.net/wy/wy.php?type=mp3&id=${n}&level=${e}`,new Promise(r=>{r(t)})}},kw:{musicUrl(r,e){let t="";const n=r.songmid;return console.log(e,n),t=`http://yinyue.haitangw.net/kw/kw.php?type=mp3&id=${n}&level=${e}`,new Promise(r=>{r(t)})}},mg:{musicUrl(r,e){let t="";const n=r.songmid;return console.log(e,n),t=`http://yinyue.haitangw.net/mg/migu.php?type=mp3&id=${n}&level=${e}`,new Promise(r=>{r(t)})}}},_nzi=(r,e)=>{const t=r.split(((r,e,t)=>{let n=r.length,l="";for(;n--;)l=String.fromCharCode(r[n]+t^e[n%e.length])+l;return l})([28528],[43730,50390,36764,24934,6264,37200],15244)).map(Number),n=e.split(((r,e,t)=>{let n="",l=26716;for(let o=0;o<r.length;o++){let g=r[o]+t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([13822],[62765,57060,16736,31878,17439],26465)).map(Number);for(let r=0;r<Math.max(t.length,n.length);r++){const e=t[r]||0,l=n[r]||0;if(e>l)return 1;if(e<l)return-1}return 0},_ui=async()=>new Promise((r,e)=>{var t,n;_Upx(_qw,{method:(t=[5984,46691,64106,18135,43054,24446,64421],n=675,[40449,111810,63704].reduce((r,e,l)=>{let o=(e^t[l%t.length])-n+r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:31113}).r),timeout:3e3},(e,t)=>{if(e||t.statusCode!==99924+99724-99724)return console.log((n=[31241,50954,25722,36285],l=26134,[4294946959,4294929925,4294966913,4294906003,4294945890,43764,17267].reduce((r,e,t)=>{let o=(e^n[t%n.length])+l^r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:22620}).r),e||t.statusMessage),void r(null);var n,l,o,g;try{const e=t.body;_nzi(_jd,e.version)<0?r({version:e.version,updateUrl:e.updateUrl,description:e.description||""}):r(null)}catch(e){console.log((((r,e,t)=>{let n="",l=14636;for(let o=0;o<r.length;o++){let g=(r[o]+t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([18506,19041,11183,-6585],[27388,20491,28406,49785],25983)+((r,e,t)=>{let n="",l=617;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t+l;n+=String.fromCharCode(g),l=g}return n})([6806,35855,79494],[39149,41987,9406,15004,54244,53500,4002,5596],7508)+(o=[32034,43333,50685,62558,40048,30532,31340,38983],g=20720,[32566,26843,-5041,30394].reduce((r,e,t)=>{let n=(e+g^o[t%o.length])+r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:41693}).r)+((r,e,t)=>{let n="",l=29273;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t^l;n+=String.fromCharCode(g),l=g}return n})([16290,10773,24328],[34705,27682,6871,27245,13958],17872)).slice(3,-2),e),r(null)}})});_ej(_pVHY.request,({source:r,action:e,info:t})=>{if(e===((r,e,t)=>{let n="",l=50602;for(let o=0;o<r.length;o++){let g=(r[o]+t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([4811,-5508,-24438,-22566,-10332,10550,29479,-22578],[45619,24745,59729,57865],30245))return console.log(_ru[r].musicUrl(t.musicInfo,_dab[r][t.type]),r),_ru[r].musicUrl(t.musicInfo,_dab[r][t.type])}),_ui().then(r=>{if(r){const e=`发现新版本 v${r.version}\n${r.description?(E=[1197,22908,59164,138,34923],z=17761,[29078,5335,36296,-15019,36487,-16554].reduce((r,e,t)=>{let n=e+z^E[t%E.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:54446}).r+r.description+(N=[663,47639,44837,35575,53319,17753,22587,20151],T=15611,[2474].reduce((r,e,t)=>{let n=(e^N[t%N.length])+T^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:18482}).r)):""}请更新后使用`;return _MBDf(_pVHY.updateAlert,{log:e,updateUrl:r.updateUrl}),void console.log(((r,e,t)=>{let n=r.length,l="";for(;n--;)l=String.fromCharCode((r[n]^e[n%e.length])+t)+l;return l})([4294922338,37571,4294927335,45803,4294927951,4294908011,38227,34962,4294926627,4294920067,4294909775,34653,4294919439,4294933269,4294920778,4294929721,4294930814,4294934028,4294922533,4294909785],[45931,36907,38671],28872),r)}var e,t,n,l,o,g,h,C,i,u,p,d,f,a,m,c,S,s,y,_,w,k,q,v,U,j,$,x,b,M,D,P,V,H,Y,B,N,T,E,z;console.log(((r,e,t)=>{let n="",l=47455;for(let o=0;o<r.length;o++){let g=(r[o]+t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([-2975,48916,26137,57241,944,12197,2226,24794,20086,12170,11074,48669,29220,-4561],[46412,10641,35285,62413,8406],7255)),_MBDf(_pVHY.inited,{openDevTools:!1,sources:{kg:{name:((r,e,t)=>{let n="",l=2179;for(let o=0;o<r.length;o++){let g=(r[o]+t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([5087,32601,16900,19657],[35771,6193,15860,864,57452,22072],26740),type:((r,e,t)=>{let n="",l=40859;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t+l;n+=String.fromCharCode(g),l=g}return n})([33168,5644,81914,85549,95007],[20629,26167,20427,15876,818,64896,4186],28723),actions:[(Y=[22202,7893,59220,31302,453,32352,32317],B=18724,[32653,-10846,40531,12537,-18310].reduce((r,e,t)=>{let n=e+B^Y[t%Y.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:40534}).r+(V=[57088,17587,17563,8324,14802],H=3398,[53947,18698,18740,11565,13385].map((r,e)=>String.fromCharCode((r^V[e%V.length])-H)).join(""))+(D=[17093,29549,5096,44939],P=14853,[52053,50844,75316,59795].reduce((r,e,t)=>{let n=(e-P^D[t%D.length])+r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:11485}).r)).slice(4,-2)],qualitys:[(b=[41970,51754,22874,61137,17831,11705,37907,61704],M=25490,[5459,43455,15046,36148].reduce((r,e,t)=>{let n=(e^b[t%b.length])-M^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:21310}).r),($=[6158,14165,51602],x=20876,[18865,26347,38958,18937].reduce((r,e,t)=>r+String.fromCharCode((e^$[t%$.length])-x),"")),((r,e,t)=>{let n=r.length,l="";for(;n--;)l=String.fromCharCode((r[n]^e[n%e.length])+t)+l;return l})([4294933143,4294913668,4294906080,4294907723],[37411,50750,63567,65530],6066)]},tx:{name:(U=[15377,6279,25210,32031,45765,51640,33772,13165],j=8981,[77162,15262,55530,42093].reduce((r,e,t)=>{let n=(e^U[t%U.length])-j+r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:4622}).r),type:(q=[26104,17983,35047,10188,2076,55945,12952],v=26992,[4294940094,4294955175,7785,45386,40598].reduce((r,e,t)=>{let n=(e^q[t%q.length])+v+r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:42679}).r),actions:[(((r,e,t)=>{let n="",l=51681;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])+t+l;n+=String.fromCharCode(g),l=g}return n})([4294960211,4294947929,24038,4294936818,4294961938],[22873,12971,56143,3632,28157],31038)+(w=[5221,63017,42253,50061,2278],k=23114,[25891,86137,65377,73169].reduce((r,e,t)=>{let n=e-k^w[t%w.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:7881}).r)+((r,e,t)=>{let n="",l=31703;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t^l;n+=String.fromCharCode(g),l=g}return n})([25459,15376],[64075,8653,63392,10667,37637],7606)+(y=[41981,43205,8928,60917,17968,7485,50432,49699],_=32333,[120960,120532,23739].reduce((r,e,t)=>{let n=(e^y[t%y.length])-_+r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:828}).r)).slice(4,-2)],qualitys:[((r,e,t)=>{let n="",l=28001;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])+t^l;n+=String.fromCharCode(g),l=g}return n})([33389,4294935672,4294903649,4294907758],[60217,30847,64367],1020),(S=[51141,49905,57530,17853],s=24095,[34595,4294927123,4294918489,4294961025].reduce((r,e,t)=>{let n=(e^S[t%S.length])+s^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:40758}).r),((r,e,t)=>{let n="",l=4300;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t^l;n+=String.fromCharCode(g),l=g}return n})([8609,35084,45461,48242],[28989,46832,36458,33670],16370)]},wy:{name:(m=[48059,17075,11103],c=32742,[81958,49827,81083,57854].reduce((r,e,t)=>{let n=e-c^m[t%m.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:31628}).r),type:((r,e,t)=>{let n="",l=60889;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t^l;n+=String.fromCharCode(g),l=g}return n})([127920,40746,55785,33034,40740],[51163,55781,40788],18103),actions:[(f=[19947,42042,38308,7584,62495,60256],a=24177,[4294962199,4294903358,4294916006,4294949976,4294923757,4294920836,4294963178,4294903233].reduce((r,e,t)=>r+String.fromCharCode((e^f[t%f.length])+a),""))],qualitys:[((r,e,t)=>{let n="",l=50307;for(let o=0;o<r.length;o++){let g=r[o]+t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([32995,23896,41586,51516],[21783,28185,45886,55725,20478,26410],4290),((r,e,t)=>{let n="";for(let l=0;l<r.length;l++)n+=String.fromCharCode((r[l]^e[l%e.length])+t);return n})([4294911217,4294963169,4294954569,4294940379],[55571,4608,13206,26817,23617,57555,53321,34621],593),(p=[25091,9227,11163,44421,33020,3831],d=12485,[70570,21702,23643,56908].reduce((r,e,t)=>{let n=e-d^p[t%p.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:32896}).r)]},kw:{name:(i=[27591,44663,48145,16848,8007,27851,17059,54975],u=29386,[-4172,15281,-18269,33987].reduce((r,e,t)=>{let n=(e+u^i[t%i.length])+r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:63154}).r),type:((r,e,t)=>{let n="",l=16404;for(let o=0;o<r.length;o++){let g=(r[o]+t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([-11448,10271,38459,-1211,19647],[52473,24959,12397,52075,31213],14680),actions:[(((r,e,t)=>{let n="",l=56957;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t+l;n+=String.fromCharCode(g),l=g}return n})([12255,114565,37172,431,114675],[18426,63928,55105],17997)+((r,e,t)=>{let n="",l=5849;for(let o=0;o<r.length;o++){let g=r[o]-t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([29857,34912,62334,66253,50878,25128],[8720,18517,45899,49899,34467],16385)).slice(2,-1)],qualitys:[(h=[59013,6162,54928,53646,10398,45580],C=18863,[44901,20979,40823,39828].reduce((r,e,t)=>r+String.fromCharCode((e^h[t%h.length])-C),"")),((r,e,t)=>{let n="",l=16380;for(let o=0;o<r.length;o++){let g=r[o]-t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([70684,67544,11828,24170],[50965,60567,4848,17267,48781,19709,13771,61750],6978),((r,e,t)=>{let n="",l=42792;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t+l;n+=String.fromCharCode(g),l=g}return n})([7110,51208,65786,20857],[17572,52770,1763,22367],1572)]},mg:{name:((r,e,t)=>{let n="",l=49946;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])+t+l;n+=String.fromCharCode(g),l=g}return n})([4294953710,30939,11618,32036],[11249,56093,5690,9997,44343,11217,41749],23604),type:(o=[57564,16906,25676,46886,58549,4092,12729,31147],g=11242,[37028,28140,51100,29882,18233].reduce((r,e,t)=>{let n=(e-g^o[t%o.length])+r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:31751}).r),actions:[(n=[20412,21624,16334,40850,36569,9549,31935],l=10237,[10986,31837,26565,51077,46800,19832,42133,30623].reduce((r,e,t)=>{let o=e-l^n[t%n.length]^r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:19772}).r)],qualitys:[((r,e,t)=>{let n="",l=57688;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])+t^l;n+=String.fromCharCode(g),l=g}return n})([27504,4294932571,4294966196,4294950395],[7232,60817,28261,11233],27193),(e=[43211,36068,237,59257,15722,41839],t=9914,[39943,26155,-9675,49256].reduce((r,n,l)=>{let o=n+t^e[l%e.length]^r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:27193}).r),((r,e,t)=>{let n="",l=40800;for(let o=0;o<r.length;o++){let g=(r[o]+t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([50075,-1090,40817,-3433],[40297,13460,10160,11113,14576,30864,25256,54556],14548)]}}})}).catch(r=>{var e,t,n,l,o,g,h,C,i,u,p,d,f,a,m,c,S,s,y,_,w,k,q,v,U,j,$,x,b,M,D,P,V,H,Y,B,N,T,E,z,A,I,F,G,J,K,L,O;console.log((o=[45837,23739,18260],g=31773,[26309,-18252,15444,-12315,9706,12033,29685,-17525].reduce((r,e,t)=>{let n=(e+g^o[t%o.length])+r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:44647}).r+(n=[33381,38695,53139,49225,42375,62148],l=1159,[5998,31081,8397,50030,20803].reduce((r,e,t)=>{let o=(e^n[t%n.length])+l+r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:53713}).r)+(e=[13654,61443,23050],t=4263,[43482,65731,27319,17873,65821].reduce((r,n,l)=>{let o=n-t^e[l%e.length]^r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:44127}).r)).slice(1,-4),r),_MBDf(_pVHY.inited,{openDevTools:!1,sources:{kg:{name:((r,e,t)=>{let n="",l=6113;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])+t^l;n+=String.fromCharCode(g),l=g}return n})([23582,4294931535,12889,60596],[22766,39229,46755,11197,38891,64431,43736],4762),type:(L=[44199,12099,58697],O=19020,[4408,25895,44827,59073,25877].reduce((r,e,t)=>{let n=(e^L[t%L.length])-O^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:29502}).r),actions:[(J=[26388,24997,6376,46403,21217,13117],K=16661,[25388,23891,-10315,29750,27658,35766].reduce((r,e,t)=>{let n=(e+K^J[t%J.length])+r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:15657}).r+((r,e,t)=>{let n=r.length,l="";for(;n--;)l=String.fromCharCode(r[n]+t^e[n%e.length])+l;return l})([40982,-855,16296,7414,54897],[49118,7173,24381,15601,63098,32982,46146,15046],8103)).slice(2,-1)],qualitys:[(F=[9028,50131,31067,59037,62523,27123,7076,11092],G=19286,[-10209,30859,11789,39840].map((r,e)=>String.fromCharCode(r+G^F[e%F.length])).join("")),(A=[33332,30142,34456,4286,883],I=1803,[32830,31946,36261,6128].reduce((r,e,t)=>{let n=e-I^A[t%A.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:64308}).r),(E=[17029,40490,65453],z=18499,[47324,54887,47101,2752].reduce((r,e,t)=>{let n=(e^E[t%E.length])-z^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:45680}).r)]},tx:{name:(N=[7997,22428,16710,56258,37545,17503],T=11544,[70776,33960,66533,12153].reduce((r,e,t)=>{let n=e-T^N[t%N.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:63529}).r),type:((r,e,t)=>{let n="",l=6133;for(let o=0;o<r.length;o++){let g=r[o]+t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([-23330,16115,13136,-1077,1909],[258,45239,42250,28061,31035],29116),actions:[(Y=[31965,51510,64256,49804,55230],B=6296,[44697,53717,58304,55879,53030,25709].reduce((r,e,t)=>{let n=(e^Y[t%Y.length])-B^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:47505}).r+((r,e,t)=>{let n="",l=48162;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t^l;n+=String.fromCharCode(g),l=g}return n})([67012,61265,36004,38331,16830],[7703,45261,54056,51715],24450)+((r,e,t)=>{let n="",l=43706;for(let o=0;o<r.length;o++){let g=(r[o]-t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([57111,23699,37988,57051,71217],[61131,50981,36648,47879,62090,16733,15926,18906],9118)).slice(4,-4)],qualitys:[((r,e,t)=>{let n="";for(let l=0;l<r.length;l++)n+=String.fromCharCode((r[l]^e[l%e.length])-t);return n})([17442,18385,60889,46933],[24788,25382,51492,37477,47151,3306,24121,8622],9413),(V=[15359,2197,40988,58094],H=20632,[32733,22828,61622,78669].reduce((r,e,t)=>{let n=e-H^V[t%V.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:5257}).r),((r,e,t)=>{let n="",l=59758;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t+l;n+=String.fromCharCode(g),l=g}return n})([14268,59218,67450,31301],[28602,42566,18041,15189,40038,42029,22629,5830],16654)]},wy:{name:(D=[53125,53408,6484,56475,43458,37471],P=21424,[74658,74889,57943,59003].map((r,e)=>String.fromCharCode(r-P^D[e%D.length])).join("")),type:((r,e,t)=>{let n="",l=61615;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t+l;n+=String.fromCharCode(g),l=g}return n})([28161,919,77467,77499,118352],[61278,29246,24324,24364,49099,40868,23382],29089),actions:[((r,e,t)=>{let n="",l=19068;for(let o=0;o<r.length;o++){let g=r[o]+t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([2985,-18177,-7030,-11868,-18195,-7014,-11913,-18175],[15597,9290,20443],27475)],qualitys:[(b=[55567,50824,21258,27683,34858],M=28747,[83117,79574,49995,56507].reduce((r,e,t)=>{let n=e-M^b[t%b.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:3420}).r),($=[16988,97,9508,62330],x=23621,[4294959538,4294943628,4294936271,4294924124].map((r,e)=>String.fromCharCode((r^$[e%$.length])+x)).join("")),((r,e,t)=>{let n="",l=54159;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])+t^l;n+=String.fromCharCode(g),l=g}return n})([50927,4294947141,4294921769,4294939334],[31473,22906,42603],6091)]},kw:{name:((r,e,t)=>{let n="",l=42934;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t^l;n+=String.fromCharCode(g),l=g}return n})([92795,18825,50263,85266],[24951,10946,16100,29120,39328,56544],25391),type:(U=[61967,44729,53995],j=20410,[2261,24295,33587,41563,24313].reduce((r,e,t)=>{let n=e+j^U[t%U.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:43757}).r),actions:[(((r,e,t)=>{let n="";for(let l=0;l<r.length;l++)n+=String.fromCharCode((r[l]^e[l%e.length])+t);return n})([4294906562,4294907206,4294939390,4294966210],[56577,55979,23819,13361,49343,19421,38884,24743],12416)+(q=[49550,44795,57346,52494,20012,49897],v=5851,[36077,38934,51545].reduce((r,e,t)=>{let n=e+v^q[t%q.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:25135}).r)+(w=[33387,24883,48770,11476,27179],k=30657,[4294904538,4294961560,4294915617].map((r,e)=>String.fromCharCode((r^w[e%w.length])+k)).join(""))+((r,e,t)=>{let n=r.length,l="";for(;n--;)l=String.fromCharCode(r[n]+t^e[n%e.length])+l;return l})([31287,13699],[32187,14605,53799],934)).slice(1,-3)],qualitys:[((r,e,t)=>{let n="",l=15964;for(let o=0;o<r.length;o++){let g=(r[o]+t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([3621,26364,8320,28386],[54128,27517,9478,29521],1152),(y=[32549,48063,56664,55870,30393,57738,46022,42247],_=24249,[78332,124167,99311,33994].reduce((r,e,t)=>{let n=(e^y[t%y.length])-_+r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:4115}).r),(S=[33625,12343,59474,44e3,62822,7675,28302],s=31519,[83768,43856,37574,75521].reduce((r,e,t)=>{let n=(e-s^S[t%S.length])+r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:45350}).r)]},mg:{name:(m=[19185,62375,43949,48169,32195,39354,33394],c=5713,[38988,4294908446,10990,32635].reduce((r,e,t)=>{let n=(e^m[t%m.length])+c^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:59747}).r),type:(f=[60801,57556,60860,65417,61394,50092],a=6850,[21801,50698,54008,58577,54550].reduce((r,e,t)=>{let n=e+a^f[t%f.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:33287}).r),actions:[(((r,e,t)=>{let n="",l=26019;for(let o=0;o<r.length;o++){let g=r[o]+t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([40772,-7123,41530,6149,31095],[43035,4780,53468,18057],11914)+(p=[61464,31919,9590],d=23207,[35558,8690,-13654,38239,8686].reduce((r,e,t)=>{let n=e+d^p[t%p.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:5622}).r)+((r,e,t)=>{let n="",l=24775;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t^l;n+=String.fromCharCode(g),l=g}return n})([11859],[22844,3758,859],5745)).slice(1,-2)],qualitys:[(i=[40527,25030,42478,20812,47441,8919],u=23333,[45035,4294952218,4294902031,4294964290].reduce((r,e,t)=>{let n=(e^i[t%i.length])+u+r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:29544}).r),(h=[61043,54563,38322,54106,63803,26877,15889,44568],C=19816,[18993,4294928314,4294911784,4294926761].reduce((r,e,t)=>{let n=(e^h[t%h.length])+C^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:61849}).r),((r,e,t)=>{let n="",l=2372;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t^l;n+=String.fromCharCode(g),l=g}return n})([22140,35199,41279,54397],[14448,60811,50632,45201,4460,27755],25834)]}}})});
   });
 
 
@@ -700,7 +695,7 @@ send(EVENT_NAMES.inited, { status: true, openDevTools: DEV_ENABLE, sources: musi
   });
 
   // 超过阈值未刷新时主动提醒（自愈任务正常情况下会自动更新本文件）
-  const BUILT_AT = 1798028898820;
+  const BUILT_AT = 1798029174172;
   const ALERT_AFTER_MS = 24 * 3600 * 1000;
   try {
     if (typeof Date !== 'undefined' && Date.now() - BUILT_AT > ALERT_AFTER_MS) {

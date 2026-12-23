@@ -1,44 +1,8 @@
 {
-  "updatedAt": "2026-12-23T20:28:08+08:00",
+  "updatedAt": "2026-12-23T20:32:23+08:00",
   "generator": "lx-music-autosource/keeper.py",
-  "primary": "hyw",
+  "primary": "suyin",
   "sources": [
-    {
-      "id": "hyw",
-      "name": "hyw",
-      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/hyw/latest.js",
-      "mirror": "jsdelivr",
-      "mirrors": [
-        "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/hyw/latest.js",
-        "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/hyw/latest.js",
-        "https://raw.githubusercontent.com/pdone/lx-music-source/main/hyw/latest.js",
-        "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/hyw/latest.js",
-        "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/hyw/latest.js"
-      ],
-      "version": "v1.3.2",
-      "author": "Ryn",
-      "score": 89.0,
-      "status": "可用",
-      "tier": "主源"
-    },
-    {
-      "id": "huibq",
-      "name": "huibq",
-      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/huibq/latest.js",
-      "mirror": "jsdelivr",
-      "mirrors": [
-        "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/huibq/latest.js",
-        "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/huibq/latest.js",
-        "https://raw.githubusercontent.com/pdone/lx-music-source/main/huibq/latest.js",
-        "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/huibq/latest.js",
-        "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/huibq/latest.js"
-      ],
-      "version": "v1.2.0",
-      "author": "Huibq",
-      "score": 85.0,
-      "status": "可用",
-      "tier": "备用"
-    },
     {
       "id": "suyin",
       "name": "suyin",
@@ -53,9 +17,9 @@
       ],
       "version": "v1",
       "author": "竹佀",
-      "score": 83.0,
+      "score": 84.6,
       "status": "可用",
-      "tier": "备用"
+      "tier": "主源"
     },
     {
       "id": "changqing",
@@ -71,7 +35,43 @@
       ],
       "version": "1.3.0",
       "author": "SVIP",
-      "score": 81.4,
+      "score": 83.3,
+      "status": "可用",
+      "tier": "备用"
+    },
+    {
+      "id": "qingliang",
+      "name": "qingliang",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/qingliang/latest.js",
+      "mirror": "jsdelivr",
+      "mirrors": [
+        "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/qingliang/latest.js",
+        "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js",
+        "https://raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js",
+        "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js",
+        "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/qingliang/latest.js"
+      ],
+      "version": "2.1.0",
+      "author": "本地定制",
+      "score": 81.8,
+      "status": "可用",
+      "tier": "备用"
+    },
+    {
+      "id": "feichangdao",
+      "name": "feichangdao",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/feichangdao/latest.js",
+      "mirror": "jsdelivr",
+      "mirrors": [
+        "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/feichangdao/latest.js",
+        "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js",
+        "https://raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js",
+        "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js",
+        "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/feichangdao/latest.js"
+      ],
+      "version": "v5",
+      "author": "群主要进去",
+      "score": 81.7,
       "status": "可用",
       "tier": "候选"
     },
@@ -89,25 +89,25 @@
       ],
       "version": "v3.2.23",
       "author": "万去了了 / 科学大魔王",
-      "score": 79.7,
+      "score": 80.3,
       "status": "可用",
       "tier": "候选"
     },
     {
-      "id": "feichangdao",
-      "name": "feichangdao",
-      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/feichangdao/latest.js",
+      "id": "xinglan",
+      "name": "xinglan",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/xinglan/latest.js",
       "mirror": "jsdelivr",
       "mirrors": [
-        "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/feichangdao/latest.js",
-        "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js",
-        "https://raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js",
-        "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js",
-        "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/feichangdao/latest.js"
+        "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/xinglan/latest.js",
+        "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/xinglan/latest.js",
+        "https://raw.githubusercontent.com/pdone/lx-music-source/main/xinglan/latest.js",
+        "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/xinglan/latest.js",
+        "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/xinglan/latest.js"
       ],
-      "version": "v5",
-      "author": "群主要进去",
-      "score": 79.5,
+      "version": "v4.0.2",
+      "author": "星澜团队",
+      "score": 80.2,
       "status": "可用",
       "tier": "候选"
     }
