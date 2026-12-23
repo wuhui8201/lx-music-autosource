@@ -1,0 +1,2558 @@
+{
+  "updatedAt": "2026-12-23T19:36:00+08:00",
+  "version": "2026.12.23.1936",
+  "primary": "suyin",
+  "summary": {
+    "可用": 11,
+    "异常": 2,
+    "失效": 20
+  },
+  "changes": [
+    "主源保持稳定：suyin",
+    "changqing 层级变更：候选 → 备用",
+    "huibq 层级变更：备用 → 候选"
+  ],
+  "sources": [
+    {
+      "id": "changqing",
+      "name": "changqing",
+      "version": "1.3.0",
+      "author": "SVIP",
+      "last_update": "",
+      "description": "音源更新，关注微信公众号: 元力菌",
+      "catalog": "pdone/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/changqing/latest.js",
+      "mirror": "jsdelivr",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/changqing/latest.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/changqing/latest.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/changqing/latest.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/changqing/latest.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/changqing/latest.js"
+        }
+      ],
+      "script_available": true,
+      "script_error": "",
+      "script_latency_ms": 2015,
+      "endpoints_total": 2,
+      "endpoints_ok": 2,
+      "endpoint_ok_rate": 1.0,
+      "avg_latency_ms": 253,
+      "endpoints": [
+        {
+          "host": "yinyue.haitangw.net",
+          "port": 80,
+          "scheme": "http",
+          "ok": true,
+          "latency_ms": 228,
+          "error": ""
+        },
+        {
+          "host": "13413.kstore.vip",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 278,
+          "error": ""
+        }
+      ],
+      "score": 83.3,
+      "status": "可用",
+      "consecutive_failures": 0,
+      "stale_days": null,
+      "tier": "备用"
+    },
+    {
+      "id": "doubao",
+      "name": "doubao",
+      "version": "11.11 接口满编版",
+      "author": "豆包定制",
+      "last_update": "",
+      "description": "v11.11接口满编版：溯音酷我128k恢复(10-15实测Range 206可播)，kw 128k五路兜底(溯音酷我/星海后端/酷我官方/长青/念心)满编；探测歌曲池轮换(晴天/海阔天空/稻香)防单曲被风控误判；v11.10双音质分域探测/音质校验/音质优先保持",
+      "catalog": "pdone/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/doubao/latest.js",
+      "mirror": "jsdelivr",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/doubao/latest.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/doubao/latest.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/doubao/latest.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/doubao/latest.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/doubao/latest.js"
+        }
+      ],
+      "script_available": true,
+      "script_error": "",
+      "script_latency_ms": 2185,
+      "endpoints_total": 14,
+      "endpoints_ok": 10,
+      "endpoint_ok_rate": 0.714,
+      "avg_latency_ms": 192,
+      "endpoints": [
+        {
+          "host": "api.xcvts.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 43,
+          "error": ""
+        },
+        {
+          "host": "music.haitangw.cc",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 66,
+          "error": ""
+        },
+        {
+          "host": "oiapi.net",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 68,
+          "error": ""
+        },
+        {
+          "host": "175.27.166.236",
+          "port": 80,
+          "scheme": "http",
+          "ok": true,
+          "latency_ms": 76,
+          "error": ""
+        },
+        {
+          "host": "musicapi.haitangw.net",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 82,
+          "error": ""
+        },
+        {
+          "host": "music.163.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 85,
+          "error": ""
+        },
+        {
+          "host": "search.kuwo.cn",
+          "port": 80,
+          "scheme": "http",
+          "ok": true,
+          "latency_ms": 176,
+          "error": ""
+        },
+        {
+          "host": "antiserver.kuwo.cn",
+          "port": 80,
+          "scheme": "http",
+          "ok": true,
+          "latency_ms": 189,
+          "error": ""
+        },
+        {
+          "host": "music-api.gdstudio.xyz",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 238,
+          "error": ""
+        },
+        {
+          "host": "lxmusicapi.onrender.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 906,
+          "error": ""
+        },
+        {
+          "host": "music-dl.sayqz.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": false,
+          "latency_ms": 0,
+          "error": "dns_nxdomain"
+        },
+        {
+          "host": "api.ikunshare.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": false,
+          "latency_ms": 0,
+          "error": "dns_nxdomain"
+        },
+        {
+          "host": "api.lingchuan.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": false,
+          "latency_ms": 0,
+          "error": "dns_nxdomain"
+        },
+        {
+          "host": "yy.zddyr.top",
+          "port": 443,
+          "scheme": "https",
+          "ok": false,
+          "latency_ms": 0,
+          "error": "dns_nxdomain"
+        }
+      ],
+      "score": 76.6,
+      "status": "可用",
+      "consecutive_failures": 0,
+      "stale_days": null
+    },
+    {
+      "id": "feichangdao",
+      "name": "feichangdao",
+      "version": "v5",
+      "author": "群主要进去",
+      "last_update": "",
+      "description": "聚合音源，进群链接 https://t.me/gydjlfk",
+      "catalog": "pdone/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/feichangdao/latest.js",
+      "mirror": "jsdelivr",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/feichangdao/latest.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/feichangdao/latest.js"
+        }
+      ],
+      "script_available": true,
+      "script_error": "",
+      "script_latency_ms": 1124,
+      "endpoints_total": 13,
+      "endpoints_ok": 12,
+      "endpoint_ok_rate": 0.923,
+      "avg_latency_ms": 293,
+      "endpoints": [
+        {
+          "host": "175.27.166.236",
+          "port": 80,
+          "scheme": "http",
+          "ok": true,
+          "latency_ms": 63,
+          "error": ""
+        },
+        {
+          "host": "oiapi.net",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 148,
+          "error": ""
+        },
+        {
+          "host": "musicapi.haitangw.net",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 149,
+          "error": ""
+        },
+        {
+          "host": "api.xcvts.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 156,
+          "error": ""
+        },
+        {
+          "host": "music.haitangw.cc",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 176,
+          "error": ""
+        },
+        {
+          "host": "api-vehicle.volcengine.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 185,
+          "error": ""
+        },
+        {
+          "host": "api.qishui.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 225,
+          "error": ""
+        },
+        {
+          "host": "music.nxinxz.com",
+          "port": 80,
+          "scheme": "http",
+          "ok": true,
+          "latency_ms": 238,
+          "error": ""
+        },
+        {
+          "host": "music.nxinxz.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 243,
+          "error": ""
+        },
+        {
+          "host": "cp.chksz.top",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 283,
+          "error": ""
+        },
+        {
+          "host": "api.chksz.top",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 294,
+          "error": ""
+        },
+        {
+          "host": "music-api.gdstudio.xyz",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 1362,
+          "error": ""
+        },
+        {
+          "host": "t.me",
+          "port": 443,
+          "scheme": "https",
+          "ok": false,
+          "latency_ms": 0,
+          "error": "timeout"
+        }
+      ],
+      "score": 81.1,
+      "status": "可用",
+      "consecutive_failures": 0,
+      "stale_days": null,
+      "tier": "候选"
+    },
+    {
+      "id": "fish",
+      "name": "fish",
+      "version": "",
+      "author": "",
+      "last_update": "",
+      "description": "",
+      "catalog": "pdone/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/fish/latest.js",
+      "mirror": "jsdelivr",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/fish/latest.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/fish/latest.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/fish/latest.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/fish/latest.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/fish/latest.js"
+        }
+      ],
+      "script_available": false,
+      "script_error": "no_lx_api",
+      "script_latency_ms": 3955,
+      "endpoints_total": 0,
+      "endpoints_ok": 0,
+      "endpoint_ok_rate": 0.0,
+      "avg_latency_ms": 0,
+      "endpoints": [],
+      "score": 4.0,
+      "status": "失效",
+      "consecutive_failures": 3,
+      "stale_days": null
+    },
+    {
+      "id": "flower",
+      "name": "flower",
+      "version": "",
+      "author": "",
+      "last_update": "",
+      "description": "",
+      "catalog": "pdone/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/flower/latest.js",
+      "mirror": "jsdelivr",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/flower/latest.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/flower/latest.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/flower/latest.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/flower/latest.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/flower/latest.js"
+        }
+      ],
+      "script_available": false,
+      "script_error": "no_lx_api",
+      "script_latency_ms": 1408,
+      "endpoints_total": 0,
+      "endpoints_ok": 0,
+      "endpoint_ok_rate": 0.0,
+      "avg_latency_ms": 0,
+      "endpoints": [],
+      "score": 4.0,
+      "status": "失效",
+      "consecutive_failures": 3,
+      "stale_days": null
+    },
+    {
+      "id": "grass",
+      "name": "grass",
+      "version": "",
+      "author": "",
+      "last_update": "",
+      "description": "",
+      "catalog": "pdone/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/grass/latest.js",
+      "mirror": "jsdelivr",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/grass/latest.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/grass/latest.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/grass/latest.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/grass/latest.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/grass/latest.js"
+        }
+      ],
+      "script_available": false,
+      "script_error": "no_lx_api",
+      "script_latency_ms": 2793,
+      "endpoints_total": 0,
+      "endpoints_ok": 0,
+      "endpoint_ok_rate": 0.0,
+      "avg_latency_ms": 0,
+      "endpoints": [],
+      "score": 4.0,
+      "status": "失效",
+      "consecutive_failures": 4,
+      "stale_days": null
+    },
+    {
+      "id": "helloworld",
+      "name": "helloworld",
+      "version": "260925",
+      "author": "hello world",
+      "last_update": "",
+      "description": "每天都要开心哦,无论如何...",
+      "catalog": "pdone/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/helloworld/latest.js",
+      "mirror": "jsdelivr",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/helloworld/latest.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/helloworld/latest.js"
+        }
+      ],
+      "script_available": true,
+      "script_error": "",
+      "script_latency_ms": 2713,
+      "endpoints_total": 9,
+      "endpoints_ok": 7,
+      "endpoint_ok_rate": 0.778,
+      "avg_latency_ms": 168,
+      "endpoints": [
+        {
+          "host": "oiapi.net",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 60,
+          "error": ""
+        },
+        {
+          "host": "a.aa.cab",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 94,
+          "error": ""
+        },
+        {
+          "host": "103.79.184.97",
+          "port": 80,
+          "scheme": "http",
+          "ok": true,
+          "latency_ms": 159,
+          "error": ""
+        },
+        {
+          "host": "nmobi.kuwo.cn",
+          "port": 80,
+          "scheme": "http",
+          "ok": true,
+          "latency_ms": 171,
+          "error": ""
+        },
+        {
+          "host": "c.wwwweb.top",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 194,
+          "error": ""
+        },
+        {
+          "host": "musicserver.haitangw.cc",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 234,
+          "error": ""
+        },
+        {
+          "host": "mcp.nianxinxz.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 264,
+          "error": ""
+        },
+        {
+          "host": "yy.zddyr.top",
+          "port": 443,
+          "scheme": "https",
+          "ok": false,
+          "latency_ms": 0,
+          "error": "dns_nxdomain"
+        },
+        {
+          "host": "tang.api.s01s.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": false,
+          "latency_ms": 0,
+          "error": "timeout"
+        }
+      ],
+      "score": 78.3,
+      "status": "可用",
+      "consecutive_failures": 0,
+      "stale_days": null
+    },
+    {
+      "id": "huanyin",
+      "name": "huanyin",
+      "version": "v3",
+      "author": "竹佀",
+      "last_update": "",
+      "description": "",
+      "catalog": "pdone/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/huanyin/latest.js",
+      "mirror": "jsdelivr",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/huanyin/latest.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/huanyin/latest.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/huanyin/latest.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/huanyin/latest.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/huanyin/latest.js"
+        }
+      ],
+      "script_available": true,
+      "script_error": "",
+      "script_latency_ms": 1942,
+      "endpoints_total": 2,
+      "endpoints_ok": 1,
+      "endpoint_ok_rate": 0.5,
+      "avg_latency_ms": 32,
+      "endpoints": [
+        {
+          "host": "api.xcvts.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 32,
+          "error": ""
+        },
+        {
+          "host": "music-dl.sayqz.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": false,
+          "latency_ms": 0,
+          "error": "dns_nxdomain"
+        }
+      ],
+      "score": 72.3,
+      "status": "异常",
+      "consecutive_failures": 0,
+      "stale_days": null
+    },
+    {
+      "id": "huibq",
+      "name": "huibq",
+      "version": "v1.2.0",
+      "author": "Huibq",
+      "last_update": "",
+      "description": "Github搜索“洛雪音乐音源”，禁止批量下载！",
+      "catalog": "pdone/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/huibq/latest.js",
+      "mirror": "jsdelivr",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/huibq/latest.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/huibq/latest.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/huibq/latest.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/huibq/latest.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/huibq/latest.js"
+        }
+      ],
+      "script_available": true,
+      "script_error": "",
+      "script_latency_ms": 1155,
+      "endpoints_total": 1,
+      "endpoints_ok": 1,
+      "endpoint_ok_rate": 1.0,
+      "avg_latency_ms": 555,
+      "endpoints": [
+        {
+          "host": "lxmusicapi.onrender.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 555,
+          "error": ""
+        }
+      ],
+      "score": 81.3,
+      "status": "可用",
+      "consecutive_failures": 0,
+      "stale_days": null,
+      "tier": "候选"
+    },
+    {
+      "id": "hyw",
+      "name": "hyw",
+      "version": "v1.3.2",
+      "author": "Ryn",
+      "last_update": "",
+      "description": "qq群：1094095648；965503129",
+      "catalog": "pdone/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/hyw/latest.js",
+      "mirror": "jsdelivr",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/hyw/latest.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/hyw/latest.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/hyw/latest.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/hyw/latest.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/hyw/latest.js"
+        }
+      ],
+      "script_available": true,
+      "script_error": "",
+      "script_latency_ms": 1151,
+      "endpoints_total": 3,
+      "endpoints_ok": 3,
+      "endpoint_ok_rate": 1.0,
+      "avg_latency_ms": 222,
+      "endpoints": [
+        {
+          "host": "23.254.145.153",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 213,
+          "error": ""
+        },
+        {
+          "host": "23.254.145.153",
+          "port": 80,
+          "scheme": "http",
+          "ok": true,
+          "latency_ms": 215,
+          "error": ""
+        },
+        {
+          "host": "music-api.gdstudio.xyz",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 240,
+          "error": ""
+        }
+      ],
+      "score": 83.5,
+      "status": "可用",
+      "consecutive_failures": 0,
+      "stale_days": null,
+      "tier": "备用"
+    },
+    {
+      "id": "jiexiang",
+      "name": "jiexiang",
+      "version": "2.4.8",
+      "author": "https://qm.qq.com/cgi-bin/qm/qr?k=dEBGYbmu1lIRp7bAgHFim0W1uDsYl9v5&jump_from=webapi&authKey=fmTG96MhfqDQ5KARA/OvnuWAigCAloClvYhtSiEQd0jQneXmGons54BwlAh1+bUi",
+      "last_update": "",
+      "description": "全平台支持flac，wy，qq，kg支持母带；kw 仅保留官方后端，且最高 320k mp3（官方无损档文件坏帧）；kg 无损档同样锁 320k mp3；2.4.4 起 kw/wy 直链自动走 https 并带后端熔断，弱网更稳",
+      "catalog": "pdone/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/jiexiang/latest.js",
+      "mirror": "jsdelivr",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/jiexiang/latest.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/jiexiang/latest.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/jiexiang/latest.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/jiexiang/latest.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/jiexiang/latest.js"
+        }
+      ],
+      "script_available": true,
+      "script_error": "",
+      "script_latency_ms": 2115,
+      "endpoints_total": 14,
+      "endpoints_ok": 12,
+      "endpoint_ok_rate": 0.857,
+      "avg_latency_ms": 231,
+      "endpoints": [
+        {
+          "host": "c.wwwweb.top",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 54,
+          "error": ""
+        },
+        {
+          "host": "music.lzmhhh.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 55,
+          "error": ""
+        },
+        {
+          "host": "175.27.166.236",
+          "port": 80,
+          "scheme": "http",
+          "ok": true,
+          "latency_ms": 68,
+          "error": ""
+        },
+        {
+          "host": "cyapi.top",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 78,
+          "error": ""
+        },
+        {
+          "host": "mcp.nianxinxz.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 84,
+          "error": ""
+        },
+        {
+          "host": "interface3.music.163.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 127,
+          "error": ""
+        },
+        {
+          "host": "api.yunmge.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 137,
+          "error": ""
+        },
+        {
+          "host": "103.79.184.97",
+          "port": 80,
+          "scheme": "http",
+          "ok": true,
+          "latency_ms": 151,
+          "error": ""
+        },
+        {
+          "host": "api-v2.yuafeng.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 213,
+          "error": ""
+        },
+        {
+          "host": "api.xunhuisi.store",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 362,
+          "error": ""
+        },
+        {
+          "host": "lxmusicapi.onrender.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 369,
+          "error": ""
+        },
+        {
+          "host": "api.vkeys.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 1085,
+          "error": ""
+        },
+        {
+          "host": "animemusic.bzxhkj.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": false,
+          "latency_ms": 0,
+          "error": "dns_nxdomain"
+        },
+        {
+          "host": "tang.api.s01s.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": false,
+          "latency_ms": 0,
+          "error": "timeout"
+        }
+      ],
+      "score": 79.9,
+      "status": "可用",
+      "consecutive_failures": 0,
+      "stale_days": null
+    },
+    {
+      "id": "juhe",
+      "name": "juhe",
+      "version": "",
+      "author": "",
+      "last_update": "",
+      "description": "",
+      "catalog": "pdone/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/juhe/latest.js",
+      "mirror": "jsdelivr",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/juhe/latest.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/juhe/latest.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/juhe/latest.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/juhe/latest.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/juhe/latest.js"
+        }
+      ],
+      "script_available": false,
+      "script_error": "too_short",
+      "script_latency_ms": 1157,
+      "endpoints_total": 0,
+      "endpoints_ok": 0,
+      "endpoint_ok_rate": 0.0,
+      "avg_latency_ms": 0,
+      "endpoints": [],
+      "score": 4.0,
+      "status": "失效",
+      "consecutive_failures": 3,
+      "stale_days": null
+    },
+    {
+      "id": "qdy",
+      "name": "qdy",
+      "version": "9.7 修复优化版",
+      "author": "全豆要 & Gemini & Toskysun & TZB679 & DeepSeek优化",
+      "last_update": "",
+      "description": "迭代9.7版本，聚合 星海/溯音/念心/长青/歌一刀专属汽水音乐，多链路自动回退",
+      "catalog": "pdone/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/qdy/latest.js",
+      "mirror": "jsdelivr",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/qdy/latest.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/qdy/latest.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/qdy/latest.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/qdy/latest.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/qdy/latest.js"
+        }
+      ],
+      "script_available": true,
+      "script_error": "",
+      "script_latency_ms": 1174,
+      "endpoints_total": 14,
+      "endpoints_ok": 11,
+      "endpoint_ok_rate": 0.786,
+      "avg_latency_ms": 126,
+      "endpoints": [
+        {
+          "host": "api.xcvts.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 59,
+          "error": ""
+        },
+        {
+          "host": "music.haitangw.cc",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 59,
+          "error": ""
+        },
+        {
+          "host": "oiapi.net",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 67,
+          "error": ""
+        },
+        {
+          "host": "175.27.166.236",
+          "port": 80,
+          "scheme": "http",
+          "ok": true,
+          "latency_ms": 79,
+          "error": ""
+        },
+        {
+          "host": "music.nxinxz.com",
+          "port": 80,
+          "scheme": "http",
+          "ok": true,
+          "latency_ms": 81,
+          "error": ""
+        },
+        {
+          "host": "music.nxinxz.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 82,
+          "error": ""
+        },
+        {
+          "host": "musicapi.haitangw.net",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 86,
+          "error": ""
+        },
+        {
+          "host": "api.vsaa.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 204,
+          "error": ""
+        },
+        {
+          "host": "api.vsaa.cn",
+          "port": 80,
+          "scheme": "http",
+          "ok": true,
+          "latency_ms": 207,
+          "error": ""
+        },
+        {
+          "host": "proxy.qishui.vsaa.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 218,
+          "error": ""
+        },
+        {
+          "host": "music-api.gdstudio.xyz",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 248,
+          "error": ""
+        },
+        {
+          "host": "music-dl.sayqz.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": false,
+          "latency_ms": 0,
+          "error": "dns_nxdomain"
+        },
+        {
+          "host": "api.lingchuan.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": false,
+          "latency_ms": 0,
+          "error": "dns_nxdomain"
+        },
+        {
+          "host": "api.huibq.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": false,
+          "latency_ms": 0,
+          "error": "dns_nxdomain"
+        }
+      ],
+      "score": 78.8,
+      "status": "可用",
+      "consecutive_failures": 0,
+      "stale_days": null
+    },
+    {
+      "id": "qingliang",
+      "name": "qingliang",
+      "version": "2.1.0",
+      "author": "本地定制",
+      "last_update": "",
+      "description": "QQ/网易/酷狗/酷我多线路并发取链，谁先通过音频头校验用谁；含超时取消与冷却。",
+      "catalog": "pdone/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/qingliang/latest.js",
+      "mirror": "jsdelivr",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/qingliang/latest.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/qingliang/latest.js"
+        }
+      ],
+      "script_available": true,
+      "script_error": "",
+      "script_latency_ms": 1185,
+      "endpoints_total": 14,
+      "endpoints_ok": 13,
+      "endpoint_ok_rate": 0.929,
+      "avg_latency_ms": 302,
+      "endpoints": [
+        {
+          "host": "c.wwwweb.top",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 37,
+          "error": ""
+        },
+        {
+          "host": "music.lzmhhh.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 57,
+          "error": ""
+        },
+        {
+          "host": "m.kugou.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 82,
+          "error": ""
+        },
+        {
+          "host": "nmobi.kuwo.cn",
+          "port": 80,
+          "scheme": "http",
+          "ok": true,
+          "latency_ms": 84,
+          "error": ""
+        },
+        {
+          "host": "search.kuwo.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 84,
+          "error": ""
+        },
+        {
+          "host": "wwwapi.kugou.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 98,
+          "error": ""
+        },
+        {
+          "host": "api.yutangxiaowu.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 101,
+          "error": ""
+        },
+        {
+          "host": "metings.qjqq.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 163,
+          "error": ""
+        },
+        {
+          "host": "www.kugou.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 242,
+          "error": ""
+        },
+        {
+          "host": "api.xunhuisi.store",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 471,
+          "error": ""
+        },
+        {
+          "host": "ncm.kangqiovo.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 558,
+          "error": ""
+        },
+        {
+          "host": "api.bileizhen.top",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 708,
+          "error": ""
+        },
+        {
+          "host": "music-api.gdstudio.xyz",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 1244,
+          "error": ""
+        },
+        {
+          "host": "ffapi.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": false,
+          "latency_ms": 0,
+          "error": "conn_refused"
+        }
+      ],
+      "score": 81.2,
+      "status": "可用",
+      "consecutive_failures": 0,
+      "stale_days": null,
+      "tier": "候选"
+    },
+    {
+      "id": "suyin",
+      "name": "suyin",
+      "version": "v1",
+      "author": "竹佀",
+      "last_update": "",
+      "description": "集成QQ、网易、酷我、咪咕音乐平台 ，QQ群1078955749",
+      "catalog": "pdone/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/suyin/latest.js",
+      "mirror": "jsdelivr",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/suyin/latest.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/suyin/latest.js"
+        }
+      ],
+      "script_available": true,
+      "script_error": "",
+      "script_latency_ms": 1132,
+      "endpoints_total": 2,
+      "endpoints_ok": 2,
+      "endpoint_ok_rate": 1.0,
+      "avg_latency_ms": 44,
+      "endpoints": [
+        {
+          "host": "api.xcvts.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 31,
+          "error": ""
+        },
+        {
+          "host": "oiapi.net",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 58,
+          "error": ""
+        }
+      ],
+      "score": 88.7,
+      "status": "可用",
+      "consecutive_failures": 0,
+      "stale_days": null,
+      "tier": "主源"
+    },
+    {
+      "id": "xinghai",
+      "name": "xinghai",
+      "version": "v3.2.23",
+      "author": "万去了了 / 科学大魔王",
+      "last_update": "2026-12-07",
+      "description": "GDAPI | 聚合 | ChKSz API | 全平台支持 24bit FLAC；QQ 音源部分时段不可用（会尽量维持）｜建议与反馈：https://yy.kxwa.top/survey.php?k=192ee708d4721bc9077f8f1738296c1b",
+      "catalog": "pdone/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/xinghai/latest.js",
+      "mirror": "jsdelivr",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/xinghai/latest.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/xinghai/latest.js"
+        }
+      ],
+      "script_available": true,
+      "script_error": "",
+      "script_latency_ms": 1146,
+      "endpoints_total": 3,
+      "endpoints_ok": 2,
+      "endpoint_ok_rate": 0.667,
+      "avg_latency_ms": 1895,
+      "endpoints": [
+        {
+          "host": "gc.kxwa.top",
+          "port": 80,
+          "scheme": "http",
+          "ok": true,
+          "latency_ms": 705,
+          "error": ""
+        },
+        {
+          "host": "yy.kxwa.top",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 3086,
+          "error": ""
+        },
+        {
+          "host": "zddyr.top",
+          "port": 443,
+          "scheme": "https",
+          "ok": false,
+          "latency_ms": 0,
+          "error": "dns_nxdomain"
+        }
+      ],
+      "score": 71.7,
+      "status": "异常",
+      "consecutive_failures": 0,
+      "stale_days": 16
+    },
+    {
+      "id": "xinglan",
+      "name": "xinglan",
+      "version": "v4.0.2",
+      "author": "星澜团队",
+      "last_update": "",
+      "description": "星澜 v4.0.2 与墨澜 v2.3.6 融合版：落月 QQ 主线路 + 云记（海堂）/HYWmusic/星海/念心等备用后端，支持母带/全景声/汽水音乐",
+      "catalog": "pdone/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/xinglan/latest.js",
+      "mirror": "jsdelivr",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/xinglan/latest.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/xinglan/latest.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/xinglan/latest.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/xinglan/latest.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/xinglan/latest.js"
+        }
+      ],
+      "script_available": true,
+      "script_error": "",
+      "script_latency_ms": 2336,
+      "endpoints_total": 12,
+      "endpoints_ok": 10,
+      "endpoint_ok_rate": 0.833,
+      "avg_latency_ms": 81,
+      "endpoints": [
+        {
+          "host": "music.163.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 34,
+          "error": ""
+        },
+        {
+          "host": "c.wwwweb.top",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 41,
+          "error": ""
+        },
+        {
+          "host": "music.migu.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 44,
+          "error": ""
+        },
+        {
+          "host": "www.kugou.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 56,
+          "error": ""
+        },
+        {
+          "host": "musicserver.haitangw.cc",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 66,
+          "error": ""
+        },
+        {
+          "host": "106.55.0.102",
+          "port": 80,
+          "scheme": "http",
+          "ok": true,
+          "latency_ms": 94,
+          "error": ""
+        },
+        {
+          "host": "qt.haitangw.net",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 95,
+          "error": ""
+        },
+        {
+          "host": "103.79.184.97",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 96,
+          "error": ""
+        },
+        {
+          "host": "api.vkeys.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 107,
+          "error": ""
+        },
+        {
+          "host": "www.kuwo.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 179,
+          "error": ""
+        },
+        {
+          "host": "yy.zddyr.top",
+          "port": 443,
+          "scheme": "https",
+          "ok": false,
+          "latency_ms": 0,
+          "error": "dns_nxdomain"
+        },
+        {
+          "host": "ffapi.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": false,
+          "latency_ms": 0,
+          "error": "conn_refused"
+        }
+      ],
+      "score": 80.3,
+      "status": "可用",
+      "consecutive_failures": 0,
+      "stale_days": null
+    },
+    {
+      "id": "yuningxi",
+      "name": "yuningxi",
+      "version": "",
+      "author": "",
+      "last_update": "",
+      "description": "",
+      "catalog": "pdone/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/yuningxi/latest.js",
+      "mirror": "jsdelivr",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/yuningxi/latest.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/yuningxi/latest.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/yuningxi/latest.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/yuningxi/latest.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/yuningxi/latest.js"
+        }
+      ],
+      "script_available": false,
+      "script_error": "no_lx_api",
+      "script_latency_ms": 2065,
+      "endpoints_total": 0,
+      "endpoints_ok": 0,
+      "endpoint_ok_rate": 0.0,
+      "avg_latency_ms": 0,
+      "endpoints": [],
+      "score": 4.0,
+      "status": "失效",
+      "consecutive_failures": 4,
+      "stale_days": null
+    },
+    {
+      "id": "appx64",
+      "name": "Appx64 Clear Music",
+      "version": "",
+      "author": "",
+      "last_update": "",
+      "description": "",
+      "catalog": "910j/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/appx64/Appx64%20Clear%20Music.js",
+      "mirror": "",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/appx64/Appx64%20Clear%20Music.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/appx64/Appx64%20Clear%20Music.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/shellsec/lx-music-source/master/sources/appx64/Appx64%20Clear%20Music.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/appx64/Appx64%20Clear%20Music.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/appx64/Appx64%20Clear%20Music.js"
+        }
+      ],
+      "script_available": false,
+      "script_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "script_latency_ms": 0,
+      "endpoints_total": 0,
+      "endpoints_ok": 0,
+      "endpoint_ok_rate": 0.0,
+      "avg_latency_ms": 0,
+      "endpoints": [],
+      "score": 0.0,
+      "status": "失效",
+      "consecutive_failures": 4,
+      "stale_days": null
+    },
+    {
+      "id": "yuxi",
+      "name": "屿溪-终章",
+      "version": "",
+      "author": "",
+      "last_update": "",
+      "description": "",
+      "catalog": "910j/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/yuxi/%E5%B1%BF%E6%BA%AA-%E7%BB%88%E7%AB%A0.js",
+      "mirror": "",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/yuxi/%E5%B1%BF%E6%BA%AA-%E7%BB%88%E7%AB%A0.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/yuxi/%E5%B1%BF%E6%BA%AA-%E7%BB%88%E7%AB%A0.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/shellsec/lx-music-source/master/sources/yuxi/%E5%B1%BF%E6%BA%AA-%E7%BB%88%E7%AB%A0.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/yuxi/%E5%B1%BF%E6%BA%AA-%E7%BB%88%E7%AB%A0.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/yuxi/%E5%B1%BF%E6%BA%AA-%E7%BB%88%E7%AB%A0.js"
+        }
+      ],
+      "script_available": false,
+      "script_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "script_latency_ms": 0,
+      "endpoints_total": 0,
+      "endpoints_ok": 0,
+      "endpoint_ok_rate": 0.0,
+      "avg_latency_ms": 0,
+      "endpoints": [],
+      "score": 0.0,
+      "status": "失效",
+      "consecutive_failures": 4,
+      "stale_days": null
+    },
+    {
+      "id": "fish-music",
+      "name": "fish_music",
+      "version": "",
+      "author": "",
+      "last_update": "",
+      "description": "",
+      "catalog": "910j/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/fish-music/fish_music.js",
+      "mirror": "",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/fish-music/fish_music.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/fish-music/fish_music.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/shellsec/lx-music-source/master/sources/fish-music/fish_music.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/fish-music/fish_music.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/fish-music/fish_music.js"
+        }
+      ],
+      "script_available": false,
+      "script_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "script_latency_ms": 0,
+      "endpoints_total": 0,
+      "endpoints_ok": 0,
+      "endpoint_ok_rate": 0.0,
+      "avg_latency_ms": 0,
+      "endpoints": [],
+      "score": 0.0,
+      "status": "失效",
+      "consecutive_failures": 4,
+      "stale_days": null
+    },
+    {
+      "id": "animemusic",
+      "name": "lx-animemusic",
+      "version": "",
+      "author": "",
+      "last_update": "",
+      "description": "",
+      "catalog": "910j/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/animemusic/lx-animemusic.js",
+      "mirror": "",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/animemusic/lx-animemusic.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/animemusic/lx-animemusic.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/shellsec/lx-music-source/master/sources/animemusic/lx-animemusic.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/animemusic/lx-animemusic.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/animemusic/lx-animemusic.js"
+        }
+      ],
+      "script_available": false,
+      "script_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "script_latency_ms": 0,
+      "endpoints_total": 0,
+      "endpoints_ok": 0,
+      "endpoint_ok_rate": 0.0,
+      "avg_latency_ms": 0,
+      "endpoints": [],
+      "score": 0.0,
+      "status": "失效",
+      "consecutive_failures": 4,
+      "stale_days": null
+    },
+    {
+      "id": "hello-world",
+      "name": "𝖧౿ᥣᥣ𝗈 Ԝ𝗈𝗋ᥣᑯ",
+      "version": "",
+      "author": "",
+      "last_update": "",
+      "description": "",
+      "catalog": "910j/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/hello-world/%F0%9D%96%A7%E0%B1%BF%E1%A5%A3%E1%A5%A3%F0%9D%97%88%20%D4%9C%F0%9D%97%88%F0%9D%97%8B%E1%A5%A3%E1%91%AF.js",
+      "mirror": "",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/hello-world/%F0%9D%96%A7%E0%B1%BF%E1%A5%A3%E1%A5%A3%F0%9D%97%88%20%D4%9C%F0%9D%97%88%F0%9D%97%8B%E1%A5%A3%E1%91%AF.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/hello-world/%F0%9D%96%A7%E0%B1%BF%E1%A5%A3%E1%A5%A3%F0%9D%97%88%20%D4%9C%F0%9D%97%88%F0%9D%97%8B%E1%A5%A3%E1%91%AF.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/shellsec/lx-music-source/master/sources/hello-world/%F0%9D%96%A7%E0%B1%BF%E1%A5%A3%E1%A5%A3%F0%9D%97%88%20%D4%9C%F0%9D%97%88%F0%9D%97%8B%E1%A5%A3%E1%91%AF.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/hello-world/%F0%9D%96%A7%E0%B1%BF%E1%A5%A3%E1%A5%A3%F0%9D%97%88%20%D4%9C%F0%9D%97%88%F0%9D%97%8B%E1%A5%A3%E1%91%AF.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/hello-world/%F0%9D%96%A7%E0%B1%BF%E1%A5%A3%E1%A5%A3%F0%9D%97%88%20%D4%9C%F0%9D%97%88%F0%9D%97%8B%E1%A5%A3%E1%91%AF.js"
+        }
+      ],
+      "script_available": false,
+      "script_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "script_latency_ms": 0,
+      "endpoints_total": 0,
+      "endpoints_ok": 0,
+      "endpoint_ok_rate": 0.0,
+      "avg_latency_ms": 0,
+      "endpoints": [],
+      "score": 0.0,
+      "status": "失效",
+      "consecutive_failures": 4,
+      "stale_days": null
+    },
+    {
+      "id": "molan",
+      "name": "墨澜聚合音源",
+      "version": "",
+      "author": "",
+      "last_update": "",
+      "description": "",
+      "catalog": "910j/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/molan/%E5%A2%A8%E6%BE%9C%E8%81%9A%E5%90%88%E9%9F%B3%E6%BA%90.js",
+      "mirror": "",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/molan/%E5%A2%A8%E6%BE%9C%E8%81%9A%E5%90%88%E9%9F%B3%E6%BA%90.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/molan/%E5%A2%A8%E6%BE%9C%E8%81%9A%E5%90%88%E9%9F%B3%E6%BA%90.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/shellsec/lx-music-source/master/sources/molan/%E5%A2%A8%E6%BE%9C%E8%81%9A%E5%90%88%E9%9F%B3%E6%BA%90.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/molan/%E5%A2%A8%E6%BE%9C%E8%81%9A%E5%90%88%E9%9F%B3%E6%BA%90.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/molan/%E5%A2%A8%E6%BE%9C%E8%81%9A%E5%90%88%E9%9F%B3%E6%BA%90.js"
+        }
+      ],
+      "script_available": false,
+      "script_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "script_latency_ms": 0,
+      "endpoints_total": 0,
+      "endpoints_ok": 0,
+      "endpoint_ok_rate": 0.0,
+      "avg_latency_ms": 0,
+      "endpoints": [],
+      "score": 0.0,
+      "status": "失效",
+      "consecutive_failures": 4,
+      "stale_days": null
+    },
+    {
+      "id": "lx",
+      "name": "独家音源",
+      "version": "",
+      "author": "",
+      "last_update": "",
+      "description": "",
+      "catalog": "910j/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/lx/%E7%8B%AC%E5%AE%B6%E9%9F%B3%E6%BA%90.js",
+      "mirror": "",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/lx/%E7%8B%AC%E5%AE%B6%E9%9F%B3%E6%BA%90.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/lx/%E7%8B%AC%E5%AE%B6%E9%9F%B3%E6%BA%90.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/shellsec/lx-music-source/master/sources/lx/%E7%8B%AC%E5%AE%B6%E9%9F%B3%E6%BA%90.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/lx/%E7%8B%AC%E5%AE%B6%E9%9F%B3%E6%BA%90.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/lx/%E7%8B%AC%E5%AE%B6%E9%9F%B3%E6%BA%90.js"
+        }
+      ],
+      "script_available": false,
+      "script_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "script_latency_ms": 0,
+      "endpoints_total": 0,
+      "endpoints_ok": 0,
+      "endpoint_ok_rate": 0.0,
+      "avg_latency_ms": 0,
+      "endpoints": [],
+      "score": 0.0,
+      "status": "失效",
+      "consecutive_failures": 4,
+      "stale_days": null
+    },
+    {
+      "id": "hei",
+      "name": "Hei Music聚合源",
+      "version": "",
+      "author": "",
+      "last_update": "",
+      "description": "",
+      "catalog": "910j/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/hei/Hei%20Music%E8%81%9A%E5%90%88%E6%BA%90.js",
+      "mirror": "",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/hei/Hei%20Music%E8%81%9A%E5%90%88%E6%BA%90.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/hei/Hei%20Music%E8%81%9A%E5%90%88%E6%BA%90.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/shellsec/lx-music-source/master/sources/hei/Hei%20Music%E8%81%9A%E5%90%88%E6%BA%90.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/hei/Hei%20Music%E8%81%9A%E5%90%88%E6%BA%90.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/hei/Hei%20Music%E8%81%9A%E5%90%88%E6%BA%90.js"
+        }
+      ],
+      "script_available": false,
+      "script_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "script_latency_ms": 0,
+      "endpoints_total": 0,
+      "endpoints_ok": 0,
+      "endpoint_ok_rate": 0.0,
+      "avg_latency_ms": 0,
+      "endpoints": [],
+      "score": 0.0,
+      "status": "失效",
+      "consecutive_failures": 4,
+      "stale_days": null
+    },
+    {
+      "id": "gd-studio",
+      "name": "gdstudio音乐源",
+      "version": "",
+      "author": "",
+      "last_update": "",
+      "description": "",
+      "catalog": "910j/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/gd-studio/gdstudio%E9%9F%B3%E4%B9%90%E6%BA%90.js",
+      "mirror": "",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/gd-studio/gdstudio%E9%9F%B3%E4%B9%90%E6%BA%90.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/gd-studio/gdstudio%E9%9F%B3%E4%B9%90%E6%BA%90.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/shellsec/lx-music-source/master/sources/gd-studio/gdstudio%E9%9F%B3%E4%B9%90%E6%BA%90.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/gd-studio/gdstudio%E9%9F%B3%E4%B9%90%E6%BA%90.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/gd-studio/gdstudio%E9%9F%B3%E4%B9%90%E6%BA%90.js"
+        }
+      ],
+      "script_available": false,
+      "script_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "script_latency_ms": 0,
+      "endpoints_total": 0,
+      "endpoints_ok": 0,
+      "endpoint_ok_rate": 0.0,
+      "avg_latency_ms": 0,
+      "endpoints": [],
+      "score": 0.0,
+      "status": "失效",
+      "consecutive_failures": 4,
+      "stale_days": null
+    },
+    {
+      "id": "stellarwave",
+      "name": "星澜聚合音源 (StellarWave)",
+      "version": "",
+      "author": "",
+      "last_update": "",
+      "description": "",
+      "catalog": "910j/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/stellarwave/%E6%98%9F%E6%BE%9C%E8%81%9A%E5%90%88%E9%9F%B3%E6%BA%90%20(StellarWave).js",
+      "mirror": "",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/stellarwave/%E6%98%9F%E6%BE%9C%E8%81%9A%E5%90%88%E9%9F%B3%E6%BA%90%20(StellarWave).js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/stellarwave/%E6%98%9F%E6%BE%9C%E8%81%9A%E5%90%88%E9%9F%B3%E6%BA%90%20(StellarWave).js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/shellsec/lx-music-source/master/sources/stellarwave/%E6%98%9F%E6%BE%9C%E8%81%9A%E5%90%88%E9%9F%B3%E6%BA%90%20(StellarWave).js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/stellarwave/%E6%98%9F%E6%BE%9C%E8%81%9A%E5%90%88%E9%9F%B3%E6%BA%90%20(StellarWave).js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/stellarwave/%E6%98%9F%E6%BE%9C%E8%81%9A%E5%90%88%E9%9F%B3%E6%BA%90%20(StellarWave).js"
+        }
+      ],
+      "script_available": false,
+      "script_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "script_latency_ms": 0,
+      "endpoints_total": 0,
+      "endpoints_ok": 0,
+      "endpoint_ok_rate": 0.0,
+      "avg_latency_ms": 0,
+      "endpoints": [],
+      "score": 0.0,
+      "status": "失效",
+      "consecutive_failures": 4,
+      "stale_days": null
+    },
+    {
+      "id": "annie",
+      "name": "安妮独家音源",
+      "version": "",
+      "author": "",
+      "last_update": "",
+      "description": "",
+      "catalog": "910j/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/annie/%E5%AE%89%E5%A6%AE%E7%8B%AC%E5%AE%B6%E9%9F%B3%E6%BA%90.js",
+      "mirror": "",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/annie/%E5%AE%89%E5%A6%AE%E7%8B%AC%E5%AE%B6%E9%9F%B3%E6%BA%90.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/annie/%E5%AE%89%E5%A6%AE%E7%8B%AC%E5%AE%B6%E9%9F%B3%E6%BA%90.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/shellsec/lx-music-source/master/sources/annie/%E5%AE%89%E5%A6%AE%E7%8B%AC%E5%AE%B6%E9%9F%B3%E6%BA%90.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/annie/%E5%AE%89%E5%A6%AE%E7%8B%AC%E5%AE%B6%E9%9F%B3%E6%BA%90.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/annie/%E5%AE%89%E5%A6%AE%E7%8B%AC%E5%AE%B6%E9%9F%B3%E6%BA%90.js"
+        }
+      ],
+      "script_available": false,
+      "script_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "script_latency_ms": 0,
+      "endpoints_total": 0,
+      "endpoints_ok": 0,
+      "endpoint_ok_rate": 0.0,
+      "avg_latency_ms": 0,
+      "endpoints": [],
+      "score": 0.0,
+      "status": "失效",
+      "consecutive_failures": 4,
+      "stale_days": null
+    },
+    {
+      "id": "huibi",
+      "name": "回避聚合 (HuiBi Aggregate)",
+      "version": "",
+      "author": "",
+      "last_update": "",
+      "description": "",
+      "catalog": "910j/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/huibi/%E5%9B%9E%E9%81%BF%E8%81%9A%E5%90%88%20(HuiBi%20Aggregate).js",
+      "mirror": "",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/huibi/%E5%9B%9E%E9%81%BF%E8%81%9A%E5%90%88%20(HuiBi%20Aggregate).js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/huibi/%E5%9B%9E%E9%81%BF%E8%81%9A%E5%90%88%20(HuiBi%20Aggregate).js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/shellsec/lx-music-source/master/sources/huibi/%E5%9B%9E%E9%81%BF%E8%81%9A%E5%90%88%20(HuiBi%20Aggregate).js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/huibi/%E5%9B%9E%E9%81%BF%E8%81%9A%E5%90%88%20(HuiBi%20Aggregate).js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/huibi/%E5%9B%9E%E9%81%BF%E8%81%9A%E5%90%88%20(HuiBi%20Aggregate).js"
+        }
+      ],
+      "script_available": false,
+      "script_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "script_latency_ms": 0,
+      "endpoints_total": 0,
+      "endpoints_ok": 0,
+      "endpoint_ok_rate": 0.0,
+      "avg_latency_ms": 0,
+      "endpoints": [],
+      "score": 0.0,
+      "status": "失效",
+      "consecutive_failures": 4,
+      "stale_days": null
+    },
+    {
+      "id": "nianxin",
+      "name": "念心音源",
+      "version": "",
+      "author": "",
+      "last_update": "",
+      "description": "",
+      "catalog": "910j/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/nianxin/%E5%BF%B5%E5%BF%83%E9%9F%B3%E6%BA%90.js",
+      "mirror": "",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/nianxin/%E5%BF%B5%E5%BF%83%E9%9F%B3%E6%BA%90.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/nianxin/%E5%BF%B5%E5%BF%83%E9%9F%B3%E6%BA%90.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/shellsec/lx-music-source/master/sources/nianxin/%E5%BF%B5%E5%BF%83%E9%9F%B3%E6%BA%90.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/nianxin/%E5%BF%B5%E5%BF%83%E9%9F%B3%E6%BA%90.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/nianxin/%E5%BF%B5%E5%BF%83%E9%9F%B3%E6%BA%90.js"
+        }
+      ],
+      "script_available": false,
+      "script_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "script_latency_ms": 0,
+      "endpoints_total": 0,
+      "endpoints_ok": 0,
+      "endpoint_ok_rate": 0.0,
+      "avg_latency_ms": 0,
+      "endpoints": [],
+      "score": 0.0,
+      "status": "失效",
+      "consecutive_failures": 4,
+      "stale_days": null
+    },
+    {
+      "id": "kulao",
+      "name": "👖裤佬SVIP音源(二改整合版)",
+      "version": "",
+      "author": "",
+      "last_update": "",
+      "description": "",
+      "catalog": "910j/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/kulao/%F0%9F%91%96%E8%A3%A4%E4%BD%ACSVIP%E9%9F%B3%E6%BA%90(%E4%BA%8C%E6%94%B9%E6%95%B4%E5%90%88%E7%89%88).js",
+      "mirror": "",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/kulao/%F0%9F%91%96%E8%A3%A4%E4%BD%ACSVIP%E9%9F%B3%E6%BA%90(%E4%BA%8C%E6%94%B9%E6%95%B4%E5%90%88%E7%89%88).js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/kulao/%F0%9F%91%96%E8%A3%A4%E4%BD%ACSVIP%E9%9F%B3%E6%BA%90(%E4%BA%8C%E6%94%B9%E6%95%B4%E5%90%88%E7%89%88).js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/shellsec/lx-music-source/master/sources/kulao/%F0%9F%91%96%E8%A3%A4%E4%BD%ACSVIP%E9%9F%B3%E6%BA%90(%E4%BA%8C%E6%94%B9%E6%95%B4%E5%90%88%E7%89%88).js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/kulao/%F0%9F%91%96%E8%A3%A4%E4%BD%ACSVIP%E9%9F%B3%E6%BA%90(%E4%BA%8C%E6%94%B9%E6%95%B4%E5%90%88%E7%89%88).js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/kulao/%F0%9F%91%96%E8%A3%A4%E4%BD%ACSVIP%E9%9F%B3%E6%BA%90(%E4%BA%8C%E6%94%B9%E6%95%B4%E5%90%88%E7%89%88).js"
+        }
+      ],
+      "script_available": false,
+      "script_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "script_latency_ms": 0,
+      "endpoints_total": 0,
+      "endpoints_ok": 0,
+      "endpoint_ok_rate": 0.0,
+      "avg_latency_ms": 0,
+      "endpoints": [],
+      "score": 0.0,
+      "status": "失效",
+      "consecutive_failures": 4,
+      "stale_days": null
+    },
+    {
+      "id": "stellarwave-new",
+      "name": "新星澜音乐源",
+      "version": "",
+      "author": "",
+      "last_update": "",
+      "description": "",
+      "catalog": "910j/lx-music-source",
+      "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/stellarwave-new/%E6%96%B0%E6%98%9F%E6%BE%9C%E9%9F%B3%E4%B9%90%E6%BA%90.js",
+      "mirror": "",
+      "mirrors": [
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/stellarwave-new/%E6%96%B0%E6%98%9F%E6%BE%9C%E9%9F%B3%E4%B9%90%E6%BA%90.js"
+        },
+        {
+          "name": "gh_proxy",
+          "url": "https://gh-proxy.org/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/stellarwave-new/%E6%96%B0%E6%98%9F%E6%BE%9C%E9%9F%B3%E4%B9%90%E6%BA%90.js"
+        },
+        {
+          "name": "direct",
+          "url": "https://raw.githubusercontent.com/shellsec/lx-music-source/master/sources/stellarwave-new/%E6%96%B0%E6%98%9F%E6%BE%9C%E9%9F%B3%E4%B9%90%E6%BA%90.js"
+        },
+        {
+          "name": "ghproxy_net",
+          "url": "https://ghproxy.net/raw.githubusercontent.com/shellsec/lx-music-source/master/sources/stellarwave-new/%E6%96%B0%E6%98%9F%E6%BE%9C%E9%9F%B3%E4%B9%90%E6%BA%90.js"
+        },
+        {
+          "name": "fastly_jsdelivr",
+          "url": "https://fastly.jsdelivr.net/gh/shellsec/lx-music-source@master/sources/stellarwave-new/%E6%96%B0%E6%98%9F%E6%BE%9C%E9%9F%B3%E4%B9%90%E6%BA%90.js"
+        }
+      ],
+      "script_available": false,
+      "script_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "script_latency_ms": 0,
+      "endpoints_total": 0,
+      "endpoints_ok": 0,
+      "endpoint_ok_rate": 0.0,
+      "avg_latency_ms": 0,
+      "endpoints": [],
+      "score": 0.0,
+      "status": "失效",
+      "consecutive_failures": 4,
+      "stale_days": null
+    }
+  ],
+  "history": {
+    "changqing": {
+      "consecutive_failures": 0,
+      "last_status": "可用",
+      "last_error": null,
+      "last_check": "2026-12-23T19:36:00+08:00",
+      "last_ok": "2026-12-23T19:36:00+08:00"
+    },
+    "doubao": {
+      "consecutive_failures": 0,
+      "last_status": "可用",
+      "last_error": null,
+      "last_check": "2026-12-23T19:36:00+08:00",
+      "last_ok": "2026-12-23T19:36:00+08:00"
+    },
+    "feichangdao": {
+      "consecutive_failures": 0,
+      "last_status": "可用",
+      "last_error": null,
+      "last_check": "2026-12-23T19:36:00+08:00",
+      "last_ok": "2026-12-23T19:36:00+08:00"
+    },
+    "fish": {
+      "consecutive_failures": 3,
+      "last_status": "失效",
+      "last_error": "no_lx_api",
+      "last_check": "2026-12-23T19:36:00+08:00"
+    },
+    "flower": {
+      "consecutive_failures": 3,
+      "last_status": "失效",
+      "last_error": "no_lx_api",
+      "last_check": "2026-12-23T19:36:00+08:00"
+    },
+    "grass": {
+      "consecutive_failures": 4,
+      "last_status": "失效",
+      "last_error": "no_lx_api",
+      "last_check": "2026-12-23T19:36:00+08:00"
+    },
+    "helloworld": {
+      "consecutive_failures": 0,
+      "last_status": "可用",
+      "last_error": null,
+      "last_check": "2026-12-23T19:36:00+08:00",
+      "last_ok": "2026-12-23T19:36:00+08:00"
+    },
+    "huanyin": {
+      "consecutive_failures": 0,
+      "last_status": "可用",
+      "last_error": null,
+      "last_check": "2026-12-23T19:36:00+08:00",
+      "last_ok": "2026-12-23T19:36:00+08:00"
+    },
+    "huibq": {
+      "consecutive_failures": 0,
+      "last_status": "可用",
+      "last_error": null,
+      "last_check": "2026-12-23T19:36:00+08:00",
+      "last_ok": "2026-12-23T19:36:00+08:00"
+    },
+    "hyw": {
+      "consecutive_failures": 0,
+      "last_status": "可用",
+      "last_error": null,
+      "last_check": "2026-12-23T19:36:00+08:00",
+      "last_ok": "2026-12-23T19:36:00+08:00"
+    },
+    "jiexiang": {
+      "consecutive_failures": 0,
+      "last_status": "可用",
+      "last_error": null,
+      "last_check": "2026-12-23T19:36:00+08:00",
+      "last_ok": "2026-12-23T19:36:00+08:00"
+    },
+    "juhe": {
+      "consecutive_failures": 3,
+      "last_status": "失效",
+      "last_error": "too_short",
+      "last_check": "2026-12-23T19:36:00+08:00"
+    },
+    "qdy": {
+      "consecutive_failures": 0,
+      "last_status": "可用",
+      "last_error": null,
+      "last_check": "2026-12-23T19:36:00+08:00",
+      "last_ok": "2026-12-23T19:36:00+08:00"
+    },
+    "qingliang": {
+      "consecutive_failures": 0,
+      "last_status": "可用",
+      "last_error": null,
+      "last_check": "2026-12-23T19:36:00+08:00",
+      "last_ok": "2026-12-23T19:36:00+08:00"
+    },
+    "suyin": {
+      "consecutive_failures": 0,
+      "last_status": "可用",
+      "last_error": null,
+      "last_check": "2026-12-23T19:36:00+08:00",
+      "last_ok": "2026-12-23T19:36:00+08:00"
+    },
+    "xinghai": {
+      "consecutive_failures": 0,
+      "last_status": "可用",
+      "last_error": null,
+      "last_check": "2026-12-23T19:36:00+08:00",
+      "last_ok": "2026-12-23T19:36:00+08:00"
+    },
+    "xinglan": {
+      "consecutive_failures": 0,
+      "last_status": "可用",
+      "last_error": null,
+      "last_check": "2026-12-23T19:36:00+08:00",
+      "last_ok": "2026-12-23T19:36:00+08:00"
+    },
+    "yuningxi": {
+      "consecutive_failures": 4,
+      "last_status": "失效",
+      "last_error": "no_lx_api",
+      "last_check": "2026-12-23T19:36:00+08:00"
+    },
+    "appx64": {
+      "consecutive_failures": 4,
+      "last_status": "失效",
+      "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "last_check": "2026-12-23T19:36:00+08:00"
+    },
+    "yuxi": {
+      "consecutive_failures": 4,
+      "last_status": "失效",
+      "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "last_check": "2026-12-23T19:36:00+08:00"
+    },
+    "fish-music": {
+      "consecutive_failures": 4,
+      "last_status": "失效",
+      "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "last_check": "2026-12-23T19:36:00+08:00"
+    },
+    "animemusic": {
+      "consecutive_failures": 4,
+      "last_status": "失效",
+      "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "last_check": "2026-12-23T19:36:00+08:00"
+    },
+    "hello-world": {
+      "consecutive_failures": 4,
+      "last_status": "失效",
+      "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "last_check": "2026-12-23T19:36:00+08:00"
+    },
+    "molan": {
+      "consecutive_failures": 4,
+      "last_status": "失效",
+      "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "last_check": "2026-12-23T19:36:00+08:00"
+    },
+    "lx": {
+      "consecutive_failures": 4,
+      "last_status": "失效",
+      "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "last_check": "2026-12-23T19:36:00+08:00"
+    },
+    "hei": {
+      "consecutive_failures": 4,
+      "last_status": "失效",
+      "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "last_check": "2026-12-23T19:36:00+08:00"
+    },
+    "gd-studio": {
+      "consecutive_failures": 4,
+      "last_status": "失效",
+      "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "last_check": "2026-12-23T19:36:00+08:00"
+    },
+    "stellarwave": {
+      "consecutive_failures": 4,
+      "last_status": "失效",
+      "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "last_check": "2026-12-23T19:36:00+08:00"
+    },
+    "annie": {
+      "consecutive_failures": 4,
+      "last_status": "失效",
+      "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "last_check": "2026-12-23T19:36:00+08:00"
+    },
+    "huibi": {
+      "consecutive_failures": 4,
+      "last_status": "失效",
+      "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "last_check": "2026-12-23T19:36:00+08:00"
+    },
+    "nianxin": {
+      "consecutive_failures": 4,
+      "last_status": "失效",
+      "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "last_check": "2026-12-23T19:36:00+08:00"
+    },
+    "kulao": {
+      "consecutive_failures": 4,
+      "last_status": "失效",
+      "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "last_check": "2026-12-23T19:36:00+08:00"
+    },
+    "stellarwave-new": {
+      "consecutive_failures": 4,
+      "last_status": "失效",
+      "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
+      "last_check": "2026-12-23T19:36:00+08:00"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "subscription_url": "https://raw.githubusercontent.com/wuhui8201/lx-music-autosource/main/custom-source.js",
+  "status_page_url": "https://raw.githubusercontent.com/wuhui8201/lx-music-autosource/main/status.html",
+  "catalogs": [
+    {
+      "name": "pdone/lx-music-source",
+      "type": "readme",
+      "url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/README.md",
+      "filter": "/latest.js"
+    },
+    {
+      "name": "910j/lx-music-source",
+      "type": "sources_json",
+      "url": "https://raw.githubusercontent.com/910j/lx-music-source/master/sources.json"
+    }
+  ],
+  "extra_sources": [],
+  "exclude_keywords": [
+    "归档",
+    "已失效",
+    "停用",
+    "卡密",
+    "测试",
+    "ikun",
+    "sixyin"
+  ],
+  "mirrors": {
+    "order": ["jsdelivr", "gh_proxy", "direct", "ghproxy_net", "fastly_jsdelivr"],
+    "enabled": ["jsdelivr", "gh_proxy", "direct", "ghproxy_net", "fastly_jsdelivr"]
+  },
+  "probe": {
+    "timeout": 3.5,
+    "max_endpoints_per_source": 14,
+    "max_workers": 24,
+    "min_script_bytes": 2048,
+    "host_probe_method": "tcp"
+  },
+  "selection": {
+    "primary_count": 1,
+    "backup_count": 2,
+    "subscription_count": 6,
+    "bundle_count": 2,
+    "min_score": 55,
+    "max_stale_days": 120,
+    "alert_after_hours": 24,
+    "exclude_hosts": [
+      "github.com",
+      "raw.githubusercontent.com",
+      "cdn.jsdelivr.net",
+      "fastly.jsdelivr.net",
+      "gh-proxy.org",
+      "ghproxy.net",
+      "gitee.com",
+      "lxmusic.toside.cn",
+      "lx-music.cn",
+      "lyswhut.github.io",
+      "qq.com",
+      "wpa.qq.com",
+      "qm.qq.com",
+      "creativecommons.org",
+      "opensource.org",
+      "apache.org",
+      "localhost",
+      "127.0.0.1"
+    ]
+  }
+}
