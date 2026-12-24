@@ -1,10 +1,10 @@
 /**
  * @name         自愈聚合音源
  * @description 无损优先·自动优选主备源·多线路容错·定时自愈更新（只读沙箱兼容版）
- * @version      2026.12.24.1028-r3
+ * @version      2026.12.24.1848-r3
  * @author       lx-music-autosource
  * @homepage     https://raw.githubusercontent.com/wuhui8201/lx-music-autosource/main/custom-source.js
- * @generated    2026-12-24T18:28:25+08:00
+ * @generated    2026-12-25T02:48:53+08:00
  * @update       本文件由 keeper.py 自动生成并定时刷新，请勿手工编辑
  */
 
@@ -1108,7 +1108,7 @@ console.log('[非常刀] v4 已加载 - 网易/QQ/酷我/酷狗/咪咕/汽水 �
   });
 
   // 超过阈值未刷新时主动提醒（自愈任务正常情况下会自动更新本文件）
-  const BUILT_AT = 1798108117952;
+  const BUILT_AT = 1798138142997;
   const ALERT_AFTER_MS = 24 * 3600 * 1000;
   try {
     if (typeof Date !== 'undefined' && Date.now() - BUILT_AT > ALERT_AFTER_MS) {
