@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T09:30:32+08:00",
+  "updatedAt": "2026-12-24T18:28:25+08:00",
   "generator": "lx-music-autosource/keeper.py",
   "primary": "hyw",
   "sources": [
@@ -24,26 +24,6 @@
       "flac24bit": true
     },
     {
-      "id": "suyin",
-      "name": "suyin",
-      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/suyin/latest.js",
-      "mirror": "jsdelivr",
-      "mirrors": [
-        "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/suyin/latest.js",
-        "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
-        "https://raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
-        "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
-        "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/suyin/latest.js"
-      ],
-      "version": "v1",
-      "author": "竹佀",
-      "score": 92.8,
-      "status": "可用",
-      "tier": "备用",
-      "lossless": true,
-      "flac24bit": true
-    },
-    {
       "id": "feichangdao",
       "name": "feichangdao",
       "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/feichangdao/latest.js",
@@ -57,7 +37,27 @@
       ],
       "version": "v5",
       "author": "群主要进去",
-      "score": 92.2,
+      "score": 94.0,
+      "status": "可用",
+      "tier": "备用",
+      "lossless": true,
+      "flac24bit": true
+    },
+    {
+      "id": "xinghai",
+      "name": "xinghai",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/xinghai/latest.js",
+      "mirror": "jsdelivr",
+      "mirrors": [
+        "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/xinghai/latest.js",
+        "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js",
+        "https://raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js",
+        "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js",
+        "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/xinghai/latest.js"
+      ],
+      "version": "v3.2.23",
+      "author": "万去了了 / 科学大魔王",
+      "score": 91.0,
       "status": "可用",
       "tier": "备用",
       "lossless": true,
@@ -77,27 +77,27 @@
       ],
       "version": "v4.0.2",
       "author": "星澜团队",
-      "score": 90.6,
+      "score": 90.9,
       "status": "可用",
       "tier": "候选",
       "lossless": true,
       "flac24bit": true
     },
     {
-      "id": "xinghai",
-      "name": "xinghai",
-      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/xinghai/latest.js",
+      "id": "suyin",
+      "name": "suyin",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/suyin/latest.js",
       "mirror": "jsdelivr",
       "mirrors": [
-        "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/xinghai/latest.js",
-        "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js",
-        "https://raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js",
-        "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js",
-        "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/xinghai/latest.js"
+        "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/suyin/latest.js",
+        "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
+        "https://raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
+        "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
+        "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/suyin/latest.js"
       ],
-      "version": "v3.2.23",
-      "author": "万去了了 / 科学大魔王",
-      "score": 90.3,
+      "version": "v1",
+      "author": "竹佀",
+      "score": 89.2,
       "status": "可用",
       "tier": "候选",
       "lossless": true,
@@ -117,7 +117,7 @@
       ],
       "version": "260925",
       "author": "hello world",
-      "score": 87.3,
+      "score": 87.5,
       "status": "可用",
       "tier": "候选",
       "lossless": true,
