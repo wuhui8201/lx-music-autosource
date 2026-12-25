@@ -1,10 +1,10 @@
 /**
  * @name         自愈聚合音源
  * @description 无损优先·自动优选主备源·多线路容错·定时自愈更新（只读沙箱兼容版）
- * @version      2026.12.25.1040-r3
+ * @version      2026.12.25.1845-r3
  * @author       lx-music-autosource
  * @homepage     https://raw.githubusercontent.com/wuhui8201/lx-music-autosource/main/custom-source.js
- * @generated    2026-12-25T18:40:21+08:00
+ * @generated    2026-12-26T02:45:09+08:00
  * @update       本文件由 keeper.py 自动生成并定时刷新，请勿手工编辑
  */
 
@@ -630,7 +630,7 @@ checkUpdate()
   }, {"kw": ["128k", "320k", "flac", "flac24bit"], "tx": ["128k", "320k", "flac", "flac24bit"], "kg": ["128k", "320k", "flac", "flac24bit"], "wy": ["128k", "320k", "flac", "flac24bit"], "mg": ["128k", "320k", "flac", "flac24bit"], "xm": ["128k", "320k"], "ytb": ["128k", "320k"], "bili": ["128k", "320k"], "qs": ["128k", "320k", "flac"]});
 
 
-  // ============ 上游源 2/2: feichangdao v5 | 评分 94.6 | 无损 ============
+  // ============ 上游源 2/2: feichangdao v5 | 评分 94.1 | 无损 ============
   runBundled("feichangdao v5", function (globalThis) {
 /*!
  * @name 非常刀
@@ -1108,7 +1108,7 @@ console.log('[非常刀] v4 已加载 - 网易/QQ/酷我/酷狗/咪咕/汽水 �
   });
 
   // 超过阈值未刷新时主动提醒（自愈任务正常情况下会自动更新本文件）
-  const BUILT_AT = 1798195232021;
+  const BUILT_AT = 1798224316462;
   const ALERT_AFTER_MS = 24 * 3600 * 1000;
   try {
     if (typeof Date !== 'undefined' && Date.now() - BUILT_AT > ALERT_AFTER_MS) {
