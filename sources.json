@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T19:39:02+08:00",
+  "updatedAt": "2026-12-29T06:32:45+08:00",
   "generator": "lx-music-autosource/keeper.py",
   "primary": "hyw",
   "sources": [
@@ -37,7 +37,7 @@
       ],
       "version": "v3.2.23",
       "author": "万去了了 / 科学大魔王",
-      "score": 99.7,
+      "score": 100.0,
       "status": "可用",
       "tier": "备用",
       "lossless": true,
@@ -57,7 +57,7 @@
       ],
       "version": "v5",
       "author": "群主要进去",
-      "score": 93.6,
+      "score": 93.2,
       "status": "可用",
       "tier": "备用",
       "lossless": true,
@@ -77,7 +77,7 @@
       ],
       "version": "v4.0.2",
       "author": "星澜团队",
-      "score": 92.6,
+      "score": 92.8,
       "status": "可用",
       "tier": "候选",
       "lossless": true,
@@ -97,31 +97,31 @@
       ],
       "version": "v1",
       "author": "竹佀",
-      "score": 92.0,
+      "score": 92.3,
       "status": "可用",
       "tier": "候选",
       "lossless": true,
       "flac24bit": true
     },
     {
-      "id": "helloworld",
-      "name": "helloworld",
-      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/helloworld/latest.js",
+      "id": "allinone",
+      "name": "allinone",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/allinone/latest.js",
       "mirror": "jsdelivr",
       "mirrors": [
-        "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/helloworld/latest.js",
-        "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js",
-        "https://raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js",
-        "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js",
-        "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/helloworld/latest.js"
+        "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/allinone/latest.js",
+        "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/allinone/latest.js",
+        "https://raw.githubusercontent.com/pdone/lx-music-source/main/allinone/latest.js",
+        "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/allinone/latest.js",
+        "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/allinone/latest.js"
       ],
-      "version": "260925",
-      "author": "hello world",
-      "score": 90.4,
+      "version": "v1.0.0",
+      "author": "pdone",
+      "score": 90.7,
       "status": "可用",
       "tier": "候选",
       "lossless": true,
-      "flac24bit": true
+      "flac24bit": false
     }
   ]
 }
