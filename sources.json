@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T14:36:55+08:00",
+  "updatedAt": "2026-12-31T01:03:24+08:00",
   "generator": "lx-music-autosource/keeper.py",
   "primary": "hyw",
   "sources": [
@@ -24,20 +24,20 @@
       "flac24bit": true
     },
     {
-      "id": "suyin",
-      "name": "suyin",
-      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/suyin/latest.js",
+      "id": "xinghai",
+      "name": "xinghai",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/xinghai/latest.js",
       "mirror": "jsdelivr",
       "mirrors": [
-        "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/suyin/latest.js",
-        "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
-        "https://raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
-        "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
-        "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/suyin/latest.js"
+        "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/xinghai/latest.js",
+        "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js",
+        "https://raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js",
+        "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js",
+        "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/xinghai/latest.js"
       ],
-      "version": "v1",
-      "author": "竹佀",
-      "score": 93.2,
+      "version": "v3.2.23",
+      "author": "万去了了 / 科学大魔王",
+      "score": 100.0,
       "status": "可用",
       "tier": "备用",
       "lossless": true,
@@ -57,29 +57,9 @@
       ],
       "version": "v5",
       "author": "群主要进去",
-      "score": 92.5,
+      "score": 93.6,
       "status": "可用",
       "tier": "备用",
-      "lossless": true,
-      "flac24bit": true
-    },
-    {
-      "id": "xinghai",
-      "name": "xinghai",
-      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/xinghai/latest.js",
-      "mirror": "jsdelivr",
-      "mirrors": [
-        "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/xinghai/latest.js",
-        "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js",
-        "https://raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js",
-        "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js",
-        "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/xinghai/latest.js"
-      ],
-      "version": "v3.2.23",
-      "author": "万去了了 / 科学大魔王",
-      "score": 91.1,
-      "status": "可用",
-      "tier": "候选",
       "lossless": true,
       "flac24bit": true
     },
@@ -97,31 +77,51 @@
       ],
       "version": "v4.0.2",
       "author": "星澜团队",
-      "score": 89.5,
+      "score": 93.1,
       "status": "可用",
       "tier": "候选",
       "lossless": true,
       "flac24bit": true
     },
     {
-      "id": "helloworld",
-      "name": "helloworld",
-      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/helloworld/latest.js",
+      "id": "suyin",
+      "name": "suyin",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/suyin/latest.js",
       "mirror": "jsdelivr",
       "mirrors": [
-        "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/helloworld/latest.js",
-        "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js",
-        "https://raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js",
-        "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js",
-        "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/helloworld/latest.js"
+        "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/suyin/latest.js",
+        "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
+        "https://raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
+        "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
+        "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/suyin/latest.js"
       ],
-      "version": "260925",
-      "author": "hello world",
-      "score": 89.5,
+      "version": "v1",
+      "author": "竹佀",
+      "score": 92.7,
       "status": "可用",
       "tier": "候选",
       "lossless": true,
       "flac24bit": true
+    },
+    {
+      "id": "allinone",
+      "name": "allinone",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/allinone/latest.js",
+      "mirror": "jsdelivr",
+      "mirrors": [
+        "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/allinone/latest.js",
+        "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/allinone/latest.js",
+        "https://raw.githubusercontent.com/pdone/lx-music-source/main/allinone/latest.js",
+        "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/allinone/latest.js",
+        "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/allinone/latest.js"
+      ],
+      "version": "v1.0.0",
+      "author": "pdone",
+      "score": 90.7,
+      "status": "可用",
+      "tier": "候选",
+      "lossless": true,
+      "flac24bit": false
     }
   ]
 }
