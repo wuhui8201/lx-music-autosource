@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2027-01-01T01:15:25+08:00",
-  "version": "2026.12.31.1715",
+  "updatedAt": "2027-01-01T07:39:31+08:00",
+  "version": "2026.12.31.2339",
   "primary": "hyw",
   "summary": {
-    "可用": 14,
-    "异常": 0,
+    "可用": 13,
+    "异常": 1,
     "失效": 20
   },
   "changes": [
@@ -45,18 +45,18 @@
       ],
       "script_available": true,
       "script_error": "",
-      "script_latency_ms": 396,
+      "script_latency_ms": 225,
       "endpoints_total": 12,
       "endpoints_ok": 12,
       "endpoint_ok_rate": 1.0,
-      "avg_latency_ms": 587,
+      "avg_latency_ms": 883,
       "endpoints": [
         {
           "host": "103.79.184.97",
           "port": 80,
           "scheme": "http",
           "ok": true,
-          "latency_ms": 194,
+          "latency_ms": 227,
           "error": ""
         },
         {
@@ -64,7 +64,7 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 211,
+          "latency_ms": 231,
           "error": ""
         },
         {
@@ -72,15 +72,7 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 287,
-          "error": ""
-        },
-        {
-          "host": "nmobi.kuwo.cn",
-          "port": 80,
-          "scheme": "http",
-          "ok": true,
-          "latency_ms": 363,
+          "latency_ms": 364,
           "error": ""
         },
         {
@@ -88,7 +80,7 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 366,
+          "latency_ms": 370,
           "error": ""
         },
         {
@@ -96,47 +88,7 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 391,
-          "error": ""
-        },
-        {
-          "host": "interface3.music.163.com",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 444,
-          "error": ""
-        },
-        {
-          "host": "music.163.com",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 450,
-          "error": ""
-        },
-        {
-          "host": "metings.qjqq.cn",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 607,
-          "error": ""
-        },
-        {
-          "host": "api-v2.yuafeng.cn",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 653,
-          "error": ""
-        },
-        {
-          "host": "api.vkeys.cn",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 1510,
+          "latency_ms": 478,
           "error": ""
         },
         {
@@ -144,11 +96,59 @@
           "port": 80,
           "scheme": "http",
           "ok": true,
-          "latency_ms": 1569,
+          "latency_ms": 526,
+          "error": ""
+        },
+        {
+          "host": "nmobi.kuwo.cn",
+          "port": 80,
+          "scheme": "http",
+          "ok": true,
+          "latency_ms": 535,
+          "error": ""
+        },
+        {
+          "host": "interface3.music.163.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 597,
+          "error": ""
+        },
+        {
+          "host": "music.163.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 654,
+          "error": ""
+        },
+        {
+          "host": "metings.qjqq.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 781,
+          "error": ""
+        },
+        {
+          "host": "api-v2.yuafeng.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 807,
+          "error": ""
+        },
+        {
+          "host": "api.vkeys.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 5026,
           "error": ""
         }
       ],
-      "score": 90.3,
+      "score": 88.3,
       "status": "可用",
       "consecutive_failures": 0,
       "stale_days": null,
@@ -186,8 +186,7 @@
         "kw",
         "kg",
         "mg"
-      ],
-      "tier": "候选"
+      ]
     },
     {
       "id": "changqing",
@@ -223,30 +222,30 @@
       ],
       "script_available": true,
       "script_error": "",
-      "script_latency_ms": 204,
+      "script_latency_ms": 74,
       "endpoints_total": 2,
       "endpoints_ok": 2,
       "endpoint_ok_rate": 1.0,
-      "avg_latency_ms": 977,
+      "avg_latency_ms": 821,
       "endpoints": [
-        {
-          "host": "13413.kstore.vip",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 479,
-          "error": ""
-        },
         {
           "host": "yinyue.haitangw.net",
           "port": 80,
           "scheme": "http",
           "ok": true,
-          "latency_ms": 1476,
+          "latency_ms": 684,
+          "error": ""
+        },
+        {
+          "host": "13413.kstore.vip",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 959,
           "error": ""
         }
       ],
-      "score": 78.5,
+      "score": 79.5,
       "status": "可用",
       "consecutive_failures": 0,
       "stale_days": null,
@@ -289,18 +288,18 @@
       ],
       "script_available": true,
       "script_error": "",
-      "script_latency_ms": 593,
+      "script_latency_ms": 295,
       "endpoints_total": 14,
       "endpoints_ok": 11,
       "endpoint_ok_rate": 0.786,
-      "avg_latency_ms": 345,
+      "avg_latency_ms": 430,
       "endpoints": [
         {
           "host": "music-api.gdstudio.xyz",
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 15,
+          "latency_ms": 9,
           "error": ""
         },
         {
@@ -308,7 +307,7 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 66,
+          "latency_ms": 12,
           "error": ""
         },
         {
@@ -316,7 +315,7 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 205,
+          "latency_ms": 233,
           "error": ""
         },
         {
@@ -324,55 +323,7 @@
           "port": 80,
           "scheme": "http",
           "ok": true,
-          "latency_ms": 226,
-          "error": ""
-        },
-        {
-          "host": "music.163.com",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 259,
-          "error": ""
-        },
-        {
-          "host": "musicapi.haitangw.net",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 346,
-          "error": ""
-        },
-        {
-          "host": "music.haitangw.cc",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 405,
-          "error": ""
-        },
-        {
-          "host": "api.xcvts.cn",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 481,
-          "error": ""
-        },
-        {
-          "host": "search.kuwo.cn",
-          "port": 80,
-          "scheme": "http",
-          "ok": true,
-          "latency_ms": 538,
-          "error": ""
-        },
-        {
-          "host": "antiserver.kuwo.cn",
-          "port": 80,
-          "scheme": "http",
-          "ok": true,
-          "latency_ms": 593,
+          "latency_ms": 239,
           "error": ""
         },
         {
@@ -380,7 +331,55 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 664,
+          "latency_ms": 306,
+          "error": ""
+        },
+        {
+          "host": "search.kuwo.cn",
+          "port": 80,
+          "scheme": "http",
+          "ok": true,
+          "latency_ms": 487,
+          "error": ""
+        },
+        {
+          "host": "antiserver.kuwo.cn",
+          "port": 80,
+          "scheme": "http",
+          "ok": true,
+          "latency_ms": 511,
+          "error": ""
+        },
+        {
+          "host": "musicapi.haitangw.net",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 570,
+          "error": ""
+        },
+        {
+          "host": "music.haitangw.cc",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 581,
+          "error": ""
+        },
+        {
+          "host": "music.163.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 584,
+          "error": ""
+        },
+        {
+          "host": "api.xcvts.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 1202,
           "error": ""
         },
         {
@@ -408,7 +407,7 @@
           "error": "dns_nxdomain"
         }
       ],
-      "score": 86.5,
+      "score": 86.0,
       "status": "可用",
       "consecutive_failures": 0,
       "stale_days": null,
@@ -483,18 +482,18 @@
       ],
       "script_available": true,
       "script_error": "",
-      "script_latency_ms": 310,
+      "script_latency_ms": 48,
       "endpoints_total": 13,
       "endpoints_ok": 13,
       "endpoint_ok_rate": 1.0,
-      "avg_latency_ms": 504,
+      "avg_latency_ms": 567,
       "endpoints": [
         {
           "host": "music-api.gdstudio.xyz",
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 51,
+          "latency_ms": 31,
           "error": ""
         },
         {
@@ -502,7 +501,7 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 162,
+          "latency_ms": 140,
           "error": ""
         },
         {
@@ -510,7 +509,7 @@
           "port": 80,
           "scheme": "http",
           "ok": true,
-          "latency_ms": 219,
+          "latency_ms": 257,
           "error": ""
         },
         {
@@ -518,63 +517,7 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 240,
-          "error": ""
-        },
-        {
-          "host": "oiapi.net",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 370,
-          "error": ""
-        },
-        {
-          "host": "music.nxinxz.com",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 597,
-          "error": ""
-        },
-        {
-          "host": "api.qishui.com",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 599,
-          "error": ""
-        },
-        {
-          "host": "music.nxinxz.com",
-          "port": 80,
-          "scheme": "http",
-          "ok": true,
-          "latency_ms": 601,
-          "error": ""
-        },
-        {
-          "host": "musicapi.haitangw.net",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 646,
-          "error": ""
-        },
-        {
-          "host": "music.haitangw.cc",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 686,
-          "error": ""
-        },
-        {
-          "host": "api.xcvts.cn",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 759,
+          "latency_ms": 275,
           "error": ""
         },
         {
@@ -582,7 +525,55 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 783,
+          "latency_ms": 474,
+          "error": ""
+        },
+        {
+          "host": "oiapi.net",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 534,
+          "error": ""
+        },
+        {
+          "host": "music.nxinxz.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 547,
+          "error": ""
+        },
+        {
+          "host": "music.nxinxz.com",
+          "port": 80,
+          "scheme": "http",
+          "ok": true,
+          "latency_ms": 548,
+          "error": ""
+        },
+        {
+          "host": "api.qishui.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 650,
+          "error": ""
+        },
+        {
+          "host": "musicapi.haitangw.net",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 801,
+          "error": ""
+        },
+        {
+          "host": "music.haitangw.cc",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 828,
           "error": ""
         },
         {
@@ -590,11 +581,19 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 841,
+          "latency_ms": 854,
+          "error": ""
+        },
+        {
+          "host": "api.xcvts.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 1437,
           "error": ""
         }
       ],
-      "score": 93.6,
+      "score": 93.2,
       "status": "可用",
       "consecutive_failures": 0,
       "stale_days": null,
@@ -677,7 +676,7 @@
       ],
       "script_available": false,
       "script_error": "no_lx_api",
-      "script_latency_ms": 761,
+      "script_latency_ms": 109,
       "endpoints_total": 0,
       "endpoints_ok": 0,
       "endpoint_ok_rate": 0.0,
@@ -685,7 +684,7 @@
       "endpoints": [],
       "score": 4.0,
       "status": "失效",
-      "consecutive_failures": 38,
+      "consecutive_failures": 39,
       "stale_days": null,
       "lossless": false,
       "flac24bit": false,
@@ -726,7 +725,7 @@
       ],
       "script_available": false,
       "script_error": "no_lx_api",
-      "script_latency_ms": 336,
+      "script_latency_ms": 54,
       "endpoints_total": 0,
       "endpoints_ok": 0,
       "endpoint_ok_rate": 0.0,
@@ -734,7 +733,7 @@
       "endpoints": [],
       "score": 4.0,
       "status": "失效",
-      "consecutive_failures": 38,
+      "consecutive_failures": 39,
       "stale_days": null,
       "lossless": false,
       "flac24bit": false,
@@ -775,7 +774,7 @@
       ],
       "script_available": false,
       "script_error": "no_lx_api",
-      "script_latency_ms": 304,
+      "script_latency_ms": 50,
       "endpoints_total": 0,
       "endpoints_ok": 0,
       "endpoint_ok_rate": 0.0,
@@ -783,7 +782,7 @@
       "endpoints": [],
       "score": 4.0,
       "status": "失效",
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "stale_days": null,
       "lossless": false,
       "flac24bit": false,
@@ -824,26 +823,26 @@
       ],
       "script_available": true,
       "script_error": "",
-      "script_latency_ms": 186,
+      "script_latency_ms": 44,
       "endpoints_total": 9,
       "endpoints_ok": 8,
       "endpoint_ok_rate": 0.889,
-      "avg_latency_ms": 523,
+      "avg_latency_ms": 539,
       "endpoints": [
-        {
-          "host": "yy.zddyr.top",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 194,
-          "error": ""
-        },
         {
           "host": "103.79.184.97",
           "port": 80,
           "scheme": "http",
           "ok": true,
-          "latency_ms": 301,
+          "latency_ms": 234,
+          "error": ""
+        },
+        {
+          "host": "yy.zddyr.top",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 238,
           "error": ""
         },
         {
@@ -851,7 +850,7 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 459,
+          "latency_ms": 523,
           "error": ""
         },
         {
@@ -859,7 +858,7 @@
           "port": 80,
           "scheme": "http",
           "ok": true,
-          "latency_ms": 574,
+          "latency_ms": 525,
           "error": ""
         },
         {
@@ -867,23 +866,7 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 619,
-          "error": ""
-        },
-        {
-          "host": "a.aa.cab",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 661,
-          "error": ""
-        },
-        {
-          "host": "mcp.nianxinxz.com",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 674,
+          "latency_ms": 563,
           "error": ""
         },
         {
@@ -891,7 +874,23 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 706,
+          "latency_ms": 600,
+          "error": ""
+        },
+        {
+          "host": "a.aa.cab",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 665,
+          "error": ""
+        },
+        {
+          "host": "mcp.nianxinxz.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 968,
           "error": ""
         },
         {
@@ -903,7 +902,7 @@
           "error": "timeout"
         }
       ],
-      "score": 90.7,
+      "score": 90.6,
       "status": "可用",
       "consecutive_failures": 0,
       "stale_days": null,
@@ -999,18 +998,18 @@
       ],
       "script_available": true,
       "script_error": "",
-      "script_latency_ms": 342,
+      "script_latency_ms": 42,
       "endpoints_total": 2,
       "endpoints_ok": 1,
       "endpoint_ok_rate": 0.5,
-      "avg_latency_ms": 413,
+      "avg_latency_ms": 1406,
       "endpoints": [
         {
           "host": "api.xcvts.cn",
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 413,
+          "latency_ms": 1406,
           "error": ""
         },
         {
@@ -1022,8 +1021,8 @@
           "error": "dns_nxdomain"
         }
       ],
-      "score": 80.5,
-      "status": "可用",
+      "score": 73.9,
+      "status": "异常",
       "consecutive_failures": 0,
       "stale_days": null,
       "lossless": true,
@@ -1093,18 +1092,18 @@
       ],
       "script_available": true,
       "script_error": "",
-      "script_latency_ms": 313,
+      "script_latency_ms": 76,
       "endpoints_total": 1,
       "endpoints_ok": 1,
       "endpoint_ok_rate": 1.0,
-      "avg_latency_ms": 36,
+      "avg_latency_ms": 24,
       "endpoints": [
         {
           "host": "lxmusicapi.onrender.com",
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 36,
+          "latency_ms": 24,
           "error": ""
         }
       ],
@@ -1178,26 +1177,26 @@
       ],
       "script_available": true,
       "script_error": "",
-      "script_latency_ms": 317,
+      "script_latency_ms": 61,
       "endpoints_total": 3,
       "endpoints_ok": 3,
       "endpoint_ok_rate": 1.0,
-      "avg_latency_ms": 11,
+      "avg_latency_ms": 44,
       "endpoints": [
-        {
-          "host": "23.254.145.153",
-          "port": 80,
-          "scheme": "http",
-          "ok": true,
-          "latency_ms": 11,
-          "error": ""
-        },
         {
           "host": "music-api.gdstudio.xyz",
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 11,
+          "latency_ms": 7,
+          "error": ""
+        },
+        {
+          "host": "23.254.145.153",
+          "port": 80,
+          "scheme": "http",
+          "ok": true,
+          "latency_ms": 62,
           "error": ""
         },
         {
@@ -1205,7 +1204,7 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 12,
+          "latency_ms": 63,
           "error": ""
         }
       ],
@@ -1311,34 +1310,18 @@
       ],
       "script_available": true,
       "script_error": "",
-      "script_latency_ms": 201,
+      "script_latency_ms": 45,
       "endpoints_total": 14,
-      "endpoints_ok": 11,
-      "endpoint_ok_rate": 0.786,
-      "avg_latency_ms": 250,
+      "endpoints_ok": 12,
+      "endpoint_ok_rate": 0.857,
+      "avg_latency_ms": 911,
       "endpoints": [
-        {
-          "host": "c.wwwweb.top",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 19,
-          "error": ""
-        },
         {
           "host": "lxmusicapi.onrender.com",
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 21,
-          "error": ""
-        },
-        {
-          "host": "api-v2.yuafeng.cn",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 83,
+          "latency_ms": 11,
           "error": ""
         },
         {
@@ -1346,7 +1329,7 @@
           "port": 80,
           "scheme": "http",
           "ok": true,
-          "latency_ms": 171,
+          "latency_ms": 232,
           "error": ""
         },
         {
@@ -1354,39 +1337,15 @@
           "port": 80,
           "scheme": "http",
           "ok": true,
-          "latency_ms": 225,
+          "latency_ms": 260,
           "error": ""
         },
         {
-          "host": "mcp.nianxinxz.com",
+          "host": "c.wwwweb.top",
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 269,
-          "error": ""
-        },
-        {
-          "host": "api.xunhuisi.store",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 301,
-          "error": ""
-        },
-        {
-          "host": "interface3.music.163.com",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 310,
-          "error": ""
-        },
-        {
-          "host": "cyapi.top",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 372,
+          "latency_ms": 413,
           "error": ""
         },
         {
@@ -1394,7 +1353,15 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 402,
+          "latency_ms": 439,
+          "error": ""
+        },
+        {
+          "host": "cyapi.top",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 501,
           "error": ""
         },
         {
@@ -1402,7 +1369,47 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 581,
+          "latency_ms": 524,
+          "error": ""
+        },
+        {
+          "host": "interface3.music.163.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 617,
+          "error": ""
+        },
+        {
+          "host": "mcp.nianxinxz.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 827,
+          "error": ""
+        },
+        {
+          "host": "api-v2.yuafeng.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 840,
+          "error": ""
+        },
+        {
+          "host": "api.xunhuisi.store",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 1241,
+          "error": ""
+        },
+        {
+          "host": "api.vkeys.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 5035,
           "error": ""
         },
         {
@@ -1420,17 +1427,9 @@
           "ok": false,
           "latency_ms": 0,
           "error": "timeout"
-        },
-        {
-          "host": "api.vkeys.cn",
-          "port": 443,
-          "scheme": "https",
-          "ok": false,
-          "latency_ms": 0,
-          "error": "timeout"
         }
       ],
-      "score": 87.2,
+      "score": 84.6,
       "status": "可用",
       "consecutive_failures": 0,
       "stale_days": null,
@@ -1504,7 +1503,7 @@
       ],
       "script_available": false,
       "script_error": "too_short",
-      "script_latency_ms": 180,
+      "script_latency_ms": 45,
       "endpoints_total": 0,
       "endpoints_ok": 0,
       "endpoint_ok_rate": 0.0,
@@ -1512,7 +1511,7 @@
       "endpoints": [],
       "score": 4.0,
       "status": "失效",
-      "consecutive_failures": 38,
+      "consecutive_failures": 39,
       "stale_days": null,
       "lossless": false,
       "flac24bit": false,
@@ -1553,18 +1552,18 @@
       ],
       "script_available": true,
       "script_error": "",
-      "script_latency_ms": 314,
+      "script_latency_ms": 62,
       "endpoints_total": 14,
       "endpoints_ok": 11,
       "endpoint_ok_rate": 0.786,
-      "avg_latency_ms": 640,
+      "avg_latency_ms": 622,
       "endpoints": [
         {
           "host": "music-api.gdstudio.xyz",
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 12,
+          "latency_ms": 6,
           "error": ""
         },
         {
@@ -1572,7 +1571,7 @@
           "port": 80,
           "scheme": "http",
           "ok": true,
-          "latency_ms": 163,
+          "latency_ms": 254,
           "error": ""
         },
         {
@@ -1580,7 +1579,7 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 172,
+          "latency_ms": 254,
           "error": ""
         },
         {
@@ -1588,47 +1587,7 @@
           "port": 80,
           "scheme": "http",
           "ok": true,
-          "latency_ms": 215,
-          "error": ""
-        },
-        {
-          "host": "music.haitangw.cc",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 224,
-          "error": ""
-        },
-        {
-          "host": "api.xcvts.cn",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 446,
-          "error": ""
-        },
-        {
-          "host": "oiapi.net",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 466,
-          "error": ""
-        },
-        {
-          "host": "api.vsaa.cn",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 888,
-          "error": ""
-        },
-        {
-          "host": "api.vsaa.cn",
-          "port": 80,
-          "scheme": "http",
-          "ok": true,
-          "latency_ms": 897,
+          "latency_ms": 260,
           "error": ""
         },
         {
@@ -1636,7 +1595,23 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 1660,
+          "latency_ms": 527,
+          "error": ""
+        },
+        {
+          "host": "music.haitangw.cc",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 538,
+          "error": ""
+        },
+        {
+          "host": "oiapi.net",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 581,
           "error": ""
         },
         {
@@ -1644,7 +1619,31 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 1904,
+          "latency_ms": 917,
+          "error": ""
+        },
+        {
+          "host": "api.xcvts.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 1150,
+          "error": ""
+        },
+        {
+          "host": "api.vsaa.cn",
+          "port": 80,
+          "scheme": "http",
+          "ok": true,
+          "latency_ms": 1179,
+          "error": ""
+        },
+        {
+          "host": "api.vsaa.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 1186,
           "error": ""
         },
         {
@@ -1672,7 +1671,7 @@
           "error": "dns_nxdomain"
         }
       ],
-      "score": 87.4,
+      "score": 87.5,
       "status": "可用",
       "consecutive_failures": 0,
       "stale_days": null,
@@ -1764,18 +1763,18 @@
       ],
       "script_available": true,
       "script_error": "",
-      "script_latency_ms": 355,
+      "script_latency_ms": 60,
       "endpoints_total": 14,
-      "endpoints_ok": 13,
-      "endpoint_ok_rate": 0.929,
-      "avg_latency_ms": 762,
+      "endpoints_ok": 12,
+      "endpoint_ok_rate": 0.857,
+      "avg_latency_ms": 459,
       "endpoints": [
         {
           "host": "music-api.gdstudio.xyz",
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 9,
+          "latency_ms": 7,
           "error": ""
         },
         {
@@ -1783,7 +1782,7 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 25,
+          "latency_ms": 12,
           "error": ""
         },
         {
@@ -1791,31 +1790,7 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 38,
-          "error": ""
-        },
-        {
-          "host": "api.xunhuisi.store",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 152,
-          "error": ""
-        },
-        {
-          "host": "search.kuwo.cn",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 216,
-          "error": ""
-        },
-        {
-          "host": "ncm.kangqiovo.com",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 252,
+          "latency_ms": 24,
           "error": ""
         },
         {
@@ -1823,31 +1798,15 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 342,
+          "latency_ms": 236,
           "error": ""
         },
         {
-          "host": "music.lzmhhh.com",
+          "host": "ncm.kangqiovo.com",
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 396,
-          "error": ""
-        },
-        {
-          "host": "www.kugou.com",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 798,
-          "error": ""
-        },
-        {
-          "host": "api.yutangxiaowu.cn",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 1062,
+          "latency_ms": 242,
           "error": ""
         },
         {
@@ -1855,7 +1814,39 @@
           "port": 80,
           "scheme": "http",
           "ok": true,
-          "latency_ms": 1239,
+          "latency_ms": 255,
+          "error": ""
+        },
+        {
+          "host": "search.kuwo.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 257,
+          "error": ""
+        },
+        {
+          "host": "api.xunhuisi.store",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 351,
+          "error": ""
+        },
+        {
+          "host": "music.lzmhhh.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 358,
+          "error": ""
+        },
+        {
+          "host": "www.kugou.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 885,
           "error": ""
         },
         {
@@ -1863,7 +1854,7 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 2655,
+          "latency_ms": 1440,
           "error": ""
         },
         {
@@ -1871,7 +1862,7 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 2726,
+          "latency_ms": 1443,
           "error": ""
         },
         {
@@ -1881,9 +1872,17 @@
           "ok": false,
           "latency_ms": 0,
           "error": "conn_refused"
+        },
+        {
+          "host": "api.yutangxiaowu.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": false,
+          "latency_ms": 0,
+          "error": "timeout"
         }
       ],
-      "score": 86.1,
+      "score": 86.4,
       "status": "可用",
       "consecutive_failures": 0,
       "stale_days": null,
@@ -1950,30 +1949,30 @@
       ],
       "script_available": true,
       "script_error": "",
-      "script_latency_ms": 195,
+      "script_latency_ms": 58,
       "endpoints_total": 2,
       "endpoints_ok": 2,
       "endpoint_ok_rate": 1.0,
-      "avg_latency_ms": 438,
+      "avg_latency_ms": 587,
       "endpoints": [
-        {
-          "host": "api.xcvts.cn",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 432,
-          "error": ""
-        },
         {
           "host": "oiapi.net",
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 444,
+          "latency_ms": 557,
+          "error": ""
+        },
+        {
+          "host": "api.xcvts.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 617,
           "error": ""
         }
       ],
-      "score": 92.9,
+      "score": 91.9,
       "status": "可用",
       "consecutive_failures": 0,
       "stale_days": null,
@@ -2045,18 +2044,18 @@
       ],
       "script_available": true,
       "script_error": "",
-      "script_latency_ms": 346,
+      "script_latency_ms": 64,
       "endpoints_total": 3,
       "endpoints_ok": 3,
       "endpoint_ok_rate": 1.0,
-      "avg_latency_ms": 253,
+      "avg_latency_ms": 220,
       "endpoints": [
         {
           "host": "zddyr.top",
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 43,
+          "latency_ms": 34,
           "error": ""
         },
         {
@@ -2064,7 +2063,7 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 319,
+          "latency_ms": 291,
           "error": ""
         },
         {
@@ -2072,7 +2071,7 @@
           "port": 80,
           "scheme": "http",
           "ok": true,
-          "latency_ms": 398,
+          "latency_ms": 335,
           "error": ""
         }
       ],
@@ -2171,34 +2170,18 @@
       ],
       "script_available": true,
       "script_error": "",
-      "script_latency_ms": 255,
+      "script_latency_ms": 103,
       "endpoints_total": 12,
       "endpoints_ok": 10,
       "endpoint_ok_rate": 0.833,
-      "avg_latency_ms": 448,
+      "avg_latency_ms": 354,
       "endpoints": [
         {
           "host": "c.wwwweb.top",
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 24,
-          "error": ""
-        },
-        {
-          "host": "yy.zddyr.top",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 198,
-          "error": ""
-        },
-        {
-          "host": "106.55.0.102",
-          "port": 80,
-          "scheme": "http",
-          "ok": true,
-          "latency_ms": 199,
+          "latency_ms": 15,
           "error": ""
         },
         {
@@ -2206,7 +2189,15 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 242,
+          "latency_ms": 225,
+          "error": ""
+        },
+        {
+          "host": "yy.zddyr.top",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 233,
           "error": ""
         },
         {
@@ -2214,15 +2205,15 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 271,
+          "latency_ms": 238,
           "error": ""
         },
         {
-          "host": "music.163.com",
-          "port": 443,
-          "scheme": "https",
+          "host": "106.55.0.102",
+          "port": 80,
+          "scheme": "http",
           "ok": true,
-          "latency_ms": 271,
+          "latency_ms": 242,
           "error": ""
         },
         {
@@ -2230,23 +2221,7 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 372,
-          "error": ""
-        },
-        {
-          "host": "www.kuwo.cn",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 583,
-          "error": ""
-        },
-        {
-          "host": "music.migu.cn",
-          "port": 443,
-          "scheme": "https",
-          "ok": true,
-          "latency_ms": 843,
+          "latency_ms": 377,
           "error": ""
         },
         {
@@ -2254,7 +2229,31 @@
           "port": 443,
           "scheme": "https",
           "ok": true,
-          "latency_ms": 1482,
+          "latency_ms": 505,
+          "error": ""
+        },
+        {
+          "host": "music.163.com",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 508,
+          "error": ""
+        },
+        {
+          "host": "music.migu.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 559,
+          "error": ""
+        },
+        {
+          "host": "www.kuwo.cn",
+          "port": 443,
+          "scheme": "https",
+          "ok": true,
+          "latency_ms": 644,
           "error": ""
         },
         {
@@ -2274,7 +2273,7 @@
           "error": "timeout"
         }
       ],
-      "score": 89.8,
+      "score": 90.5,
       "status": "可用",
       "consecutive_failures": 0,
       "stale_days": null,
@@ -2335,7 +2334,8 @@
         "kg",
         "mg",
         "qs"
-      ]
+      ],
+      "tier": "候选"
     },
     {
       "id": "yuningxi",
@@ -2371,7 +2371,7 @@
       ],
       "script_available": false,
       "script_error": "no_lx_api",
-      "script_latency_ms": 345,
+      "script_latency_ms": 79,
       "endpoints_total": 0,
       "endpoints_ok": 0,
       "endpoint_ok_rate": 0.0,
@@ -2379,7 +2379,7 @@
       "endpoints": [],
       "score": 4.0,
       "status": "失效",
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "stale_days": null,
       "lossless": false,
       "flac24bit": false,
@@ -2428,7 +2428,7 @@
       "endpoints": [],
       "score": 0.0,
       "status": "失效",
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "stale_days": null,
       "lossless": false,
       "flac24bit": false,
@@ -2477,7 +2477,7 @@
       "endpoints": [],
       "score": 0.0,
       "status": "失效",
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "stale_days": null,
       "lossless": false,
       "flac24bit": false,
@@ -2526,7 +2526,7 @@
       "endpoints": [],
       "score": 0.0,
       "status": "失效",
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "stale_days": null,
       "lossless": false,
       "flac24bit": false,
@@ -2575,7 +2575,7 @@
       "endpoints": [],
       "score": 0.0,
       "status": "失效",
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "stale_days": null,
       "lossless": false,
       "flac24bit": false,
@@ -2624,7 +2624,7 @@
       "endpoints": [],
       "score": 0.0,
       "status": "失效",
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "stale_days": null,
       "lossless": false,
       "flac24bit": false,
@@ -2673,7 +2673,7 @@
       "endpoints": [],
       "score": 0.0,
       "status": "失效",
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "stale_days": null,
       "lossless": false,
       "flac24bit": false,
@@ -2722,7 +2722,7 @@
       "endpoints": [],
       "score": 0.0,
       "status": "失效",
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "stale_days": null,
       "lossless": false,
       "flac24bit": false,
@@ -2771,7 +2771,7 @@
       "endpoints": [],
       "score": 0.0,
       "status": "失效",
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "stale_days": null,
       "lossless": false,
       "flac24bit": false,
@@ -2820,7 +2820,7 @@
       "endpoints": [],
       "score": 0.0,
       "status": "失效",
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "stale_days": null,
       "lossless": false,
       "flac24bit": false,
@@ -2869,7 +2869,7 @@
       "endpoints": [],
       "score": 0.0,
       "status": "失效",
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "stale_days": null,
       "lossless": false,
       "flac24bit": false,
@@ -2918,7 +2918,7 @@
       "endpoints": [],
       "score": 0.0,
       "status": "失效",
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "stale_days": null,
       "lossless": false,
       "flac24bit": false,
@@ -2967,7 +2967,7 @@
       "endpoints": [],
       "score": 0.0,
       "status": "失效",
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "stale_days": null,
       "lossless": false,
       "flac24bit": false,
@@ -3016,7 +3016,7 @@
       "endpoints": [],
       "score": 0.0,
       "status": "失效",
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "stale_days": null,
       "lossless": false,
       "flac24bit": false,
@@ -3065,7 +3065,7 @@
       "endpoints": [],
       "score": 0.0,
       "status": "失效",
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "stale_days": null,
       "lossless": false,
       "flac24bit": false,
@@ -3114,7 +3114,7 @@
       "endpoints": [],
       "score": 0.0,
       "status": "失效",
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "stale_days": null,
       "lossless": false,
       "flac24bit": false,
@@ -3127,219 +3127,219 @@
       "consecutive_failures": 0,
       "last_status": "可用",
       "last_error": null,
-      "last_check": "2027-01-01T01:15:25+08:00",
-      "last_ok": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00",
+      "last_ok": "2027-01-01T07:39:31+08:00"
     },
     "changqing": {
       "consecutive_failures": 0,
       "last_status": "可用",
       "last_error": null,
-      "last_check": "2027-01-01T01:15:25+08:00",
-      "last_ok": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00",
+      "last_ok": "2027-01-01T07:39:31+08:00"
     },
     "doubao": {
       "consecutive_failures": 0,
       "last_status": "可用",
       "last_error": null,
-      "last_check": "2027-01-01T01:15:25+08:00",
-      "last_ok": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00",
+      "last_ok": "2027-01-01T07:39:31+08:00"
     },
     "feichangdao": {
       "consecutive_failures": 0,
       "last_status": "可用",
       "last_error": null,
-      "last_check": "2027-01-01T01:15:25+08:00",
-      "last_ok": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00",
+      "last_ok": "2027-01-01T07:39:31+08:00"
     },
     "fish": {
-      "consecutive_failures": 38,
-      "last_status": "失效",
-      "last_error": "no_lx_api",
-      "last_check": "2027-01-01T01:15:25+08:00"
-    },
-    "flower": {
-      "consecutive_failures": 38,
-      "last_status": "失效",
-      "last_error": "no_lx_api",
-      "last_check": "2027-01-01T01:15:25+08:00"
-    },
-    "grass": {
       "consecutive_failures": 39,
       "last_status": "失效",
       "last_error": "no_lx_api",
-      "last_check": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00"
+    },
+    "flower": {
+      "consecutive_failures": 39,
+      "last_status": "失效",
+      "last_error": "no_lx_api",
+      "last_check": "2027-01-01T07:39:31+08:00"
+    },
+    "grass": {
+      "consecutive_failures": 40,
+      "last_status": "失效",
+      "last_error": "no_lx_api",
+      "last_check": "2027-01-01T07:39:31+08:00"
     },
     "helloworld": {
       "consecutive_failures": 0,
       "last_status": "可用",
       "last_error": null,
-      "last_check": "2027-01-01T01:15:25+08:00",
-      "last_ok": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00",
+      "last_ok": "2027-01-01T07:39:31+08:00"
     },
     "huanyin": {
       "consecutive_failures": 0,
       "last_status": "可用",
       "last_error": null,
-      "last_check": "2027-01-01T01:15:25+08:00",
-      "last_ok": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00",
+      "last_ok": "2027-01-01T07:39:31+08:00"
     },
     "huibq": {
       "consecutive_failures": 0,
       "last_status": "可用",
       "last_error": null,
-      "last_check": "2027-01-01T01:15:25+08:00",
-      "last_ok": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00",
+      "last_ok": "2027-01-01T07:39:31+08:00"
     },
     "hyw": {
       "consecutive_failures": 0,
       "last_status": "可用",
       "last_error": null,
-      "last_check": "2027-01-01T01:15:25+08:00",
-      "last_ok": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00",
+      "last_ok": "2027-01-01T07:39:31+08:00"
     },
     "jiexiang": {
       "consecutive_failures": 0,
       "last_status": "可用",
       "last_error": null,
-      "last_check": "2027-01-01T01:15:25+08:00",
-      "last_ok": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00",
+      "last_ok": "2027-01-01T07:39:31+08:00"
     },
     "juhe": {
-      "consecutive_failures": 38,
+      "consecutive_failures": 39,
       "last_status": "失效",
       "last_error": "too_short",
-      "last_check": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00"
     },
     "qdy": {
       "consecutive_failures": 0,
       "last_status": "可用",
       "last_error": null,
-      "last_check": "2027-01-01T01:15:25+08:00",
-      "last_ok": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00",
+      "last_ok": "2027-01-01T07:39:31+08:00"
     },
     "qingliang": {
       "consecutive_failures": 0,
       "last_status": "可用",
       "last_error": null,
-      "last_check": "2027-01-01T01:15:25+08:00",
-      "last_ok": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00",
+      "last_ok": "2027-01-01T07:39:31+08:00"
     },
     "suyin": {
       "consecutive_failures": 0,
       "last_status": "可用",
       "last_error": null,
-      "last_check": "2027-01-01T01:15:25+08:00",
-      "last_ok": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00",
+      "last_ok": "2027-01-01T07:39:31+08:00"
     },
     "xinghai": {
       "consecutive_failures": 0,
       "last_status": "可用",
       "last_error": null,
-      "last_check": "2027-01-01T01:15:25+08:00",
-      "last_ok": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00",
+      "last_ok": "2027-01-01T07:39:31+08:00"
     },
     "xinglan": {
       "consecutive_failures": 0,
       "last_status": "可用",
       "last_error": null,
-      "last_check": "2027-01-01T01:15:25+08:00",
-      "last_ok": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00",
+      "last_ok": "2027-01-01T07:39:31+08:00"
     },
     "yuningxi": {
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "last_status": "失效",
       "last_error": "no_lx_api",
-      "last_check": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00"
     },
     "appx64": {
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "last_status": "失效",
       "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
-      "last_check": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00"
     },
     "yuxi": {
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "last_status": "失效",
       "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
-      "last_check": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00"
     },
     "fish-music": {
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "last_status": "失效",
       "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
-      "last_check": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00"
     },
     "animemusic": {
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "last_status": "失效",
       "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
-      "last_check": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00"
     },
     "hello-world": {
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "last_status": "失效",
       "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
-      "last_check": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00"
     },
     "molan": {
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "last_status": "失效",
       "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
-      "last_check": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00"
     },
     "lx": {
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "last_status": "失效",
       "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
-      "last_check": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00"
     },
     "hei": {
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "last_status": "失效",
       "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
-      "last_check": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00"
     },
     "gd-studio": {
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "last_status": "失效",
       "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
-      "last_check": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00"
     },
     "stellarwave": {
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "last_status": "失效",
       "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
-      "last_check": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00"
     },
     "annie": {
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "last_status": "失效",
       "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
-      "last_check": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00"
     },
     "huibi": {
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "last_status": "失效",
       "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
-      "last_check": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00"
     },
     "nianxin": {
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "last_status": "失效",
       "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
-      "last_check": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00"
     },
     "kulao": {
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "last_status": "失效",
       "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
-      "last_check": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00"
     },
     "stellarwave-new": {
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "last_status": "失效",
       "last_error": "jsdelivr:http_404; gh_proxy:http_404; direct:http_404",
-      "last_check": "2027-01-01T01:15:25+08:00"
+      "last_check": "2027-01-01T07:39:31+08:00"
     }
   }
 }
