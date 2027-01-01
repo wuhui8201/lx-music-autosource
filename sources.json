@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T15:00:04+08:00",
+  "updatedAt": "2027-01-02T01:29:19+08:00",
   "generator": "lx-music-autosource/keeper.py",
   "primary": "hyw",
   "sources": [
@@ -37,27 +37,7 @@
       ],
       "version": "v3.2.23",
       "author": "万去了了 / 科学大魔王",
-      "score": 99.8,
-      "status": "可用",
-      "tier": "备用",
-      "lossless": true,
-      "flac24bit": true
-    },
-    {
-      "id": "suyin",
-      "name": "suyin",
-      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/suyin/latest.js",
-      "mirror": "jsdelivr",
-      "mirrors": [
-        "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/suyin/latest.js",
-        "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
-        "https://raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
-        "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
-        "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/suyin/latest.js"
-      ],
-      "version": "v1",
-      "author": "竹佀",
-      "score": 93.5,
+      "score": 99.5,
       "status": "可用",
       "tier": "备用",
       "lossless": true,
@@ -77,7 +57,47 @@
       ],
       "version": "v5",
       "author": "群主要进去",
-      "score": 93.0,
+      "score": 94.0,
+      "status": "可用",
+      "tier": "备用",
+      "lossless": true,
+      "flac24bit": true
+    },
+    {
+      "id": "helloworld",
+      "name": "helloworld",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/helloworld/latest.js",
+      "mirror": "jsdelivr",
+      "mirrors": [
+        "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/helloworld/latest.js",
+        "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js",
+        "https://raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js",
+        "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js",
+        "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/helloworld/latest.js"
+      ],
+      "version": "260925",
+      "author": "hello world",
+      "score": 93.3,
+      "status": "可用",
+      "tier": "候选",
+      "lossless": true,
+      "flac24bit": true
+    },
+    {
+      "id": "suyin",
+      "name": "suyin",
+      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/suyin/latest.js",
+      "mirror": "jsdelivr",
+      "mirrors": [
+        "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/suyin/latest.js",
+        "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
+        "https://raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
+        "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
+        "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/suyin/latest.js"
+      ],
+      "version": "v1",
+      "author": "竹佀",
+      "score": 93.2,
       "status": "可用",
       "tier": "候选",
       "lossless": true,
@@ -97,31 +117,11 @@
       ],
       "version": "v1.0.0",
       "author": "pdone",
-      "score": 90.1,
+      "score": 90.7,
       "status": "可用",
       "tier": "候选",
       "lossless": true,
       "flac24bit": false
-    },
-    {
-      "id": "helloworld",
-      "name": "helloworld",
-      "url": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/helloworld/latest.js",
-      "mirror": "jsdelivr",
-      "mirrors": [
-        "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/helloworld/latest.js",
-        "https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js",
-        "https://raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js",
-        "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js",
-        "https://fastly.jsdelivr.net/gh/pdone/lx-music-source@main/helloworld/latest.js"
-      ],
-      "version": "260925",
-      "author": "hello world",
-      "score": 89.8,
-      "status": "可用",
-      "tier": "候选",
-      "lossless": true,
-      "flac24bit": true
     }
   ]
 }
